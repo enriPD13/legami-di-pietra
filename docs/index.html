@@ -197,6 +197,28 @@ nav button:disabled{opacity:.45}
 .portal small{position:relative;font-weight:800;font-size:13px;opacity:.9}
 .portal .lock{position:absolute;top:8px;right:8px;font:800 12px Nunito;background:#000a;border-radius:10px;padding:2px 8px}
 .eps{display:grid;gap:6px;margin-top:8px}.ep{display:flex;justify-content:space-between;align-items:center;width:100%}.ep span{color:#ffd34d;font-size:13px}.ep.off{opacity:.45}
+
+/* --- layout mobile compatto --- */
+#v-map .map{width:min(100%,calc((100dvh - 400px) * 720 / 830));min-width:min(100%,280px);margin:0 auto}
+#sheet{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:4;margin-top:8px;padding:10px 12px;box-shadow:0 -8px 24px #000a}
+#sheet .head{grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:center}
+#sheet .head img{width:58px}
+#sheet h2{font-size:18px;margin:0}
+#sheet .head p{margin:2px 0 0;font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#sheet .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;margin:8px -12px 8px;padding:0 12px;scrollbar-width:none}
+#sheet .chips::-webkit-scrollbar{display:none}
+#sheet .chip{white-space:nowrap;flex:none;font-size:12px}
+#sheet .acts{display:flex;gap:8px}#sheet .acts .btn{flex:1;margin:0}#sheet .acts .btn2{flex:none;margin:0;padding:0 14px}
+.banner{min-height:64px;padding-bottom:6px}.banner h2{font-size:24px}
+.hero{grid-template-columns:88px minmax(0,1fr);gap:10px 12px;padding:10px;margin-bottom:10px}
+.hero h3{margin:0;font-size:18px}.hero .lv,.hero .st{margin:4px 0}
+.hero .hb{grid-column:1/-1}
+.hero .skill{font-size:13px;line-height:1.35;margin:0 0 6px}
+.hero .hb>.note{margin:0 0 6px!important;font-size:12px}
+.hero .slots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hero .slot{min-width:0;font-size:12px;line-height:1.2;text-align:left;padding:6px}
+.hero .slot>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cit{quotes:'«' '»';font-style:italic;font-weight:800;color:#ffd98a;text-shadow:0 0 10px #e8b85a66}
 </style>
 </head>
 <body>
@@ -523,6 +545,22 @@ CH_ORDER.forEach((k,j)=>{const c=4+j,w=WCH[k],m=Math.pow(1.19,c-3),ma=Math.pow(1
   STAGES.push({ch:c,id,at:(CH_AT[k]||CH_PATH)[s],n,d,par:[12,12,13,13,14,16][s],gold:Math.round(3000*Math.pow(1.22,c-3)*(1+s*.12)/50)*50,exp:Math.round(640*Math.pow(1.08,c-3)*(1+s*.08)),foe:boss?k+'_b':k+'_'+(s%4),boss:boss?1:0,gim:gim||undefined,waves});
   const P=WSTORY[k];const st=s===0?P[0]:s===2?P[1]:s===5?P[2]:{pre:CH_EXTRA[k][s===1?0:s===3?1:2]};if(st)STORY[id]=st})});
 Object.values(STAGES).forEach(s=>{if(s.gim===undefined)delete s.gim});
+/* citazioni celebri (storiche e proverbi, di pubblico dominio) usate con ironia; «...» viene evidenziato nel dialogo */
+const QUOTES={
+ '4-1':{pre:[['brace','Come disse Cesare: «Veni, vidi, vici.»'],['aurea','Siamo appena arrivati, Brace. Per ora hai fatto solo il «veni».']]},
+ '4-4':{pre:[['nerea','Giovenale lo aveva capito: «Panem et circenses.»'],['brace','Il pane lo prendo io. Il circo, a quanto pare, siamo noi.']]},
+ '4-6':{pre:[['eco','Il pubblico vi saluta come si usava qui: «Ave, Caesar, morituri te salutant.»'],['brace','Io non sono Cesare. E non ho nessuna intenzione di morire.']],post:[['silvana','«Alea iacta est.»'],['lumen','Il dado è tratto, sì. E rotola verso l\'Egitto.']]},
+ '5-1':{pre:[['lumen','Erodoto scriveva che «l\'Egitto è dono del Nilo».'],['aurea','Bel dono. Peccato che sia pieno di sciacalli.']]},
+ '6-2':{pre:[['brace','Ho sentito un filosofo. Diceva: «So di non sapere.»'],['nerea','Lui lo diceva per umiltà, Brace. Tu lo dici per onestà.']]},
+ '6-3':{pre:[['lumen','Sul frontone c\'è inciso: «Conosci te stesso.»'],['brace','Mi conosco benissimo: sono quello che spacca il serpente.']]},
+ '6-4':{pre:[['silvana','Archimede diceva: «Datemi un punto d\'appoggio e solleverò il mondo.»'],['aurea','Archimede non aveva mai visto il bastone di quel ciclope.']]},
+ '7-2':{post:[['brace','Un vecchio proverbio dice: «Cadi sette volte, rialzati otto.»'],['aurea','Bene. Sei a sei cadute, te ne restano due.']]},
+ '8-2':{post:[['nerea','Qui dicono: «Il chiodo che sporge viene preso a martellate.»'],['silvana','Brace sporge da tre bancarelle. Prepariamo i cerotti.']]},
+ '9-1':{pre:[['lumen','La Convenzione francese lo scrisse già nel 1793: «una grande responsabilità è la conseguenza inseparabile di un grande potere».'],['aurea','E di un grande potere rubato, invece, cosa dicevano?']]},
+ '10-5':{pre:[['eco','MATRIARCA ripete una sola frase, all\'infinito: «Cogito, ergo sum.»'],['brace','Lei pensa, dunque esiste. Io colpisco, dunque smette.']]},
+ '11-1':{pre:[['silvana','La stazione è ferma e il pianeta gira lo stesso. «Eppur si muove.»'],['nerea','Galileo avrebbe adorato questo posto. Tranne i robot assassini.']]}};
+Object.entries(QUOTES).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
+
 
 
 
@@ -570,7 +608,7 @@ function renderPortals(){const open=chDone(3);$('ttl').textContent='Portali';con
 function pickCurrent(){const f=STAGES.findIndex((s,i)=>!s.world&&unlocked(i)&&!S.stars[s.id]);selStage=f<0?STAGES.length-1:f;selCh=STAGES[selStage].ch}
 const tintCSS=f=>f&&f.hue!=null?` style="filter:hue-rotate(${f.hue}deg) saturate(${f.sat||1})"`:'';
 function renderSheet(){const s=STAGES[selStage],foes={};s.waves.flat().forEach(f=>{foes[f.k]=f});const F=EN[s.foe];
- $('sheet').innerHTML=`<div class="head">${F.ill?`<img src="img/ill_${F.ill}.jpg" alt="${esc(F.n)}"${tintCSS(F)}>`:`<img class="spr" src="img/spr_${F.img}.webp" alt="${esc(F.n)}">`}<div><div class="note">${esc(chInfo(s.ch).n)}</div><h2>${s.id} · ${esc(s.n)}</h2><p>${esc(s.d)}</p></div></div><div class="chips">${Object.values(foes).map(f=>`<span class="chip">${esc(EN[f.k].n)}${f.weak?` · debole a ${EL[f.weak].n}`:''}</span>`).join('')}<span class="chip">${s.waves.length} ondate</span><span class="chip">★★★ in ${s.par} mosse</span><span class="chip">+${s.gold} oro · +${s.exp} EXP</span></div><button class="btn" id="go" type="button">Combatti</button>${STORY[s.id]&&(S.seen[s.id+'p']||S.seen[s.id+'o'])?'<button class="btn2 story" id="story" type="button">Rivedi la storia</button>':''}`;
+ $('sheet').innerHTML=`<div class="head">${F.ill?`<img src="img/ill_${F.ill}.jpg" alt="${esc(F.n)}"${tintCSS(F)}>`:`<img class="spr" src="img/spr_${F.img}.webp" alt="${esc(F.n)}">`}<div><div class="note">${esc(chInfo(s.ch).n)}</div><h2>${s.id} · ${esc(s.n)}</h2><p>${esc(s.d)}</p></div></div><div class="chips">${Object.values(foes).map(f=>`<span class="chip">${esc(EN[f.k].n)}${f.weak?` · debole a ${EL[f.weak].n}`:''}</span>`).join('')}<span class="chip">${s.waves.length} ondate</span><span class="chip">★★★ in ${s.par} mosse</span><span class="chip">+${s.gold} oro · +${s.exp} EXP</span></div><div class="acts">${STORY[s.id]&&(S.seen[s.id+'p']||S.seen[s.id+'o'])?'<button class="btn2 story" id="story" type="button" aria-label="Rivedi la storia">📜</button>':''}<button class="btn" id="go" type="button">Combatti</button></div>`;
  $('go').onclick=()=>startStage(selStage);if($('story'))$('story').onclick=()=>{const st=STORY[s.id];playDialog([...(S.seen[s.id+'p']?st.pre:[]),...(S.seen[s.id+'o']?st.post:[])])}}
 /* squadra */
 function cardHTML(h){const st=S.heroes[h.id],c=EL[h.el];return`<div class="card r${hr(h)}" tabindex="0"><div class="frame"></div><div class="art">${h.card?`<img alt="Illustrazione di ${h.name}" src="${A[h.card]}">`:`<div class="soon">Illustrazione in arrivo</div>`}</div><div class="holo"></div><div class="plate"><b>${h.name}</b><div class="stars">${'★'.repeat(hr(h)+1)}</div></div><svg class="el" viewBox="0 0 34 34"><polygon points="17,1 31,9 31,25 17,33 3,25 3,9" fill="${c.c}" stroke="#fff" stroke-width="2"/><polygon points="17,8 25,13 25,21 17,26 9,21 9,13" fill="${c.l}" opacity=".7"/></svg></div>`}
@@ -578,7 +616,7 @@ function renderTeam(){$('team').innerHTML=HEROES.map(h=>{const st=S.heroes[h.id]
  return`<div class="hero">${cardHTML(h)}<div><h3>${h.name}</h3><div class="note">${EL[h.el].n} · ${CLS[h.cls]}</div>
  <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
  <div class="st"><span>ATK ${s.atk}${s.ea?` <small>+${s.ea}</small>`:''}</span><span>HP ${s.hp}${s.eh?` <small>+${s.eh}</small>`:''}</span></div>
- <div class="skill"><b>${h.sk.n}</b> · ${h.sk.d} Ricarica ${h.sk.cd} turni.</div>
+ </div><div class="hb"><div class="skill"><b>${h.sk.n}</b> · ${h.sk.d} Ricarica ${h.sk.cd} turni.</div>
  ${st.lv>=30&&hr(h)<RMAX?`<button type="button" class="btn evo" data-evo="${h.id}"${S.gold<EVO_COST[hr(h)]?' disabled':''}>Evolvi a ${RNAME[hr(h)+1]} · ${EVO_COST[hr(h)].toLocaleString('it-IT')} oro</button>`:`<div class="note" style="margin:0 0 8px">${hr(h)<RMAX?'Evoluzione a '+RNAME[hr(h)+1]+' al livello 30':'Grado massimo'}</div>`}
  <div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}" data-h="${h.id}" data-k="${k}">${it?icon(it.k)+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div></div></div>`}).join('');
  $('team').querySelectorAll('.slot').forEach(b=>b.onclick=()=>pickItem(b.dataset.h,+b.dataset.k));
@@ -596,7 +634,7 @@ const HOOD='<svg viewBox="0 0 80 80"><path d="M40 6C22 6 12 24 12 44v30h56V44C68
 function portrait(k){const s=SPK[k];if(s.hero)return`<div class="pt" style="background-image:url(${A[s.hero]})"></div>`;if(s.ill)return`<div class="pt ill" style="background-image:url(img/ill_${s.ill}.jpg)${s.hue!=null?`;filter:hue-rotate(${s.hue}deg) saturate(${s.sat})`:''}"></div>`;return`<div class="pt svg">${s.svg==='owl'?OWL:HOOD}</div>`}
 function playDialog(lines){return new Promise(res=>{let i=0;const d=$('dlg');
  const step=()=>{if(i>=lines.length){d.classList.remove('on');d.innerHTML='';res();return}const[k,tx]=lines[i++],s=SPK[k];
-  d.innerHTML=`<div class="box ${s.side}">${portrait(k)}<div class="tx"><b>${esc(s.n)}</b><p>${esc(tx)}</p><span class="nx">${i<lines.length?'Tocca per continuare ▸':'Tocca per chiudere'}</span></div><button type="button" class="skip">Salta</button></div>`;
+  d.innerHTML=`<div class="box ${s.side}">${portrait(k)}<div class="tx"><b>${esc(s.n)}</b><p>${esc(tx).replace(/«([^»]+)»/g,'<q class="cit">$1</q>')}</p><span class="nx">${i<lines.length?'Tocca per continuare ▸':'Tocca per chiudere'}</span></div><button type="button" class="skip">Salta</button></div>`;
   d.querySelector('.skip').onclick=ev=>{ev.stopPropagation();i=lines.length;step()}};
  d.onclick=step;d.classList.add('on');step()})}
 /* menu principale */

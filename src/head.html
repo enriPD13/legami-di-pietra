@@ -197,6 +197,28 @@ nav button:disabled{opacity:.45}
 .portal small{position:relative;font-weight:800;font-size:13px;opacity:.9}
 .portal .lock{position:absolute;top:8px;right:8px;font:800 12px Nunito;background:#000a;border-radius:10px;padding:2px 8px}
 .eps{display:grid;gap:6px;margin-top:8px}.ep{display:flex;justify-content:space-between;align-items:center;width:100%}.ep span{color:#ffd34d;font-size:13px}.ep.off{opacity:.45}
+
+/* --- layout mobile compatto --- */
+#v-map .map{width:min(100%,calc((100dvh - 400px) * 720 / 830));min-width:min(100%,280px);margin:0 auto}
+#sheet{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:4;margin-top:8px;padding:10px 12px;box-shadow:0 -8px 24px #000a}
+#sheet .head{grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:center}
+#sheet .head img{width:58px}
+#sheet h2{font-size:18px;margin:0}
+#sheet .head p{margin:2px 0 0;font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#sheet .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;margin:8px -12px 8px;padding:0 12px;scrollbar-width:none}
+#sheet .chips::-webkit-scrollbar{display:none}
+#sheet .chip{white-space:nowrap;flex:none;font-size:12px}
+#sheet .acts{display:flex;gap:8px}#sheet .acts .btn{flex:1;margin:0}#sheet .acts .btn2{flex:none;margin:0;padding:0 14px}
+.banner{min-height:64px;padding-bottom:6px}.banner h2{font-size:24px}
+.hero{grid-template-columns:88px minmax(0,1fr);gap:10px 12px;padding:10px;margin-bottom:10px}
+.hero h3{margin:0;font-size:18px}.hero .lv,.hero .st{margin:4px 0}
+.hero .hb{grid-column:1/-1}
+.hero .skill{font-size:13px;line-height:1.35;margin:0 0 6px}
+.hero .hb>.note{margin:0 0 6px!important;font-size:12px}
+.hero .slots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hero .slot{min-width:0;font-size:12px;line-height:1.2;text-align:left;padding:6px}
+.hero .slot>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cit{quotes:'«' '»';font-style:italic;font-weight:800;color:#ffd98a;text-shadow:0 0 10px #e8b85a66}
 </style>
 </head>
 <body>

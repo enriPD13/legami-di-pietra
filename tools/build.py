@@ -14,7 +14,7 @@ for(const[c,r]of CELLS){const g=grid[c][r];if(!g||g.t==='x'||g.lk>0)continue;cha
 }"""
     assert "show('home');\n}" in html
     os.makedirs(os.path.join(ROOT,'build'),exist_ok=True)
-    out=os.path.join(ROOT,'build','test.html');open(out,'w',encoding='utf-8').write(html.replace("show('home');\n}",hooks).replace('src="img/','src="../docs/img/').replace("'img/","'../docs/img/").replace('url(img/','url(../docs/img/'))
+    out=os.path.join(ROOT,'build','test.html');open(out,'w',encoding='utf-8').write(html.replace("show('home');\n}",hooks).replace('src="img/','src="../docs/img/').replace("'img/","'../docs/img/").replace('url(img/','url(../docs/img/').replace('"img/','"../docs/img/'))
 else:
     out=os.path.join(ROOT,'docs','index.html');open(out,'w',encoding='utf-8').write(html)
 print('scritto',out,len(html)//1024,'KB')
