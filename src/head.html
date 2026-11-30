@@ -249,6 +249,71 @@ nav button:disabled{opacity:.45}
 .fs{position:fixed;inset:0;z-index:40;background:#000e;display:none;place-items:center;cursor:zoom-out;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .fs.on{display:grid}
 .fs img{width:100vw;height:100dvh;object-fit:contain}
+
+/* --- buste --- */
+.bres{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.bres span{background:#0005;border:1px solid #e8b85a55;border-radius:12px;padding:3px 10px;font-weight:800;font-size:13px}
+.pkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pk{position:relative;aspect-ratio:3/4.4;border-radius:12px;border:3px solid #ffffff33;background:linear-gradient(160deg,var(--c1),#120b22 70%,var(--c2));color:#fff;padding:6px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;overflow:hidden;font:inherit;transition:transform .2s}
+.pk.sel{border-color:var(--c2);transform:translateY(-6px);box-shadow:0 10px 24px #000a,0 0 18px var(--c2)}
+.pkart{position:absolute;inset:14% 10% 34%;border-radius:8px;background:var(--img) center/cover;box-shadow:0 0 0 2px #ffffff55}
+.pk b{position:relative;font:900 12px/1.15 Cinzel;text-shadow:0 2px 4px #000}
+.pkd{margin:8px 2px}
+.stam{margin:6px 0 10px}.sbar{position:relative;height:12px;border-radius:8px;background:#0006;overflow:hidden;border:1px solid #e8b85a55}.sbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#6ad0ff,#ffd36a)}.sbar .tick{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#000a}
+.stxt{font-size:13px;margin-top:4px}
+#v-summon .row2{display:flex;gap:8px;margin:6px 0}#v-summon .row2>*{flex:1}
+.hearts{color:#ff6a8a;letter-spacing:1px;margin-left:6px}
+.wplist{display:grid;gap:8px}
+.wp{display:block;width:100%;text-align:left;border-radius:12px;border:1px solid #e8b85a55;background:#1a1130;color:var(--ink);padding:6px 8px;cursor:pointer;font:inherit}.wp.used{opacity:.45}
+.wph{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.wph span{color:#ff6a8a}
+.wpc{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.dm{list-style:none;padding:0;margin:0 0 8px;font-size:14px}.dm li{padding:3px 0}.dm li.ok{color:#9dffb0}
+.qty{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0}.qty b{font-size:24px}
+.rtab{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}.rtab table{border-collapse:collapse}.rtab td{padding:1px 6px}.rtab caption{font-weight:800;text-align:left}
+/* --- carta generica --- */
+.cc{position:relative;aspect-ratio:5/7;border-radius:10px;padding:5px 5px 18px;background:linear-gradient(160deg,#3a2a5a,#1a1130);border:3px solid #8a8aa0;overflow:hidden;color:#fff;display:flex;flex-direction:column;box-shadow:0 4px 12px #0008}
+.cc .ci-img,.cc .ci-ico{flex:1;border-radius:6px;background:center/cover no-repeat #0005;display:grid;place-items:center;min-height:0;font:900 22px Cinzel;color:#ffffff33}
+.cc .ci-img.spr{background-size:contain;background-color:#ffffff14}
+.cc .ci-ico svg{width:70%;height:auto}
+.cc .cn{font-size:11px;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .cr{position:absolute;left:6px;bottom:3px;font-size:10px;color:#cfe3ff;letter-spacing:-1px}
+.cc.r1{border-color:#9aa3b5}.cc.r2{border-color:#6ad0ff}.cc.r3{border-color:#7dffb0}.cc.r4{border-color:#ff9a3a}
+.cc.r5,.cc.r6,.cc.r7{border-color:#ffd36a}.cc.r5 .cr,.cc.r6 .cr,.cc.r7 .cr{color:#ffd36a}.cc.r8{border-color:#fff3b0;background:linear-gradient(160deg,#a07a10,#3a2a05)}.cc.r8 .cr{color:#fff3b0}
+.cc.fx-holo::after,.cc.r6::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ff6ad566,#6ad0ff66,#7dffb066,transparent 70%);background-size:250% 250%;animation:holo 3s linear infinite;mix-blend-mode:screen;pointer-events:none}
+.cc.fx-gold{box-shadow:0 0 0 2px #fff3b0,0 0 20px #ffd36a}
+@keyframes holo{0%{background-position:0 0}100%{background-position:250% 250%}}
+.cc .cnew{position:absolute;top:4px;right:4px;background:#ff3a6a;color:#fff;font:900 9px Nunito;padding:1px 5px;border-radius:6px}
+.cc .ccount{position:absolute;top:4px;left:4px;background:#000a;font:900 10px Nunito;padding:0 5px;border-radius:6px}
+.cc.sm{padding:3px 3px 13px;border-width:2px;border-radius:7px}.cc.sm .cn{display:none}.cc.sm .cr{font-size:8px;bottom:1px;left:4px}
+.cc.miss{opacity:.35;border-style:dashed}
+/* --- overlay apertura --- */
+.pkov{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#3a2a6bee,#08040fee);display:none;place-items:center;padding:20px;touch-action:none}
+.pkov.on{display:grid}
+.hint{text-align:center;color:#ffe3a3;font-weight:800;margin-top:14px}
+.pkbig{position:relative;width:min(260px,62vw);aspect-ratio:3/4.4;border-radius:16px;border:4px solid var(--c2);background:linear-gradient(160deg,var(--c1),#120b22 70%,var(--c2));display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;box-shadow:0 0 40px var(--c2);cursor:grab;animation:float 2.4s ease-in-out infinite}
+.pkbig b{position:relative;font:900 20px Cinzel;text-align:center}.pkbig em{position:relative;text-align:center;color:#fff3b0;font-weight:900}
+.pkbig .pktop{position:absolute;left:0;right:0;top:0;height:14%;background:repeating-linear-gradient(90deg,#ffffff22 0 6px,#0000 6px 12px);border-bottom:2px dashed #fff8;transition:transform .6s,opacity .6s}
+.pkbig.open .pktop{transform:translate(120%,-60%) rotate(25deg);opacity:0}.pkbig.open{animation:none;transform:scale(1.05)}
+@keyframes float{50%{transform:translateY(-8px)}}
+.rev .stack{position:relative;width:min(240px,60vw);aspect-ratio:5/7;margin:0 auto}
+.rev .back,.wpb{position:absolute;inset:0;border-radius:12px;border:3px solid #e8b85a;background:repeating-linear-gradient(45deg,#2a1d4f 0 10px,#3a2a6b 10px 20px)}
+.rev .back{transform:translate(calc(var(--j)*4px),calc(var(--j)*4px))}
+.rev .flip{position:absolute;inset:0;animation:pop .35s ease-out}.rev .flip .cc{height:100%;border-width:4px}.rev .flip .cn{font-size:15px}.rev .flip .cr{font-size:14px}
+.rev .flip.shine{filter:drop-shadow(0 0 18px #ffd36a)}
+@keyframes pop{from{transform:scale(.6) rotateY(90deg)}to{transform:none}}
+.sum{width:min(480px,100%);text-align:center}.sumg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.sum .btn{width:100%}
+.wpg{width:min(420px,100%)}
+.wpgrid{position:relative;height:calc(min(420px,92vw)/3*1.4*2 + 12px)}
+.wpcard{position:absolute;width:calc(33.3% - 8px);aspect-ratio:5/7;left:calc(var(--x)*33.3%);top:calc(var(--y)*50%);transition:left .6s,top .6s;perspective:600px;cursor:pointer}
+.wpin{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.wpf,.wpb{position:absolute;inset:0;backface-visibility:hidden}.wpf .cc{height:100%}.wpb{transform:rotateY(180deg)}
+.wpcard.down .wpin{transform:rotateY(180deg)}.wpcard.chosen{z-index:2;filter:drop-shadow(0 0 16px #ffd36a)}
+/* --- album carte --- */
+.atabs{overflow-x:auto;scrollbar-width:none}.atabs button{flex:none}.atabs small{opacity:.7}
+.cgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cfig{padding:0;border:0;background:none;cursor:pointer;min-width:0}
+.xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.xc{border:0;background:none;padding:0;color:var(--ink);font:800 11px Nunito;cursor:pointer;display:grid;gap:2px}.xc:disabled{opacity:.4}
+.cbig{width:min(260px,70%);margin:0 auto;cursor:zoom-in}.cbig .cc{border-width:4px}.cbig .cn{font-size:15px}.cbig .cr{font-size:14px}
 </style>
 </head>
 <body>
@@ -281,13 +346,15 @@ nav button:disabled{opacity:.45}
   <p class="note" style="margin:8px 4px">Collega 3 o più gemme dello stesso colore. Tocca un nemico per sceglierlo come bersaglio. Quando un'eroina ha il simbolo dorato, toccala per usare la sua abilità.</p>
 </section>
 
-<section id="v-team"><h2 class="albtitle">Album delle eroine</h2><div id="team"></div><button class="btn2" id="wipe" type="button">Azzera progressi</button></section>
+<section id="v-team"><h2 class="albtitle">Album</h2><div id="team"></div><button class="btn2" id="wipe" type="button">Azzera progressi</button></section>
+
+<section id="v-summon"><div id="buste"></div></section>
 
 <section id="v-shop"><div class="banner"><h2>Bottega</h2></div><div class="tabs"><button type="button" data-t="buy" aria-pressed="true">Negozio</button><button type="button" data-t="inv" aria-pressed="false">Inventario</button></div><div class="items" id="shop"></div></section>
 
-<nav id="nav" class="hide"><button data-v="lobby" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Principale</span></button><button data-v="map" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v16M15 5v16" stroke="currentColor" stroke-width="2"/></svg><span>Mappa</span></button><button data-v="team" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" fill="currentColor" opacity=".6"/></svg><span>Carte</span></button><button data-v="summon" aria-pressed="false" type="button" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l2.5 8L12 20l-2.5-8z" fill="currentColor"/></svg><span>Evoca</span></button><button data-v="shop" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="currentColor"/><path d="M8 8a4 4 0 018 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Negozio</span></button></nav>
+<nav id="nav" class="hide"><button data-v="lobby" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Principale</span></button><button data-v="map" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v16M15 5v16" stroke="currentColor" stroke-width="2"/></svg><span>Mappa</span></button><button data-v="team" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" fill="currentColor" opacity=".6"/></svg><span>Carte</span></button><button data-v="summon" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l2.5 8L12 20l-2.5-8z" fill="currentColor"/></svg><span>Buste</span></button><button data-v="shop" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="currentColor"/><path d="M8 8a4 4 0 018 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Negozio</span></button></nav>
 </div>
-<div class="fs" id="fs" role="dialog" aria-label="Immagine a schermo intero"></div><div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="pkov" id="pkov"></div><div class="fs" id="fs" role="dialog" aria-label="Immagine a schermo intero"></div><div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 <div class="dlg" id="dlg" role="dialog" aria-live="polite"></div>
 <script>

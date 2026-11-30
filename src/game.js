@@ -330,7 +330,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 function setGold(){$('goldv').textContent=S.gold.toLocaleString('it-IT')}
 /* navigazione */
-function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}
+function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
  if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='shop')renderShop();setGold();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
@@ -366,9 +366,10 @@ function cardHTML(h){const st=S.heroes[h.id],c=EL[h.el];return`<div class="card 
 /* album delle figurine: categorie per elemento, scheda grande, immagine a schermo intero */
 const ALBUM_SLOTS={fire:8,water:6,earth:7,light:6};
 function heroArt(h){return h.card?A[h.card]:A[h.chibi]}
-function renderTeam(){$('team').innerHTML=ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),tot=Math.max(ALBUM_SLOTS[el],hs.length);
+function renderTeam(){if(albCat!=='hero'){$('team').innerHTML=renderAlbumTabs()+renderAlbumCards(albCat);bindAlb();return}$('team').innerHTML=renderAlbumTabs()+ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),tot=Math.max(ALBUM_SLOTS[el],hs.length);
   return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${hs.length} / ${tot}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return`<button type="button" class="fig r${hr(h)}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})${h.card?'':';background-size:contain;background-color:#1a1130'}"></span><b>${h.name}</b><small>Liv. ${st.lv} · ${'★'.repeat(hr(h)+1)}</small></button>`}).join('')}${Array.from({length:tot-hs.length},()=>`<div class="fig empty"><span class="fimg">?</span><b>Da scoprire</b><small>&nbsp;</small></div>`).join('')}</div></div>`}).join('');
- $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHero(b.dataset.h))}
+ $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHero(b.dataset.h));bindAlb()}
+function bindAlb(){$('team').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{albCat=b.dataset.a;renderTeam()});$('team').querySelectorAll('.cfig[data-c]').forEach(b=>b.onclick=()=>openCard(b.dataset.c))}
 function openHero(id){const h=HEROES.find(x=>x.id===id),st=S.heroes[h.id],s=stats(h),c=CURVES[hkey(h)],need=c.exp[st.lv-1];
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="hdet"><div class="hcard" id="hzoom" role="button" tabindex="0" aria-label="Ingrandisci">${cardHTML(h)}</div><div><h2>${h.name}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}</div>
  <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
