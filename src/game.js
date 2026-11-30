@@ -11,7 +11,7 @@ const HEROES=[
   sk:{id:'paint',n:'Cambio colore',d:'Fino a 5 gemme del colore più diffuso diventano gialle.',cd:3}},
  {id:'silvana',name:'Silvana',el:'earth',cls:3,key:51,r:2,chibi:'archerChibi',card:'archerCard',sc:100/210,pos:[226,350],
   sk:{id:'arrows',n:'Frecce ×3',d:'Trasforma 3 gemme in blocchi Freccia.',cd:5}},
- {id:'nerea',name:'Nerea',el:'water',cls:2,key:51,r:2,chibi:'mageChibi',card:null,sc:100/210,pos:[188,302],
+ {id:'nerea',name:'Nerea',el:'water',cls:2,key:51,r:2,chibi:'mageChibi',card:'mageCard',sc:100/210,pos:[188,302],
   sk:{id:'heal',n:'Cura',d:'Ripristina il 20% degli HP massimi della squadra.',cd:4}}];
 const heroByEl=el=>HEROES.find(h=>h.el===el);
 /* evoluzione: ogni grado usa la fascia di curve originale successiva (card_atk/card_hp) */
@@ -97,7 +97,7 @@ Object.entries(EN).forEach(([k,f])=>{if(!IMG[f.img]){IMG[f.img]=new Image();IMG[
 function spriteOf(f){const b=IMG[f.img];return b&&b.complete&&b.naturalWidth?b:null}
 /* storia: dialoghi prima e dopo ogni livello (mostrati la prima volta, rivedibili dalla scheda del livello) */
 const SPK={brace:{n:'Brace',hero:'warriorChibi',side:'l'},aurea:{n:'Aurea',hero:'rogueChibi',side:'l'},silvana:{n:'Silvana',hero:'archerChibi',side:'l'},nerea:{n:'Nerea',hero:'mageChibi',side:'l'},
- lumen:{n:'Gufo Lumen',svg:'owl',side:'r'},coll:{n:'???',svg:'hood',side:'r'},coll2:{n:'Il Collezionista',svg:'hood',side:'r'},
+ lumen:{n:'Gufo Lumen',img:'pt_lumen',side:'r'},coll:{n:'???',img:'pt_collezionista',side:'r'},coll2:{n:'Il Collezionista',img:'pt_collezionista',side:'r'},gnocco:{n:'Gnocco',img:'pt_gnocco',side:'r'},
  treant:{n:'Treant antico',ill:'treant',side:'r'},drago:{n:'Drago elementale',ill:'dragon',side:'r'},treantC:{n:'Treant di cristallo',ill:'treant',hue:150,sat:1.6,side:'r'},
  goblin:{n:'Goblin silvano',ill:'goblin',side:'r'},goblinF:{n:'Goblin delle ceneri',ill:'goblin',hue:-95,sat:1.1,side:'r'},goblinS:{n:'Goblin del cielo',ill:'goblin',hue:110,sat:1.2,side:'r'},
  orc:{n:'Orco guerriero',ill:'orc',side:'r'},orc2:{n:'Orco berserker',ill:'orc2',side:'r'},orcS:{n:'Orco delle tempeste',ill:'orc2',hue:120,sat:1.2,side:'r'}};
@@ -244,7 +244,7 @@ const WSTORY={
 const chInfo=ch=>CHAPTERS[ch]||WCH[ch];
 Object.keys(WCH).forEach(k=>{const w=WCH[k];w.mob.forEach((n,i)=>EN[k+'_'+i]={n,img:k+'_'+i,col:'#ffd27a',elite:i>=2?1:0});EN[k+'_b']={n:w.boss,img:k+'_b',col:'#ff8a5a',boss:1};[0,1,2,3,'b'].forEach(j=>{const key=k+'_'+j;if(!IMG[key]){IMG[key]=new Image();IMG[key].src='img/spr_'+key+'.webp'}})});
 /* i mondi diventano i capitoli 4-11, in ordine di difficoltà crescente */
-Object.assign(SPK,{eco:{n:'Eco del Collezionista',svg:'hood',side:'r'}});
+Object.assign(SPK,{eco:{n:'Eco del Collezionista',img:'pt_collezionista',side:'r'}});
 const CH_ORDER=['roma','egitto','grecia','sengoku','anime','heroes','neon','orbit'];
 const CH_STAGES={
  roma:[['Via Appia','La strada lastricata entra in città tra cipressi e tombe di marmo. Qualcuno ha spostato le pietre miliari.'],['Acquedotto','Gli archi portano acqua a tutta Roma. Oggi portano anche fango e strani rumori.'],['Foro','Il cuore della città: mercanti, senatori e un gladiatore che chiede ai passanti di sfidarlo.'],['Terme di Caracalla','Vapore ovunque. Le vasche bollono più del solito e il fango cammina da solo.'],['Sotterranei','Sotto l\'arena ci sono gabbie, montacarichi e cancelli che si chiudono alle spalle.'],['Colosseo','Cinquantamila spettatori e un solo duello che conta. Il Centurione d\'Ombra aspetta al centro.']],
@@ -294,7 +294,21 @@ const QUOTES={
  '9-1':{pre:[['lumen','La Convenzione francese lo scrisse già nel 1793: «una grande responsabilità è la conseguenza inseparabile di un grande potere».'],['aurea','E di un grande potere rubato, invece, cosa dicevano?']]},
  '10-5':{pre:[['eco','MATRIARCA ripete una sola frase, all\'infinito: «Cogito, ergo sum.»'],['brace','Lei pensa, dunque esiste. Io colpisco, dunque smette.']]},
  '11-1':{pre:[['silvana','La stazione è ferma e il pianeta gira lo stesso. «Eppur si muove.»'],['nerea','Galileo avrebbe adorato questo posto. Tranne i robot assassini.']]}};
-Object.entries(QUOTES).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
+/*Q*/Object.entries(QUOTES).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
+
+/* Gnocco: l'aiutante goffo del Collezionista. Una gag diversa per capitolo, mai la stessa. */
+const GNOCCO={
+ '3-5':{pre:[['gnocco','Capo! Le ho portato il barattolo per la Pietra. Quello senza crepe era finito.'],['coll','Gnocco. Torna al palazzo. E non toccare niente.'],['gnocco','Neanche la porta?']]},
+ '3-6':{post:[['gnocco','Capo, ho già fatto le valigie! Teche, etichette, il mantello di riserva...'],['coll2','E le Pietre?'],['gnocco','...C\'era una lista?']]},
+ '4-3':{pre:[['gnocco','Ho comprato una corona d\'alloro al mercato! Così non serve rubarla all\'imperatore.'],['eco','Quella è un\'insalata, Gnocco.'],['gnocco','Ecco perché costava così poco.']]},
+ '5-3':{pre:[['gnocco','Capo, ho aperto tutte le tombe come mi aveva detto!'],['eco','Ti avevo detto di aprirne una. Quella con lo scarabeo.'],['gnocco','Allora le mummie arrabbiate là fuori sono... colpa mia.']]},
+ '6-5':{pre:[['gnocco','Ho legato un filo all\'ingresso, così non ci perdiamo nel labirinto!'],['eco','Quel filo è il gomitolo d\'oro che dovevamo rubare.'],['gnocco','Quindi è una missione compiuta a metà?']]},
+ '7-4':{pre:[['gnocco','Il signore della guerra mi ha nominato assaggiatore ufficiale. Che onore!'],['eco','Lo fa perché nessuno si fida della cucina del castello.'],['gnocco','Ah. Per questo era così gentile.']]},
+ '8-4':{pre:[['gnocco','Ho staccato un talismano dalla porta del santuario. C\'era scritto qualcosa.'],['eco','Cosa?'],['gnocco','Non lo so leggere. Però ho capito la figura: c\'era disegnato un oni. Grande. Proprio come quello dietro di te.']]},
+ '9-5':{pre:[['gnocco','Il Curatore mi ha messo in una teca! Ha detto che sono un pezzo unico.'],['eco','Ha detto «pezzo». L\'«unico» l\'hai aggiunto tu.']]},
+ '10-3':{pre:[['gnocco','Ho provato a spegnere e riaccendere MATRIARCA.'],['eco','E allora?'],['gnocco','Ora si è accesa anche la città. Tutta. E ce l\'ha con noi.']]},
+ '11-6':{post:[['gnocco','Capo, la navetta per il prossimo mondo è pronta! Credo di aver lasciato il pilota automatico su «spazio profondo».'],['eco','Gnocco.'],['gnocco','Lo so, lo so. «Non toccare niente.»']]}};
+Object.entries(GNOCCO).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
 
 
 
@@ -376,7 +390,7 @@ $('play').onclick=()=>show('lobby');
 /* dialoghi */
 const OWL='<svg viewBox="0 0 80 80"><ellipse cx="40" cy="48" rx="24" ry="26" fill="#8a6a4a"/><ellipse cx="40" cy="54" rx="15" ry="17" fill="#e8d3a0"/><path d="M18 30l6-14 10 10M62 30l-6-14-10 10" fill="#8a6a4a"/><circle cx="30" cy="36" r="10" fill="#fff"/><circle cx="50" cy="36" r="10" fill="#fff"/><circle cx="30" cy="37" r="5" fill="#1a1030"/><circle cx="50" cy="37" r="5" fill="#1a1030"/><path d="M24 27h12M44 27h12" stroke="#4a3a2a" stroke-width="3"/><path d="M37 44l3 6 3-6z" fill="#e8a03a"/><path d="M28 60q-4 6 0 10M52 60q4 6 0 10" stroke="#6a4a2a" stroke-width="2" fill="none"/><circle cx="54" cy="37" r="11" fill="none" stroke="#e8b85a" stroke-width="2"/></svg>';
 const HOOD='<svg viewBox="0 0 80 80"><path d="M40 6C22 6 12 24 12 44v30h56V44C68 24 58 6 40 6z" fill="#2a1a3a"/><path d="M40 14c-11 0-18 12-18 26 0 10 6 16 18 16s18-6 18-16c0-14-7-26-18-26z" fill="#0a0612"/><ellipse cx="33" cy="38" rx="4" ry="2" fill="#c86bff"/><ellipse cx="47" cy="38" rx="4" ry="2" fill="#c86bff"/><path d="M26 66l14-8 14 8" stroke="#e8b85a" stroke-width="2" fill="none"/><circle cx="40" cy="62" r="4" fill="#7de3ff"/></svg>';
-function portrait(k){const s=SPK[k];if(s.hero)return`<div class="pt" style="background-image:url(${A[s.hero]})"></div>`;if(s.ill)return`<div class="pt ill" style="background-image:url(img/ill_${s.ill}.jpg)${s.hue!=null?`;filter:hue-rotate(${s.hue}deg) saturate(${s.sat})`:''}"></div>`;return`<div class="pt svg">${s.svg==='owl'?OWL:HOOD}</div>`}
+function portrait(k){const s=SPK[k];if(s.img)return`<div class="pt ill" style="background-image:url(img/${s.img}.jpg)"></div>`;if(s.hero)return`<div class="pt" style="background-image:url(${A[s.hero]})"></div>`;if(s.ill)return`<div class="pt ill" style="background-image:url(img/ill_${s.ill}.jpg)${s.hue!=null?`;filter:hue-rotate(${s.hue}deg) saturate(${s.sat})`:''}"></div>`;return`<div class="pt svg">${s.svg==='owl'?OWL:HOOD}</div>`}
 function playDialog(lines){return new Promise(res=>{let i=0;const d=$('dlg');
  const step=()=>{if(i>=lines.length){d.classList.remove('on');d.innerHTML='';res();return}const[k,tx]=lines[i++],s=SPK[k];
   d.innerHTML=`<div class="box ${s.side}">${portrait(k)}<div class="tx"><b>${esc(s.n)}</b><p>${esc(tx).replace(/«([^»]+)»/g,'<q class="cit">$1</q>')}</p><span class="nx">${i<lines.length?'Tocca per continuare ▸':'Tocca per chiudere'}</span></div><button type="button" class="skip">Salta</button></div>`;
