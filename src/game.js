@@ -13,7 +13,67 @@ const HEROES=[
   sk:{id:'arrows',n:'Frecce ×3',d:'Trasforma 3 gemme in blocchi Freccia.',cd:5}},
  {id:'nerea',name:'Nerea',el:'water',cls:2,key:51,r:2,chibi:'mageChibi',card:'mageCard',sc:100/210,pos:[188,302],
   sk:{id:'heal',n:'Cura',d:'Ripristina il 20% degli HP massimi della squadra.',cd:4}}];
+/* personaggi reclutabili: uno per mondo, parodie di figure celebri o di stereotipi di genere.
+   join = livello boss del capitolo; need = stelle minime nei livelli 1-5 del capitolo (più alta per i più rari) */
+HEROES.forEach(h=>{h.start=1});
+HEROES.push(
+ {id:'bramante',name:'Sir Bramante',el:'light',cls:1,key:1,r:1,chibi:'bramanteChibi',card:'bramanteCard',ch:1,need:8,
+  sk:{id:'guard',n:'Scudo d\'onore',d:'Per i prossimi 2 attacchi nemici la squadra subisce metà danni.',cd:4},
+  ps:{id:'def',d:'Passiva: la squadra subisce il 10% di danni in meno.'},
+  bio:'Cavaliere errante convinto di essere il più grande eroe della Valle. Carica i mulini a vento, perde, e riparte più fiero di prima.',
+  q:['Avanti, per l\'onore e per la merenda!','Quel mulino mi ha guardato storto. Di nuovo.','Un cavaliere non arretra. Al massimo, avanza all\'indietro.']},
+ {id:'cesare',name:'Giulio Cesare',el:'fire',cls:1,key:51,r:2,chibi:'cesareChibi',card:'cesareCard',ch:4,need:10,
+  sk:{id:'legion',n:'Veni, vidi, vici',d:'Colpisce il bersaglio con ATK ×6.',cd:5},
+  ps:{id:'atkbuf',d:'Passiva: +10% ATK a tutta la squadra.'},
+  bio:'Generale vanitoso e geniale, parla di sé in terza persona e detta le proprie memorie anche durante la battaglia.',
+  q:['Cesare è arrivato. Cesare ha visto. Ora tocca a voi applaudire.','Scrivete: «la squadra vinse grazie a Cesare».','Il dado è tratto. E l\'ho tratto io.']},
+ {id:'cleopatra',name:'Cleopatra',el:'water',cls:2,key:101,r:3,chibi:'cleopatraChibi',card:'cleopatraCard',ch:5,need:11,
+  sk:{id:'tide',n:'Piena del Nilo',d:'6 gemme diventano blu.',cd:4},
+  ps:{id:'bias',el:'water',d:'Passiva: dalla board cadono più gemme blu.'},
+  bio:'Regina, maga e diplomatica: ottiene sempre ciò che vuole, e di solito con un solo sguardo.',
+  q:['Inchinatevi. Oppure no: mi piace anche quando resistete.','Le regine non combattono. Le regine decidono chi vince.','Un sorriso, e il Nilo cambia corso.']},
+ {id:'elena',name:'Elena',el:'light',cls:4,key:51,r:2,chibi:'elenaChibi',card:'elenaCard',ch:6,need:10,
+  sk:{id:'charm',n:'Bellezza fatale',d:'Tutti i nemici ritardano il prossimo attacco di 2 turni.',cd:5},
+  ps:{id:'stun',d:'Passiva: ogni attacco ha il 15% di probabilità di ritardare il nemico colpito.'},
+  bio:'Il volto che fece salpare mille navi. Stanca di essere contesa, ha deciso di scegliere da sola, con un pugnale sempre a portata di mano.',
+  q:['Mille navi per me? Bastava chiedere.','Guardami pure. È l\'ultima cosa che vedrai.','Le guerre le iniziano gli uomini. Le finisco io.']},
+ {id:'tomoe',name:'Tomoe Gozen',el:'earth',cls:3,key:101,r:3,chibi:'tomoeChibi',card:'tomoeCard',ch:7,need:11,
+  sk:{id:'volley',n:'Pioggia di frecce',d:'5 frecce da ATK ×1,5 su nemici a caso.',cd:4},
+  ps:{id:'firstcrit',d:'Passiva: il primo colpo di ogni ondata infligge danno doppio.'},
+  bio:'Arciera e samurai leggendaria, di poche parole e di mira infallibile. Considera le chiacchiere uno spreco di frecce.',
+  q:['Una freccia. Un nemico.','Parlate meno, mirate meglio.','Il vento è a favore. Il destino, anche.']},
+ {id:'kaori',name:'Kaori',el:'fire',cls:1,key:101,r:3,chibi:'kaoriChibi',card:'kaoriCard',ch:8,need:11,
+  sk:{id:'aura',n:'Pugno dell\'aura',d:'ATK ×8 sul bersaglio; costa il 10% degli HP della squadra.',cd:5},
+  ps:{id:'lowhp',d:'Passiva: sotto il 30% di HP la sua ATK aumenta del 50%.'},
+  bio:'Studentessa dell\'Accademia, urla il nome di ogni colpo, si allena sempre e mangia per dieci. Più è nei guai, più diventa forte.',
+  q:['Non mi arrendo! È il mio stile di vita!','Aspettate, prima devo urlare il nome della mossa!','Dopo la battaglia: polpette di riso per tutti!']},
+ {id:'rancore',name:'Rancore',el:'earth',cls:4,key:201,r:4,chibi:'rancoreChibi',card:'rancoreCard',ch:9,need:12,
+  sk:{id:'smoke',n:'Fumogeno e lame',d:'Colpisce tutti i nemici con ATK ×3; la squadra recupera il 10% di HP.',cd:5},
+  ps:{id:'regen',d:'Passiva, fattore rigenerante: la squadra recupera il 3% degli HP massimi ogni turno.'},
+  bio:'Vigilante notturno, ricco, scontroso e quasi immortale: le ferite si chiudono da sole, il cattivo umore mai. Ha un gadget per tutto.',
+  q:['Io lavoro da solo. Oggi faccio un\'eccezione.','Le ferite guariscono. Il rancore resta.','Ho un gadget per questo. Ho un gadget per tutto.']},
+ {id:'vipra',name:'Vipra',el:'water',cls:2,key:101,r:3,chibi:'vipraChibi',card:'vipraCard',ch:10,need:11,
+  sk:{id:'hack',n:'Hackeraggio',d:'Ripulisce la board da blocchi, sigilli e bombe; crea 2 blocchi abilità.',cd:5},
+  ps:{id:'clean',d:'Passiva: a ogni turno libera una gemma bloccata, ardente o murata.'},
+  bio:'Hacker di strada con un serpente digitale tatuato addosso. Ruba alle corporazioni, flirta con chiunque, non si fida di nessuno.',
+  q:['Password? Me la dici tu o me la prendo io?','Sistemi violati: tre. Cuori violati: non li conto.','Il firewall era carino. Peccato.']},
+ {id:'ix9',name:'IX-9',el:'light',cls:3,key:201,r:4,chibi:'ix9Chibi',card:'ix9Card',ch:11,need:12,
+  sk:{id:'barrage',n:'Raffica al plasma',d:'3 raffiche su tutti i nemici da ATK ×2.',cd:5},
+  ps:{id:'multi',d:'Passiva: i suoi attacchi colpiscono due volte (il secondo colpo al 40%).'},
+  bio:'Androide da combattimento venuto dal futuro, programmata per una missione che non ricorda. Impara l\'umorismo, con scarsi risultati.',
+  q:['Bersaglio acquisito.','Analisi: probabilità di vittoria 99,7%. Arrotondo per eccesso.','Tornerò. È una promessa, non una minaccia.']});
+HEROES.filter(h=>!h.start).forEach(h=>{A[h.chibi]='img/hero_'+h.chibi+'.png';A[h.card]='img/hero_'+h.card+'.jpg'});
+Object.assign(HEROES[0],{ps:null,bio:'Guerriera impulsiva, prima colpisce e poi chiede. Il fuoco le scorre nelle vene, e a volte anche nei capelli.',q:['Chi devo prendere a spadate?','Ancora!','Il fuoco risolve tutto.']});
+Object.assign(HEROES[1],{ps:null,bio:'Ladra elegante con un debole per l\'oro e per i piani complicati.',q:['Questo lo aggiungo al conto.','Nessuno guarda in alto. Mai.','Prendere in prestito non è rubare.']});
+Object.assign(HEROES[2],{ps:null,bio:'Arciera della foresta, parla con gli alberi e mira al cuore dei problemi.',q:['Il vento è dalla mia.','Silenzio. Ascoltate la foresta.','Una freccia basta.']});
+Object.assign(HEROES[3],{ps:null,bio:'Maga studiosa, curiosa e precisa. Ha sempre una risposta, spesso anche due.',q:['Interessante.','Ho letto qualcosa a riguardo.','Brace, no.']});
+const HERO=Object.fromEntries(HEROES.map(h=>[h.id,h]));
+const owned=h=>!!(S.heroes[h.id]&&S.heroes[h.id].own);
 const heroByEl=el=>HEROES.find(h=>h.el===el);
+/* evoluzione a duplicati (come nei giochi di carte collezionabili): copie + oro; ogni grado aumenta le statistiche e cambia la cornice */
+const EVN=['Base','Lucente','Brillante','Radiosa','Leggendaria','Ultra','Infinita'],EVC=[5,10,20,30,40,50],EVG=[2500,10000,20000,30000,40000,50000],EVM=[1,1.08,1.17,1.27,1.38,1.5,1.65];
+const hev=h=>(S.heroes[h.id]&&S.heroes[h.id].ev)||0;
+const TEAM_POS=['Retro sinistra','Retro destra','Fronte sinistra','Fronte destra'];
 /* evoluzione: ogni grado usa la fascia di curve originale successiva (card_atk/card_hp) */
 const KEYS={1:1,2:51,3:101,4:201,5:301,6:401},EVO_COST={1:3000,2:8000,3:20000,4:60000,5:150000},RNAME={1:'Bronzo',2:'Argento',3:'Oro',4:'Prismatica',5:'Mitica',6:'Leggendaria'},RMAX=6;
 [[301,1.45,1.3],[401,2.1,1.6]].forEach(([k,f,fe])=>{const b=CURVES[201];CURVES[k]={atk:b.atk.map(v=>Math.round(v*f)),hp:b.hp.map(v=>Math.round(v*f)),exp:b.exp.map(v=>Math.round(v*fe))}});
@@ -42,6 +102,8 @@ const ITEMS=[
  [100,5,0,0,2500,40000,'Nucleo di scudo','necklace'],[101,5,0,0,2900,40000,'Casco orbitale','helm']
 ].map(([id,g,cls,atk,hp,price,n,k])=>({id,g,cls,atk,hp,price,n,k}));
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+/* oggetti con illustrazione (le altre arriveranno a blocchi) */
+const ITEM_ART=new Set([1,2,3,17]);
 const SHOP_BY_CH={1:[1,2,3,5,6,7,9,10,11,13,14,15,17,18,33,34,37,38,39,40,41,42],2:[4,8,12,16,20,19,35,58,45,46,47,48],3:[49,50,51,52,57,59,60,61,62,63,64],4:[80,81,82,83,84,85],6:[90,91,92,93,94,95],9:[96,97,98,99,100,101]};
 const chDone=n=>(S.stars[n+'-6']||0)>0;
 const shopList=()=>Object.entries(SHOP_BY_CH).flatMap(([c,l])=>+c===1||chDone(+c-1)?l:[]);
@@ -310,18 +372,54 @@ const GNOCCO={
  '11-6':{post:[['gnocco','Capo, la navetta per il prossimo mondo è pronta! Credo di aver lasciato il pilota automatico su «spazio profondo».'],['eco','Gnocco.'],['gnocco','Lo so, lo so. «Non toccare niente.»']]}};
 Object.entries(GNOCCO).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
 
+/* reclute: comparsa nella storia (meet), ingresso in squadra (join, se le stelle bastano) o rinvio (wait) */
+const RSTORY={
+ bramante:{meet:['1-3',[['bramante','Alt! Questo ponte è sotto la protezione di Sir Bramante della Valle, cavaliere senza macchia e quasi senza ruggine!'],['brace','Proteggi il ponte da un orco?'],['bramante','Lo proteggevo. Poi l\'orco mi ha appeso a quel ramo. Una mano, gentili signore?']]],
+  join:[['bramante','Avete liberato il Treant come avrei fatto io, se solo non fossi rimasto incastrato nell\'armatura.'],['nerea','Cioè per tre giorni.'],['bramante','Quattro. Ma un cavaliere non conta i giorni: conta le imprese! Accetterete la mia spada?'],['aurea','È piegata.'],['bramante','È piegata verso la vittoria.']],
+  wait:[['bramante','Un cavaliere segue solo i veri campioni. Tornate con più stelle sul vostro stendardo e la mia lancia sarà vostra!']]},
+ cesare:{meet:['4-3',[['cesare','Fermi! Chi osa camminare nel Foro senza aver salutato Cesare?'],['brace','Tu chi sei?'],['cesare','Cesare chiede chi è lei. Cesare è stupito. Il Centurione d\'Ombra ha rubato a Cesare la corona e il buonumore. Riportatemi almeno la corona.']]],
+  join:[['cesare','La corona torna sulla testa di Cesare. Cesare è soddisfatto. Cesare scriverà di voi... in una nota a piè di pagina.'],['silvana','Generoso.'],['cesare','Cesare viene con voi. Ogni impresa ha bisogno di un generale, e ogni generale di qualcuno che lo racconti.'],['aurea','Quindi siamo noi a raccontarlo?'],['cesare','Voi combattete. Cesare racconta.']],
+  wait:[['cesare','Cesare apprezza il vostro valore, ma non abbastanza. Più gloria, più stelle, e Cesare marcerà con voi.']]},
+ cleopatra:{meet:['5-3',[['cleopatra','Che rumore. Chi ha svegliato le mummie del mio bisnonno?'],['gnocco','...Io no.'],['cleopatra','Tu, piccolo uomo, mi devi una tomba in ordine. E voi, eroine, mi dovete una Sfinge addormentata.']]],
+  join:[['cleopatra','La Sfinge dorme e lo scarabeo è salvo. Mi avete servita bene.'],['aurea','Servita?'],['cleopatra','Ho detto «aiutata». Era quello che intendevo. Verrò con voi: voglio vedere che faccia fa il Collezionista quando una regina gli porta via la vetrina.'],['nerea','Il Nilo dice sempre di sì, a lei?'],['cleopatra','Il Nilo, Roma, l\'Egitto. Tutti dicono di sì.']],
+  wait:[['cleopatra','Siete carine, ma una regina sceglie solo il meglio. Tornate con più stelle.']]},
+ elena:{meet:['6-3',[['elena','Non guardatemi così. Tutti mi guardano così, ed ecco come finisce: una guerra.'],['brace','Io guardavo il serpente dietro di te.'],['elena','...Oh. Allora mi state simpatiche.']]],
+  join:[['elena','Il Minotauro voleva solo compagnia. Gli uomini e le bestie vogliono sempre qualcosa da me.'],['silvana','E tu cosa vuoi?'],['elena','Per la prima volta? Scegliere. Scelgo voi.'],['aurea','E il pugnale?'],['elena','Viene sempre con me. È il mio accompagnatore più fedele.']],
+  wait:[['elena','Ho già avuto troppi pretendenti. Mostratemi più stelle, e forse vi sceglierò.']]},
+ tomoe:{meet:['7-3',[['tomoe','Ferme.'],['nerea','Chi...'],['tomoe','Ferme. Il tengu sopra di voi aveva l\'arco teso. Ora non più.'],['brace','Bel colpo!'],['tomoe','Era l\'unico possibile.']]],
+  join:[['tomoe','Il Signore senza volto era vuoto. Una maschera e un\'eco.'],['silvana','Combatti con noi?'],['tomoe','Seguo chi colpisce dritto. Voi colpite dritto.'],['brace','Lo prendo come un complimento.'],['tomoe','Era un complimento. Non abituatevi.']],
+  wait:[['tomoe','Non ancora. Allenate la mira. Più stelle.']]},
+ kaori:{meet:['8-3',[['kaori','Ehi! Siete le nuove studentesse trasferite? Anch\'io! Cioè, sono qui da tre anni, ma mi sento nuova ogni giorno!'],['aurea','Quanta energia.'],['kaori','Ho mangiato dodici polpette di riso! Andiamo a sigillare qualche spirito!']]],
+  join:[['kaori','Il Re degli Oni è sigillato! Ho urlato il nome di tutte le mie mosse, l\'avete sentito?'],['nerea','Tutta la città l\'ha sentito.'],['kaori','Vengo con voi! Il mio sogno è diventare la più forte di tutti i mondi! E assaggiare il cibo di ognuno!'],['brace','Finalmente qualcuno che mi capisce.']],
+  wait:[['kaori','Vi alleno io! Ma prima dimostratemi che non mollate: più stelle, e diventiamo una squadra!']]},
+ rancore:{meet:['9-3',[['rancore','Questa città la proteggevo io. Prima che quel Curatore mi rubasse i gadget.'],['aurea','E il potere di guarire?'],['rancore','Quello non si ruba. Ci ha provato. Tre volte.']]],
+  join:[['rancore','I poteri sono tornati ai loro proprietari. Il mio rancore, invece, non se n\'è mai andato.'],['silvana','Vieni con noi?'],['rancore','Io lavoro da solo.'],['aurea','Quindi no?'],['rancore','...Ho già fatto lo zaino. Non ditelo a nessuno.']],
+  wait:[['rancore','Non mi fido di nessuno. Di voi, un po\' meno di nessuno. Tornate con più stelle.']]},
+ vipra:{meet:['10-3',[['vipra','Ciao, bambole. Vi ho viste entrare nel server dalle telecamere. Belle mosse, firewall pessimo.'],['nerea','Chi sei?'],['vipra','Quella che vi ha aperto la porta. Mi dovete un favore. Anzi, due.']]],
+  join:[['vipra','MATRIARCA è spenta e io sono disoccupata. Mi annoio in fretta.'],['aurea','Ti offro un lavoro: rubiamo una collezione intera.'],['vipra','Una ladra che ragiona. Mi piaci.'],['nerea','Non flirtare con la squadra.'],['vipra','Non prometto niente, tesoro.']],
+  wait:[['vipra','Non lavoro con dilettanti. Fatemi vedere più stelle e vi apro tutte le porte.']]},
+ ix9:{meet:['11-3',[['ix9','Unità IX-9. Missione: proteggere il reattore. Stato: missione fallita al 63%.'],['brace','Ti aiutiamo noi.'],['ix9','Analisi: offerta accettata. Nota: Brace ha un tasso di collisioni sopra la media.']]],
+  join:[['ix9','Reattore ripristinato. Missione completata. Nuova missione: nessuna.'],['nerea','Vieni con noi. Te ne diamo una.'],['ix9','Elaboro... Missione accettata: «accompagnare la squadra». Sottomissione: «capire le battute di Brace».'],['brace','Le mie battute sono facilissime!'],['ix9','Errore. Riprovo più tardi.']],
+  wait:[['ix9','Calcolo compatibilità: insufficiente. Raccogliete più stelle e ricalcolerò.']]}};
+Object.assign(SPK,Object.fromEntries(HEROES.filter(h=>!h.start).map(h=>[h.id,{n:h.name,img:'pt_'+h.id,side:'r'}])));
+Object.entries(RSTORY).forEach(([id,r])=>{const st=STORY[r.meet[0]]=STORY[r.meet[0]]||{};st.pre=[...(st.pre||[]),...r.meet[1]]});
+const joinStage=h=>h.ch+'-6',chStars=ch=>[1,2,3,4,5].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
+
 
 
 
 /* salvataggio */
 const KEY='valle-lucciole-v1';
 let S;
-function fresh(){return{v:1,gold:1500,uid:3,heroes:Object.fromEntries(HEROES.map(h=>[h.id,{lv:1,exp:0,eq:[null,null]}])),inv:[{u:1,id:1},{u:2,id:9}],stars:{}}}
+function fresh(){return{v:1,gold:1500,uid:3,heroes:{},inv:[{u:1,id:1},{u:2,id:9}],stars:{}}}
+function migrate(){HEROES.forEach(h=>{const st=S.heroes[h.id]=S.heroes[h.id]||{lv:1,exp:0,eq:[null,null]};if(h.start)st.own=1;if(st.dup==null)st.dup=0;if(st.ev==null)st.ev=0});
+ if(!Array.isArray(S.team)||S.team.length!==4||S.team.some(id=>!HERO[id]||!owned(HERO[id])))S.team=['aurea','nerea','brace','silvana']}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){S=null}if(!S||S.v!==1)S=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
-load();if(!S.seen)S.seen={};
+load();if(!S.seen)S.seen={};migrate();
+const equippedBy=u=>HEROES.find(h=>S.heroes[h.id]&&S.heroes[h.id].eq.includes(u))||null;
 const invItem=u=>{const x=S.inv.find(i=>i.u===u);return x?ITEM[x.id]:null};
-function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)];let atk=c.atk[st.lv-1],hp=c.hp[st.lv-1],ea=0,eh=0;
+function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)],m=EVM[hev(h)];let atk=Math.round(c.atk[st.lv-1]*m),hp=Math.round(c.hp[st.lv-1]*m),ea=0,eh=0;
  st.eq.forEach(u=>{const it=u&&invItem(u);if(!it)return;const m=it.cls===0||it.cls===h.cls?1:.5;ea+=Math.round(it.atk*m);eh+=Math.round(it.hp*m)});
  return{atk:atk+ea,hp:hp+eh,ea,eh}}
 function gainExp(h,x){const st=S.heroes[h.id],c=CURVES[hkey(h)];let up=0;st.exp+=x;while(st.lv<30&&st.exp>=c.exp[st.lv-1]){st.exp-=c.exp[st.lv-1];st.lv++;up++}if(st.lv>=30)st.exp=0;return up}
@@ -330,8 +428,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 function setGold(){$('goldv').textContent=S.gold.toLocaleString('it-IT')}
 /* navigazione */
-function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
- if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='shop')renderShop();setGold();window.scrollTo(0,0)}
+function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
+ if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
 const unlocked=i=>i===0||(STAGES[i].world?STAGES[i].wi===0:false)||(S.stars[STAGES[i-1].id]||0)>0;
@@ -362,32 +460,54 @@ function renderSheet(){const s=STAGES[selStage],foes={};s.waves.flat().forEach(f
  $('sheet').innerHTML=`<button type="button" class="x" id="sheetX" aria-label="Chiudi">✕</button><div class="head">${F.ill?`<img src="img/ill_${F.ill}.jpg" alt="${esc(F.n)}"${tintCSS(F)}>`:`<img class="spr" src="img/spr_${F.img}.webp" alt="${esc(F.n)}">`}<div><div class="note">${esc(chInfo(s.ch).n)}</div><h2>${s.id} · ${esc(s.n)}</h2><p>${esc(s.d)}</p></div></div><div class="chips">${Object.values(foes).map(f=>`<span class="chip">${esc(EN[f.k].n)}${f.weak?` · debole a ${EL[f.weak].n}`:''}</span>`).join('')}<span class="chip">${s.waves.length} ondate</span><span class="chip">★★★ in ${s.par} mosse</span><span class="chip">+${s.gold} oro · +${s.exp} EXP</span></div><div class="acts">${STORY[s.id]&&(S.seen[s.id+'p']||S.seen[s.id+'o'])?'<button class="btn2 story" id="story" type="button" aria-label="Rivedi la storia">📜</button>':''}<button class="btn" id="go" type="button">Combatti</button></div>`;
  $('sheetX').onclick=closeSheet;$('go').onclick=()=>{closeSheet();startStage(selStage)};if($('story'))$('story').onclick=()=>{const st=STORY[s.id];playDialog([...(S.seen[s.id+'p']?st.pre:[]),...(S.seen[s.id+'o']?st.post:[])])}}
 /* squadra */
-function cardHTML(h){const st=S.heroes[h.id],c=EL[h.el];return`<div class="card r${hr(h)}" tabindex="0"><div class="frame"></div><div class="art">${h.card?`<img alt="Illustrazione di ${h.name}" src="${A[h.card]}">`:`<div class="soon">Illustrazione in arrivo</div>`}</div><div class="holo"></div><div class="plate"><b>${h.name}</b><div class="stars">${'★'.repeat(hr(h)+1)}</div></div><svg class="el" viewBox="0 0 34 34"><polygon points="17,1 31,9 31,25 17,33 3,25 3,9" fill="${c.c}" stroke="#fff" stroke-width="2"/><polygon points="17,8 25,13 25,21 17,26 9,21 9,13" fill="${c.l}" opacity=".7"/></svg></div>`}
+function cardHTML(h){const st=S.heroes[h.id],c=EL[h.el];return`<div class="card r${hr(h)} ev${hev(h)}" tabindex="0"><div class="frame"></div><div class="art">${h.card?`<img alt="Illustrazione di ${h.name}" src="${A[h.card]}">`:`<div class="soon">Illustrazione in arrivo</div>`}</div><div class="holo"></div><div class="plate"><b>${h.name}</b><div class="stars">${'★'.repeat(hr(h)+1)}${hev(h)?` <span class="evt">${EVN[hev(h)]}</span>`:''}</div></div><svg class="el" viewBox="0 0 34 34"><polygon points="17,1 31,9 31,25 17,33 3,25 3,9" fill="${c.c}" stroke="#fff" stroke-width="2"/><polygon points="17,8 25,13 25,21 17,26 9,21 9,13" fill="${c.l}" opacity=".7"/></svg></div>`}
 /* album delle figurine: categorie per elemento, scheda grande, immagine a schermo intero */
 const ALBUM_SLOTS={fire:8,water:6,earth:7,light:6};
 function heroArt(h){return h.card?A[h.card]:A[h.chibi]}
-function renderTeam(){if(albCat!=='hero'){$('team').innerHTML=renderAlbumTabs()+renderAlbumCards(albCat);bindAlb();return}$('team').innerHTML=renderAlbumTabs()+ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),tot=Math.max(ALBUM_SLOTS[el],hs.length);
-  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${hs.length} / ${tot}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return`<button type="button" class="fig r${hr(h)}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})${h.card?'':';background-size:contain;background-color:#1a1130'}"></span><b>${h.name}</b><small>Liv. ${st.lv} · ${'★'.repeat(hr(h)+1)}</small></button>`}).join('')}${Array.from({length:tot-hs.length},()=>`<div class="fig empty"><span class="fimg">?</span><b>Da scoprire</b><small>&nbsp;</small></div>`).join('')}</div></div>`}).join('');
+function renderTeam(){if(albCat!=='hero'){$('team').innerHTML=renderAlbumTabs()+renderAlbumCards(albCat);bindAlb();return}$('team').innerHTML=renderAlbumTabs()+`<p class="note">Tocca un personaggio per gestirlo nella sezione Squadra.</p>`+ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),own=hs.filter(owned).length;
+  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${own} / ${hs.length}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return owned(h)?`<button type="button" class="fig r${hr(h)}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})"></span><b>${h.name}</b><small>Liv. ${st.lv} · ${'★'.repeat(hr(h)+1)}</small></button>`:`<div class="fig empty"><span class="fimg lockimg" style="background-image:url(${A[h.chibi]})"></span><b>Da reclutare</b><small>Cap. ${h.ch} · ${h.need}★</small></div>`}).join('')}</div></div>`}).join('');
  $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHero(b.dataset.h));bindAlb()}
 function bindAlb(){$('team').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{albCat=b.dataset.a;renderTeam()});$('team').querySelectorAll('.cfig[data-c]').forEach(b=>b.onclick=()=>openCard(b.dataset.c))}
-function openHero(id){const h=HEROES.find(x=>x.id===id),st=S.heroes[h.id],s=stats(h),c=CURVES[hkey(h)],need=c.exp[st.lv-1];
- $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="hdet"><div class="hcard" id="hzoom" role="button" tabindex="0" aria-label="Ingrandisci">${cardHTML(h)}</div><div><h2>${h.name}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}</div>
- <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
- <div class="st"><span>ATK ${s.atk}${s.ea?` <small>+${s.ea}</small>`:''}</span><span>HP ${s.hp}${s.eh?` <small>+${s.eh}</small>`:''}</span></div></div></div>
- <div class="skill"><b>${h.sk.n}</b> · ${h.sk.d} Ricarica ${h.sk.cd} turni.</div>
- ${st.lv>=30&&hr(h)<RMAX?`<button type="button" class="btn evo" data-evo="${h.id}"${S.gold<EVO_COST[hr(h)]?' disabled':''}>Evolvi a ${RNAME[hr(h)+1]} · ${EVO_COST[hr(h)].toLocaleString('it-IT')} oro</button>`:`<div class="note" style="margin:0 0 8px">${hr(h)<RMAX?'Evoluzione a '+RNAME[hr(h)+1]+' al livello 30':'Grado massimo'}</div>`}
- <h3 class="sub">Equipaggiamento</h3><div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}" data-k="${k}">${it?icon(it.k)+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div>
+/* ===== SQUADRA: formazione, livello, evoluzione, equipaggiamento (tutto in una pagina, senza finestre sovrapposte) ===== */
+let sqHero='brace',sqSlot=null,sqEq=null;
+const itemArt=it=>ITEM_ART.has(it.id)?`<img class="iart" src="img/item_${it.id}.jpg" alt="">`:icon(it.k);
+function openHero(id){sqHero=id;sqSlot=null;sqEq=null;show('squad')}
+function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];const h=HERO[sqHero],st=S.heroes[h.id],s=stats(h),c=CURVES[hkey(h)],need=c.exp[st.lv-1],ev=hev(h);
+ const slot=(i)=>{const x=HERO[S.team[i]];return`<button type="button" class="fslot p${i}${sqSlot===i?' on':''}" data-act="slot" data-i="${i}" style="--c:${EL[x.el].c}"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>${TEAM_POS[i]}</small></button>`};
+ const els=S.team.map(id=>HERO[id].el),miss=ELS.filter(e=>!els.includes(e));
+ const trainCost=Math.round(need*.25)*3,canTrain=st.lv<30;
+ const eqList=sqEq===null?'':`<div class="eqpick"><div class="eqh"><b>Slot ${sqEq+1}: scegli un oggetto</b><button type="button" class="btn2 sm" data-act="eqclose">Chiudi</button></div>${st.eq[sqEq]?`<button type="button" class="btn2 wide" data-act="unequip">Togli l'oggetto dallo slot</button>`:''}
+  ${S.inv.length?S.inv.map(x=>({...ITEM[x.id],u:x.u})).sort((p,q)=>(q.cls===h.cls)-(p.cls===h.cls)||q.atk+q.hp/30-(p.atk+p.hp/30)).map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5,cur=st.eq[sqEq]===it.u;
+  return`<button type="button" class="eqrow${cur?' cur':''}" data-act="equip" data-u="${it.u}"${cur?' disabled':''}><span class="eqi">${itemArt(it)}</span><span class="eqt"><b>${esc(it.n)}</b><small>${CLS[it.cls]}${by?' · su '+esc(by.name):''}</small></span><span class="eqv">${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?'<small>50%</small>':''}</span></button>`}).join(''):'<p class="note">Inventario vuoto: compra qualcosa in Negozio o vinci un livello.</p>'}</div>`;
+ $('squad').innerHTML=`<h3 class="sub">Formazione</h3><p class="note">Tocca una posizione, poi un personaggio per metterlo lì. Retro e fronte cambiano solo il punto in cui compaiono in battaglia. Puoi ripetere lo stesso colore: ogni gemma di quel colore fa attaccare tutti i personaggi di quel colore.</p>
+ <div class="form">${[0,1,2,3].map(slot).join('')}</div>
+ ${miss.length?`<p class="note warn">Nessun personaggio di ${miss.map(e=>EL[e].n).join(', ')}: le gemme di quel colore attaccano a metà potenza.</p>`:''}
+ ${sqSlot!==null?`<p class="note hint2">Scegli chi mettere in <b>${TEAM_POS[sqSlot]}</b> <button type="button" class="btn2 sm" data-act="cancel">Annulla</button></p>`:''}
+ <h3 class="sub">Personaggi</h3><div class="roster">${HEROES.map(x=>{const o=owned(x),inT=S.team.includes(x.id);return o?`<button type="button" class="rfig${x.id===sqHero?' sel':''}${inT?' inteam':''}" data-act="hero" data-h="${x.id}" style="--c:${EL[x.el].c}"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>Liv. ${S.heroes[x.id].lv}${hev(x)?' · '+EVN[hev(x)]:''}</small>${inT?'<i>in squadra</i>':''}</button>`:`<div class="rfig lock"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>Cap. ${x.ch} · ${x.need}★</small></div>`}).join('')}</div>
+ <div class="sqd"><div class="sqcard" data-act="zoom">${cardHTML(h)}</div><div class="sqinfo"><h2>${esc(h.name)}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}</div>
+  <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
+  <div class="st"><span>ATK ${s.atk}${s.ea?` <small>+${s.ea}</small>`:''}</span><span>HP ${s.hp}${s.eh?` <small>+${s.eh}</small>`:''}</span></div>
+  ${canTrain?`<button type="button" class="btn2 wide" data-act="train"${S.gold<trainCost?' disabled':''}>Allenamento: +${Math.round(need*.25)} EXP · ${trainCost.toLocaleString('it-IT')} oro</button>`:''}</div></div>
+ <div class="evo2"><div class="evh"><b>Evoluzione: ${EVN[ev]}</b><span>${'◆'.repeat(ev)}${'◇'.repeat(6-ev)}</span></div>
+  ${ev<6?`<div class="evbar"><i style="width:${Math.min(100,st.dup/EVC[ev]*100)}%"></i><span>Copie ${st.dup} / ${EVC[ev]}</span></div><button type="button" class="btn wide" data-act="evolve"${st.dup<EVC[ev]||S.gold<EVG[ev]?' disabled':''}>Evolvi a ${EVN[ev+1]} · ${EVC[ev]} copie + ${EVG[ev].toLocaleString('it-IT')} oro</button><p class="note">Le copie arrivano dalle buste, dallo scambio punti e rigiocando il livello in cui il personaggio si è unito a voi. Ogni grado: statistiche più alte e una cornice nuova.</p>`:'<p class="note">Grado massimo raggiunto.</p>'}</div>
+ <div class="skill"><b>${esc(h.sk.n)}</b> · ${esc(h.sk.d)} Ricarica ${h.sk.cd} turni.</div>${h.ps?`<div class="skill">${esc(h.ps.d)}</div>`:''}<p class="note">${esc(h.bio||'')}</p>
+ <h3 class="sub">Equipaggiamento</h3><div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}${sqEq===k?' on':''}" data-act="eq" data-k="${k}">${it?itemArt(it)+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div>${eqList}
  <p class="note" style="margin:10px 0 0">Oggetti della propria classe al 100%, di un'altra classe al 50%; "Tutte le classi" sempre al 100%.</p>`;
- $('modal').classList.add('on','big');$('cls').onclick=closeModal;
- $('hzoom').onclick=()=>{const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${h.name}">`;f.classList.add('on')};
- $('modalBox').querySelectorAll('.slot').forEach(b=>b.onclick=()=>pickItem(h.id,+b.dataset.k));
- $('modalBox').querySelectorAll('[data-evo]').forEach(b=>b.onclick=()=>{const r=hr(h),cost=EVO_COST[r];if(S.gold<cost||st.lv<30)return;S.gold-=cost;st.r=r+1;st.lv=1;st.exp=0;save();setGold();renderTeam();openHero(id);toast(h.name+' è evoluta: '+RNAME[r+1]+'!')});tilt($('modalBox'))}
-function pickItem(hid,k){const h=HEROES.find(x=>x.id===hid),cur=S.heroes[hid].eq[k];
- const list=S.inv.map(x=>({...ITEM[x.id],u:x.u})).sort((a,b)=>(b.cls===h.cls)-(a.cls===h.cls)||b.atk+b.hp/30-(a.atk+a.hp/30));
- $('modal').classList.remove('big');$('modalBox').innerHTML=`<h2>Slot ${k+1} · ${h.name}</h2>${list.length?'':'<p class="note">Inventario vuoto: compra qualcosa al Negozio o vinci un livello.</p>'}<div class="items">${list.map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5;return`<div class="item"><div class="ico">${icon(it.k)}<b>${esc(it.n)}</b></div><span class="cls">${CLS[it.cls]}${by?` · su ${by.name}`:''}</span><span class="val">${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?' (50%)':''}</span><button type="button" class="btn2" data-u="${it.u}"${it.u===cur?' disabled':''}>${it.u===cur?'Equipaggiato':'Equipaggia'}</button></div>`}).join('')}</div><div class="row2" style="margin-top:14px">${cur?'<button type="button" class="btn2" id="unq">Rimuovi</button>':''}<button type="button" class="btn" id="cls">Indietro</button></div>`;
- $('modal').classList.add('on');$('cls').onclick=closeModal;$('cls').onclick=()=>openHero(hid);if($('unq'))$('unq').onclick=()=>{S.heroes[hid].eq[k]=null;save();renderTeam();openHero(hid)};
- $('modalBox').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const u=+b.dataset.u;HEROES.forEach(o=>{const q=S.heroes[o.id].eq;q.forEach((x,i)=>{if(x===u)q[i]=null})});S.heroes[hid].eq[k]=u;save();renderTeam();openHero(hid);toast('Equipaggiato')})}
+ tilt($('squad'))}
+$('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const act=b.dataset.act,h=HERO[sqHero],st=S.heroes[sqHero];
+ if(act==='slot'){const i=+b.dataset.i;sqSlot=sqSlot===i?null:i}
+ else if(act==='cancel')sqSlot=null;
+ else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;sqEq=null}}
+ else if(act==='zoom'){const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on');return}
+ else if(act==='train'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],cost=Math.round(need*.25)*3;if(S.gold<cost)return;S.gold-=cost;const up=gainExp(h,Math.round(need*.25));save();setGold();if(up)toast(h.name+' sale al livello '+st.lv+'!')}
+ else if(act==='evolve'){const e=hev(h);if(e>=6||st.dup<EVC[e]||S.gold<EVG[e])return;st.dup-=EVC[e];S.gold-=EVG[e];st.ev=e+1;save();setGold();toast(h.name+': '+EVN[e+1]+'!')}
+ else if(act==='eq'){const k=+b.dataset.k;sqEq=sqEq===k?null:k}
+ else if(act==='eqclose')sqEq=null;
+ else if(act==='unequip'){st.eq[sqEq]=null;sqEq=null;save();toast('Oggetto rimosso')}
+ else if(act==='equip'){const u=+b.dataset.u;HEROES.forEach(o=>{const q=S.heroes[o.id].eq;q.forEach((x,i)=>{if(x===u)q[i]=null})});st.eq[sqEq]=u;sqEq=null;save();toast('Equipaggiato')}
+ const y=window.scrollY;renderSquad();window.scrollTo(0,y)});
 $('play').onclick=()=>show('lobby');
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 /* dialoghi */
 const OWL='<svg viewBox="0 0 80 80"><ellipse cx="40" cy="48" rx="24" ry="26" fill="#8a6a4a"/><ellipse cx="40" cy="54" rx="15" ry="17" fill="#e8d3a0"/><path d="M18 30l6-14 10 10M62 30l-6-14-10 10" fill="#8a6a4a"/><circle cx="30" cy="36" r="10" fill="#fff"/><circle cx="50" cy="36" r="10" fill="#fff"/><circle cx="30" cy="37" r="5" fill="#1a1030"/><circle cx="50" cy="37" r="5" fill="#1a1030"/><path d="M24 27h12M44 27h12" stroke="#4a3a2a" stroke-width="3"/><path d="M37 44l3 6 3-6z" fill="#e8a03a"/><path d="M28 60q-4 6 0 10M52 60q4 6 0 10" stroke="#6a4a2a" stroke-width="2" fill="none"/><circle cx="54" cy="37" r="11" fill="none" stroke="#e8b85a" stroke-width="2"/></svg>';
 const HOOD='<svg viewBox="0 0 80 80"><path d="M40 6C22 6 12 24 12 44v30h56V44C68 24 58 6 40 6z" fill="#2a1a3a"/><path d="M40 14c-11 0-18 12-18 26 0 10 6 16 18 16s18-6 18-16c0-14-7-26-18-26z" fill="#0a0612"/><ellipse cx="33" cy="38" rx="4" ry="2" fill="#c86bff"/><ellipse cx="47" cy="38" rx="4" ry="2" fill="#c86bff"/><path d="M26 66l14-8 14 8" stroke="#e8b85a" stroke-width="2" fill="none"/><circle cx="40" cy="62" r="4" fill="#7de3ff"/></svg>';
@@ -398,14 +518,14 @@ function playDialog(lines){return new Promise(res=>{let i=0;const d=$('dlg');
   d.querySelector('.skip').onclick=ev=>{ev.stopPropagation();i=lines.length;step()}};
  d.onclick=step;d.classList.add('on');step()})}
 /* menu principale */
-const NEWS=['Oltre i portali: 8 nuovi capitoli, da Roma alla stazione orbitale','Nuovi gradi di evoluzione: Mitica e Leggendaria','Ogni capitolo nuovo ha una meccanica: gemme bloccate, gemme a tempo o barriere','Capitolo 3: le Isole del Cielo sono aperte','Le eroine al livello 30 possono evolvere nella Sala delle Rune','I blocchi Super nascono a 3 e 5 combo','Ogni nemico ha una debolezza: guarda l\'esagono colorato accanto alla sua barra','Nuovi oggetti in Bottega dopo ogni capitolo completato'];
-function renderLobby(){const MAIN=STAGES.filter(s=>!s.world),tot=MAIN.reduce((a,s)=>a+(S.stars[s.id]||0),0),lv=Math.round(HEROES.reduce((a,h)=>a+S.heroes[h.id].lv,0)/HEROES.length),stones=[1,2,3].filter(chDone).length;
+const NEWS=['Nove nuovi personaggi da reclutare, uno per mondo: completa il capitolo con abbastanza stelle','Nuova sezione Squadra: formazione, livello, evoluzione ed equipaggiamento','Evoluzione a copie: ogni grado cambia la cornice della carta','Oltre i portali: 8 nuovi capitoli, da Roma alla stazione orbitale','Nuovi gradi di evoluzione: Mitica e Leggendaria','Ogni capitolo nuovo ha una meccanica: gemme bloccate, gemme a tempo o barriere','Capitolo 3: le Isole del Cielo sono aperte','Le eroine al livello 30 possono evolvere nella Sala delle Rune','I blocchi Super nascono a 3 e 5 combo','Ogni nemico ha una debolezza: guarda l\'esagono colorato accanto alla sua barra','Nuovi oggetti in Bottega dopo ogni capitolo completato'];
+function renderLobby(){const MAIN=STAGES.filter(s=>!s.world),tot=MAIN.reduce((a,s)=>a+(S.stars[s.id]||0),0),lv=Math.round(S.team.reduce((a,id)=>a+S.heroes[id].lv,0)/4),stones=[1,2,3].filter(chDone).length;
  $('res').innerHTML=`<span><i>⚔</i>Liv. squadra ${lv}</span><span><i>★</i>${tot} / ${MAIN.length*3}</span><span><i>◆</i>Pietre ${stones} / 3</span>`;
  $('newsTxt').textContent=NEWS.join('   ·   ');requestAnimationFrame(()=>{document.querySelector('.lob').style.setProperty('--st',($('topbar').offsetHeight+18)+'px')})}
 $('oQuest').onclick=()=>show('map');
 document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Prossimamente: nel gioco originale era una modalità online'));
 document.querySelectorAll('[data-side=missions]').forEach(b=>b.onclick=()=>{const rows=Object.entries(CHAPTERS).map(([c,ch])=>{const ss=STAGES.filter(s=>s.ch==c&&!s.world),st=ss.reduce((a,s)=>a+(S.stars[s.id]||0),0);return`<li>${esc(ch.n)}<b>${st} / ${ss.length*3} ★</b></li>`}).join('');
- $('modalBox').innerHTML=`<h2>Missioni</h2><ul class="rew" style="max-width:none">${rows}<li>Eroine evolute<b>${HEROES.filter(h=>hr(h)>h.r).length} / 4</b></li><li>Oggetti posseduti<b>${S.inv.length}</b></li></ul><div class="row2"><button type="button" class="btn" id="cls">Chiudi</button></div>`;$('modal').classList.add('on');$('cls').onclick=closeModal});
+ $('modalBox').innerHTML=`<h2>Missioni</h2><ul class="rew" style="max-width:none">${rows}<li>Personaggi reclutati<b>${HEROES.filter(owned).length} / ${HEROES.length}</b></li><li>Personaggi evoluti<b>${HEROES.filter(h=>hev(h)>0).length}</b></li><li>Oggetti posseduti<b>${S.inv.length}</b></li></ul><div class="row2"><button type="button" class="btn" id="cls">Chiudi</button></div>`;$('modal').classList.add('on');$('cls').onclick=closeModal});
 document.querySelectorAll('[data-side=notice]').forEach(b=>b.onclick=()=>{$('modalBox').innerHTML=`<h2>Avvisi</h2><ul class="rew" style="max-width:none">${NEWS.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="row2"><button type="button" class="btn" id="cls">Chiudi</button></div>`;$('modal').classList.add('on');$('cls').onclick=closeModal});
 function closeModal(){$('modal').classList.remove('on','big')}
 $('fs').onclick=()=>$('fs').classList.remove('on');$('sheetBg').onclick=closeSheet;

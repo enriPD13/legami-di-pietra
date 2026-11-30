@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1a1030">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -314,6 +314,48 @@ nav button:disabled{opacity:.45}
 .xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .xc{border:0;background:none;padding:0;color:var(--ink);font:800 11px Nunito;cursor:pointer;display:grid;gap:2px}.xc:disabled{opacity:.4}
 .cbig{width:min(260px,70%);margin:0 auto;cursor:zoom-in}.cbig .cc{border-width:4px}.cbig .cn{font-size:15px}.cbig .cr{font-size:14px}
+
+/* niente zoom con doppio tocco, niente rimbalzi della pagina */
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+/* barra di navigazione fissa in basso: il contenuto lascia lo spazio per non coprire i pulsanti */
+nav{position:fixed!important;left:50%;transform:translateX(-50%);width:min(520px,100%);bottom:0;background:#120b22!important;border-top:1px solid #e8b85a33;gap:4px!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important}
+nav button{min-height:50px;font-size:11px!important}
+.app{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.app.nonav{padding-bottom:0}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+#v-squad{padding:4px 12px 16px}
+#v-squad .note.warn{color:#ffb07a}#v-squad .hint2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#ffe08a}
+.btn2.sm{min-height:34px;padding:0 12px;font-size:13px}.wide{width:100%;margin:6px 0}
+.form{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border-radius:16px;background:linear-gradient(#2a1d4f99,#1a1130cc),url(img/bg_battle.jpg) center/cover;border:1px solid #e8b85a55}
+.fslot{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px;border-radius:14px;border:2px solid var(--c);background:#0007;color:#fff;font:inherit;cursor:pointer;min-height:118px}
+.fslot.p2,.fslot.p3{transform:translateY(0)}.fslot.p0,.fslot.p1{opacity:.95}
+.fslot img{height:70px;max-width:100%;object-fit:contain;pointer-events:none}.fslot b{font-size:13px;line-height:1.1}.fslot small{font-size:10.5px;color:var(--mute)}
+.fslot.on{box-shadow:0 0 0 3px #fff,0 0 18px #ffe08a;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 3px #ffe08a,0 0 26px #ffe08a}}
+.roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rfig{position:relative;display:flex;flex-direction:column;align-items:center;padding:5px 3px;border-radius:12px;border:2px solid #ffffff22;background:#1a1130;color:#fff;font:inherit;cursor:pointer;border-bottom:3px solid var(--c,#888)}
+.rfig img{height:54px;max-width:100%;object-fit:contain;pointer-events:none}.rfig b{font-size:11px;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.rfig small{font-size:9.5px;color:#ffd34d}
+.rfig i{position:absolute;top:3px;right:3px;font:900 8px Nunito;font-style:normal;background:#e8b85a;color:#2a1a05;border-radius:6px;padding:0 4px}
+.rfig.sel{border-color:#ffe08a;background:#3a2a6b}.rfig.lock{cursor:default;opacity:.55}.rfig.lock img{filter:brightness(0) drop-shadow(0 0 2px #fff6)}
+.sqd{display:grid;grid-template-columns:42% minmax(0,1fr);gap:12px;margin:14px 0 8px;align-items:start}.sqinfo h2{margin:0}.sqinfo .lv,.sqinfo .st{margin:6px 0}
+.evo2{background:#0005;border:1px solid #e8b85a44;border-radius:14px;padding:10px;margin:8px 0}.evh{display:flex;justify-content:space-between;color:#ffe08a}
+.evbar{position:relative;height:20px;border-radius:10px;background:#000a;overflow:hidden;margin:6px 0;border:1px solid #e8b85a55}.evbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b06aff,#ffd36a)}.evbar span{position:relative;display:block;text-align:center;font:800 12px/20px Nunito}
+.slot.on{border-color:#fff;background:#e8b85a33}
+.eqpick{margin-top:8px;border:1px solid #e8b85a66;border-radius:14px;padding:8px;background:#0006}.eqh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.eqrow{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:56px;margin:4px 0;padding:5px 8px;border-radius:12px;border:1px solid #e8b85a44;background:#1a1130;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.eqrow.cur{border-color:#8dffb0;opacity:.7}.eqi svg,.eqi img{width:44px;height:44px;display:block;border-radius:8px;object-fit:cover}.eqt b{display:block;font-size:14px;line-height:1.15}.eqt small{color:var(--mute);font-size:11px}.eqv{font-weight:900;color:#8dffb0;font-size:13px;text-align:right}.eqv small{display:block;color:#ffb07a;font-size:10px}
+.slot img.iart,.slot svg{flex:none;width:34px;height:34px;border-radius:6px;object-fit:cover}
+.fimg.lockimg{background-size:contain!important;filter:brightness(0) drop-shadow(0 0 2px #fff6)}
+.evt{font:900 9px Nunito;color:#2a1a05;background:#ffe08a;border-radius:6px;padding:0 4px;vertical-align:middle}
+/* cornici di evoluzione */
+.card.ev1 .frame{box-shadow:0 0 0 2px #8dffb0}
+.card.ev2 .art img{transform:scale(1.08)}
+.card.ev3 .frame{box-shadow:0 0 14px #6ad0ff,0 0 0 2px #6ad0ff}
+.card.ev4 .holo{opacity:.5;animation:holo 4s linear infinite}
+.card.ev5 .frame{background:conic-gradient(from 0deg,#fff3b0,#e8b85a,#8a5a10,#fff3b0,#e8b85a,#fff3b0)!important;animation:spin 5s linear infinite;box-shadow:0 0 20px #ffd36a}
+.card.ev6 .frame{background:conic-gradient(from 0deg,#ff3a6a,#ffd36a,#7dffb0,#6ad0ff,#b06aff,#ff3a6a)!important;animation:spin 2.5s linear infinite;box-shadow:0 0 26px #fff}
+.card.ev6 .art img{transform:scale(1.12)}
+.cc .ci-img{background-color:#0005}
 </style>
 </head>
 <body>
@@ -348,11 +390,12 @@ nav button:disabled{opacity:.45}
 
 <section id="v-team"><h2 class="albtitle">Album</h2><div id="team"></div><button class="btn2" id="wipe" type="button">Azzera progressi</button></section>
 
+<section id="v-squad"><div id="squad"></div></section>
 <section id="v-summon"><div id="buste"></div></section>
 
 <section id="v-shop"><div class="banner"><h2>Bottega</h2></div><div class="tabs"><button type="button" data-t="buy" aria-pressed="true">Negozio</button><button type="button" data-t="inv" aria-pressed="false">Inventario</button></div><div class="items" id="shop"></div></section>
 
-<nav id="nav" class="hide"><button data-v="lobby" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Principale</span></button><button data-v="map" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v16M15 5v16" stroke="currentColor" stroke-width="2"/></svg><span>Mappa</span></button><button data-v="team" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" fill="currentColor" opacity=".6"/></svg><span>Carte</span></button><button data-v="summon" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l2.5 8L12 20l-2.5-8z" fill="currentColor"/></svg><span>Buste</span></button><button data-v="shop" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="currentColor"/><path d="M8 8a4 4 0 018 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Negozio</span></button></nav>
+<nav id="nav" class="hide"><button data-v="lobby" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Principale</span></button><button data-v="map" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v16M15 5v16" stroke="currentColor" stroke-width="2"/></svg><span>Mappa</span></button><button data-v="squad" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><circle cx="16" cy="8" r="3.2" fill="currentColor" opacity=".7"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6zM12 20c0-3 2-6 6-6s4 2 4 6z" fill="currentColor"/></svg><span>Squadra</span></button><button data-v="team" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" fill="currentColor" opacity=".6"/></svg><span>Carte</span></button><button data-v="summon" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l2.5 8L12 20l-2.5-8z" fill="currentColor"/></svg><span>Buste</span></button><button data-v="shop" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="currentColor"/><path d="M8 8a4 4 0 018 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Negozio</span></button></nav>
 </div>
 <div class="pkov" id="pkov"></div><div class="fs" id="fs" role="dialog" aria-label="Immagine a schermo intero"></div><div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>

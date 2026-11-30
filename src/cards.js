@@ -26,13 +26,15 @@ function addCard(c){CARDS.push(c);CARD[c.id]=c}
  const seen=new Set();
  Object.keys(CHAPTERS).map(Number).sort((a,b)=>a-b).forEach(ch=>{const p=packOfCh(ch);[...(mobsByCh[ch]||[])].forEach(k=>{if(seen.has(k))return;seen.add(k);const e=EN[k];
    addCard({id:'m:'+k,t:e.boss?'boss':'mob',r:e.boss?3:1,n:e.n,img:'img/spr_'+e.img+'.webp',pack:[p],ch,cat:'best'})})});
- ITEMS.forEach(it=>addCard({id:'i:'+it.id,t:'item',r:it.g<=2?2:it.g===3?3:4,n:it.n,item:it.id,pack:['valle','antichi','futuri'],cat:'item'}));
- const HP={brace:'valle',silvana:'valle',aurea:'antichi',nerea:'futuri'};
+ ITEMS.forEach(it=>addCard({id:'i:'+it.id,t:'item',r:it.g<=2?2:it.g===3?3:4,n:it.n,item:it.id,img:ITEM_ART.has(it.id)?'img/item_'+it.id+'.jpg':null,pack:['valle','antichi','futuri'],cat:'item'}));
+ const HP={brace:'valle',silvana:'valle',aurea:'antichi',nerea:'futuri',bramante:'valle',cesare:'antichi',cleopatra:'antichi',elena:'antichi',tomoe:'antichi',kaori:'futuri',rancore:'futuri',vipra:'futuri',ix9:'futuri'};
  HEROES.forEach(h=>{addCard({id:'h:'+h.id,t:'hero',r:5,n:h.name,hero:h.id,img:A[h.card||h.chibi],pack:[HP[h.id]],cat:'hero'});
   addCard({id:'x:'+h.id,t:'hero',r:7,n:h.name+' · immersiva',hero:h.id,img:A[h.card||h.chibi],pack:[HP[h.id]],cat:'spec',fx:'holo'});
   addCard({id:'c:'+h.id,t:'hero',r:8,n:h.name+' · corona',hero:h.id,img:A[h.card||h.chibi],pack:['valle','antichi','futuri'],cat:'spec',fx:'gold'})});
  [['lumen','Gufo Lumen','valle'],['collezionista','Il Collezionista','antichi'],['gnocco','Gnocco','futuri']].forEach(([k,n,p])=>addCard({id:'p:'+k,t:'npc',r:6,n,img:'img/pt_'+k+'.jpg',pack:[p],cat:'spec'}))})();
-const HERO_EXP={5:400,7:1500,8:4000};
+const HERO_EXP={5:400,7:1500,8:4000},HERO_DUP={5:2,7:6,8:12};
+/* le carte di un personaggio escono dalle buste solo dopo averlo reclutato nella storia */
+const cardOk=c=>c.t!=='hero'||owned(HERO[c.hero]);
 /* ---- stato ---- */
 const H12=12*3600e3,H1=3600e3,DAYKEY=t=>new Date(t-6*H1).toISOString().slice(0,10);
 function ensureC(){const n=Date.now();if(!S.cs)S.cs={cards:{},pts:0,pst:2*H12,pt:n,wst:5*H12,wt:n,hg:6,whg:12,wpUsed:{},dm:null,opened:0,firstFree:1};
@@ -43,15 +45,15 @@ const MISS=[['login','Accedi al gioco'],['open1','Apri 1 busta'],['open2','Apri 
 const fmtT=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/H1),m=Math.floor(ms%H1/60e3),s=Math.floor(ms%60e3/1e3);return`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
 /* ---- estrazione ---- */
 function rollR(tab,rng=Math.random){const tot=Object.values(tab).reduce((a,b)=>a+b,0);let x=rng()*tot;for(const[r,p]of Object.entries(tab)){x-=p;if(x<0)return+r}return+Object.keys(tab).pop()}
-function pickCard(pack,r,rng=Math.random){let pool=CARDS.filter(c=>c.r===r&&c.pack.includes(pack));if(!pool.length)pool=CARDS.filter(c=>c.r===r);return pool[Math.floor(rng()*pool.length)]}
+function pickCard(pack,r,rng=Math.random){let pool=CARDS.filter(c=>c.r===r&&c.pack.includes(pack)&&cardOk(c));if(!pool.length)pool=CARDS.filter(c=>c.r===r&&cardOk(c));return pool[Math.floor(rng()*pool.length)]}
 function rollPack(pack,rng=Math.random){if(rng()<.0005)return{rare:1,cards:[0,1,2,3,4].map(()=>pickCard(pack,rollR(RARE_P,rng),rng))};
  return{rare:0,cards:[pickCard(pack,1,rng),pickCard(pack,1,rng),pickCard(pack,1,rng),pickCard(pack,rollR(SLOT4,rng),rng),pickCard(pack,rollR(SLOT5,rng),rng)]}}
 function grant(card){const c=ensureC(),isNew=!c.cards[card.id];c.cards[card.id]=(c.cards[card.id]||0)+1;let note='';
  if(card.t==='item'){S.inv.push({u:S.uid++,id:card.item});note='nell\'inventario'}
- if(card.t==='hero'){const h=HEROES.find(x=>x.id===card.hero);if(h){const up=gainExp(h,HERO_EXP[card.r]||300);note=`${h.name} +${HERO_EXP[card.r]} EXP${up?' · liv. '+S.heroes[h.id].lv:''}`}}
+ if(card.t==='hero'){const h=HEROES.find(x=>x.id===card.hero);if(h){const st=S.heroes[h.id],d=HERO_DUP[card.r]||1;st.dup+=d;note=`${h.name}: +${d} copie per l'evoluzione`}}
  return{isNew,note}}
 /* ---- disegno carta ---- */
-function cardFace(card,o={}){const own=(ensureC().cards[card.id]||0);const img=card.t==='item'?`<span class="ci-ico">${icon(ITEM[card.item].k)}</span>`:`<span class="ci-img${card.t==='mob'||card.t==='boss'?' spr':''}" style="background-image:url(${card.img})"></span>`;
+function cardFace(card,o={}){const own=(ensureC().cards[card.id]||0);const img=card.t==='item'&&!card.img?`<span class="ci-ico">${icon(ITEM[card.item].k)}</span>`:`<span class="ci-img${card.t==='mob'||card.t==='boss'?' spr':''}" style="background-image:url(${card.img})"></span>`;
  return`<div class="cc r${card.r}${card.fx?' fx-'+card.fx:''}${o.small?' sm':''}">${img}<b class="cn">${esc(card.n)}</b><span class="cr">${RAR[card.r].s}</span>${o.isNew?'<span class="cnew">NUOVA</span>':''}${o.count&&own>1?`<span class="ccount">×${own}</span>`:''}</div>`}
 /* ---- schermata buste ---- */
 let packSel=0,bTimer=null;
@@ -112,7 +114,7 @@ function wonderPick(id){const c=ensureC(),o=wpOffers().find(x=>x.id===id);if(!o|
    setTimeout(()=>els.forEach(x=>x.classList.remove('down')),900);
    setTimeout(()=>{ov.querySelector('.hint').innerHTML=`Hai preso <b>${esc(card.n)}</b>${g.isNew?' · NUOVA':''}${g.note?' · '+esc(g.note):''}<br><button type="button" class="btn" id="wpok">OK</button>`;$('wpok').onclick=e2=>{e2.stopPropagation();ov.classList.remove('on');ov.innerHTML='';delete ov.dataset.done;renderBuste()}},1300)})},2900)}
 /* ---- scambio punti ---- */
-function ptsExchange(){const c=ensureC(),P=PACKS[packSel],list=CARDS.filter(x=>x.pack.includes(P.id)&&x.t!=='item').sort((a,b)=>b.r-a.r);
+function ptsExchange(){const c=ensureC(),P=PACKS[packSel],list=CARDS.filter(x=>x.pack.includes(P.id)&&x.t!=='item'&&cardOk(x)).sort((a,b)=>b.r-a.r);
  $('modalBox').innerHTML=`<h2>Scambio punti · ${esc(P.n)}</h2><p class="note">Hai ◈ ${c.pts} punti. Ogni busta aperta ne dà 5.</p><div class="xgrid">${list.map(x=>`<button type="button" class="xc" data-id="${x.id}"${c.pts<PTS_COST[x.r]?' disabled':''}>${cardFace(x,{small:1,count:1})}<span>◈ ${PTS_COST[x.r]}</span></button>`).join('')}</div><button type="button" class="btn" id="cls" style="margin-top:12px;width:100%">Chiudi</button>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;
  $('modalBox').querySelectorAll('.xc').forEach(b=>b.onclick=()=>{const x=CARD[b.dataset.id],cost=PTS_COST[x.r];if(c.pts<cost)return;c.pts-=cost;const g=grant(x);save();toast(`${x.n}${g.isNew?' (nuova)':''}`);ptsExchange()})}
@@ -128,4 +130,4 @@ function renderAlbumCards(cat){const c=ensureC(),list=CARDS.filter(x=>x.cat===ca
 function openCard(id){const x=CARD[id],c=ensureC();
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${cardFace(x)}</div><h2 style="margin:10px 0 0">${esc(x.n)}</h2><p class="note">${RAR[x.r].s} ${RAR[x.r].n} · possedute: ${c.cards[id]||0}${x.t==='item'?` · ${CLS[ITEM[x.item].cls]} · ${ITEM[x.item].atk?'ATK +'+ITEM[x.item].atk:'HP +'+ITEM[x.item].hp}`:''}</p><p class="note">Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;
- $('czoom').onclick=()=>{if(x.t==='item')return;const f=$('fs');f.innerHTML=`<img src="${x.img}" alt="${esc(x.n)}">`;f.classList.add('on')}}
+ $('czoom').onclick=()=>{if(!x.img)return;const f=$('fs');f.innerHTML=`<img src="${x.img}" alt="${esc(x.n)}">`;f.classList.add('on')}}
