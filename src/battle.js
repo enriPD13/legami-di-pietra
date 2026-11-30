@@ -108,7 +108,8 @@ async function useSkill(h){busy=true;h.cd=h.sk.cd;h.lunge=1;float(h.pos[0]+30,h.
  if(h.sk.id==='barrage'){for(let k=0;k<3;k++){for(const f of alive())hitFoe(f,dmgVs(f,h.atk*2,h.el),h.el);shake=8;await sleep(220)}}
  if(Math.random()<.5)say(h,h.sk.n+'!');
  await sleep(500);checkWave()}
-async function resolve(ch){busy=true;moves++;const counts={};let heal=0,maxCombo=0;combo=-1;
+async function resolve(ch){try{await resolveMove(ch)}catch(e){console.error(e);try{CELLS.forEach(([c,r])=>{const g=grid[c][r];if(g){g.pend=0;g.act=0}});collapse();await settle();ensureMove()}catch(e2){}busy=false}}
+async function resolveMove(ch){busy=true;moves++;const counts={};let heal=0,maxCombo=0;combo=-1;
  const firstCol=ch.map(p=>G(p)).find(g=>g.t==='n').el,add=el=>{counts[el]=(counts[el]||0)+1};
  let last=null;
  for(const p of ch){const g=G(p);
@@ -164,13 +165,13 @@ function recruitCheck(){const h=HEROES.find(x=>!x.start&&joinStage(x)===stage.id
 function finish(win,retired){busy=true;const st=STORY[stage.id];
  const after=()=>{const rc=win?recruitCheck():null;save();if(rc&&(rc.join||rc.wait))playDialog(rc.join?RSTORY[rc.h.id].join:RSTORY[rc.h.id].wait).then(()=>finishShow(win,retired,rc));else finishShow(win,retired,rc)};
  if(win&&st&&st.post&&!S.seen[stage.id+'o']){setTimeout(()=>playDialog(st.post).then(()=>{S.seen[stage.id+'o']=1;save();after()}),600);return}after()}
-function finishShow(win,retired,rc){busy=true;const box=$('overIn');
+function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[];
  if(!win){box.innerHTML=`<h2>${retired?'Ritirata':'Sconfitta'}</h2><p class="note">${retired?'La squadra torna alla mappa.':'La squadra è stata sopraffatta. Prova a equipaggiarla meglio o a livellare.'}</p><div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button><button class="btn" type="button" id="again">Riprova</button></div>`}
  else{const st=1+(team.hp/team.max>=.5?1:0)+(moves<=stage.par?1:0),prev=S.stars[stage.id]||0,first=!prev;mission('win');if(first)ensureC().hg+=1;S.stars[stage.id]=Math.max(prev,st);
   const gold=first?stage.gold:Math.round(stage.gold/2);S.gold+=gold;const ups=[...new Set(S.team)].map(id=>[HERO[id],gainExp(HERO[id],stage.exp)]).filter(x=>x[1]);
   let drop=null;if(Math.random()<(stage.boss?1:.6)){const g=stage.ch<=3?Math.min(3,stage.ch+(stage.boss?1:0)):Math.min(5,(stage.ch<=5?3:stage.ch<=8?4:5)+(stage.boss&&stage.ch!==5&&stage.ch!==8?1:0)),pool=ITEMS.filter(i=>i.g===g);drop=pool[Math.random()*pool.length|0];S.inv.push({u:S.uid++,id:drop.id})}
   save();setGold();const nx=STAGES[stageIdx+1],nextI=nx&&(stage.world?nx.ch===stage.ch:!nx.world)?stageIdx+1:-1;
-  const bOffs=drop?itemOffers(drop.id):[];
+  bOffs=drop?itemOffers(drop.id):[];
   box.innerHTML=`<h2>Vittoria</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><ul class="rew"><li>Mosse<b>${moves} (★ entro ${stage.par})</b></li><li>HP rimasti<b>${Math.round(team.hp/team.max*100)}%</b></li><li>Oro<b>+${gold}${first?'':' (ripetizione)'}</b></li>${first?'<li>Clessidra busta<b>+1 ⏳</b></li>':''}<li>EXP alla squadra<b>+${stage.exp}</b></li>${rc&&rc.join?`<li>Nuova recluta<b>${esc(rc.h.name)}!</b></li>`:''}${rc&&rc.wait?`<li>${esc(rc.h.name)}<b>serve ${rc.h.need}★ in ${rc.h.ch}-1…${rc.h.ch}-5 (hai ${chStars(rc.h.ch)})</b></li>`:''}${rc&&rc.dup?`<li>Copia di ${esc(rc.h.name)}<b>+1</b></li>`:''}${ups.map(([h,n])=>`<li>${h.name}<b>Livello ${S.heroes[h.id].lv}!</b></li>`).join('')}${drop?`<li>Trovato<b>${esc(drop.n)}</b></li>`:''}${stage.boss&&first&&CHAPTERS[stage.ch+1]?`<li>Sbloccato<b>Capitolo ${stage.ch+1}: ${esc(CHAPTERS[stage.ch+1].n)}</b></li><li>Bottega<b>nuovi oggetti</b></li>`:''}${stage.boss&&first&&!CHAPTERS[stage.ch+1]?`<li>Pietre Spirituali<b>3 su 3</b></li>`:''}</ul>${offersHTML(bOffs,'b')}<div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button>${nextI>0?'<button class="btn" type="button" id="next">Livello successivo</button>':'<button class="btn" type="button" id="again">Rigioca</button>'}</div>`}
  bindOffers(box,bOffs,'b'); $('over').classList.add('on');$('toMap').onclick=()=>show('map');if($('again'))$('again').onclick=()=>startStage(stageIdx);if($('next'))$('next').onclick=()=>startStage(stageIdx+1)}
 /* disegno */

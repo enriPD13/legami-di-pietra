@@ -348,13 +348,6 @@ nav button{min-height:50px;font-size:11px!important}
 .fimg.lockimg{background-size:contain!important;filter:brightness(0) drop-shadow(0 0 2px #fff6)}
 .evt{font:900 9px Nunito;color:#2a1a05;background:#ffe08a;border-radius:6px;padding:0 4px;vertical-align:middle}
 /* cornici di evoluzione */
-.card.ev1 .frame{box-shadow:0 0 0 2px #8dffb0}
-.card.ev2 .art img{transform:scale(1.08)}
-.card.ev3 .frame{box-shadow:0 0 14px #6ad0ff,0 0 0 2px #6ad0ff}
-.card.ev4 .holo{opacity:.5;animation:holo 4s linear infinite}
-.card.ev5 .frame{background:conic-gradient(from 0deg,#fff3b0,#e8b85a,#8a5a10,#fff3b0,#e8b85a,#fff3b0)!important;animation:spin 5s linear infinite;box-shadow:0 0 20px #ffd36a}
-.card.ev6 .frame{background:conic-gradient(from 0deg,#ff3a6a,#ffd36a,#7dffb0,#6ad0ff,#b06aff,#ff3a6a)!important;animation:spin 2.5s linear infinite;box-shadow:0 0 26px #fff}
-.card.ev6 .art img{transform:scale(1.12)}
 .cc .ci-img{background-color:#0005}
 
 /* ===== numero di copie nell'angolo (come nelle collezioni di carte) ===== */
@@ -412,6 +405,17 @@ nav button{min-height:50px;font-size:11px!important}
 .evtxt b{display:block;font:900 34px Cinzel,serif;background:linear-gradient(#fff3b0,#e8b85a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #000)}.evtxt span{color:#fff;font-weight:800}
 .evov .spk{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px #ffd36a;opacity:0;z-index:3}
 .evov.done .spk{animation:spk var(--t) ease-out forwards}@keyframes spk{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}
+
+/* colore del bordo per grado di evoluzione: verde, blu, viola, arancio, rosso, arcobaleno */
+.cc.ev1,.fig.ev1{border-color:#4fd16a!important}.cc.ev1{background:linear-gradient(160deg,#4fd16a55,#1a1130 60%)}.card.ev1 .frame{background:linear-gradient(145deg,#4fd16a,#fff8 45%,#4fd16a 70%,#0006)!important}
+.cc.ev2,.fig.ev2{border-color:#3aa0ff!important}.cc.ev2{background:linear-gradient(160deg,#3aa0ff55,#1a1130 60%)}.card.ev2 .frame{background:linear-gradient(145deg,#3aa0ff,#fff8 45%,#3aa0ff 70%,#0006)!important}
+.cc.ev3,.fig.ev3{border-color:#b06aff!important}.cc.ev3{background:linear-gradient(160deg,#b06aff55,#1a1130 60%)}.card.ev3 .frame{background:linear-gradient(145deg,#b06aff,#fff8 45%,#b06aff 70%,#0006)!important}
+.cc.ev4,.fig.ev4{border-color:#ff9a3a!important}.cc.ev4{background:linear-gradient(160deg,#ff9a3a55,#1a1130 60%)}.card.ev4 .frame{background:linear-gradient(145deg,#ff9a3a,#fff8 45%,#ff9a3a 70%,#0006)!important}
+.cc.ev5,.fig.ev5{border-color:#ff3a4a!important}.cc.ev5{background:linear-gradient(160deg,#ff3a4a55,#1a1130 60%)}.card.ev5 .frame{background:linear-gradient(145deg,#ff3a4a,#fff8 45%,#ff3a4a 70%,#0006)!important}
+.card.ev6 .frame{background:conic-gradient(from 0deg,#ff3a6a,#ffd36a,#7dffb0,#6ad0ff,#b06aff,#ff3a6a)!important}.cc.ev6{background:linear-gradient(160deg,#ff6ad566,#6ad0ff44,#1a1130 65%)}
+/* oggetti evoluti: 1 stella verde, 2 viola, 3 arancio */
+.cc.is1,.slot.is1,.eqrow.is1,.item.is1{border-color:#4fd16a!important}.cc.is2,.slot.is2,.eqrow.is2,.item.is2{border-color:#b06aff!important}.cc.is3,.slot.is3,.eqrow.is3,.item.is3{border-color:#ff9a3a!important;box-shadow:0 0 12px #ff9a3a66}
+.cc.is1{background:linear-gradient(160deg,#4fd16a44,#1a1130 60%)}.cc.is2{background:linear-gradient(160deg,#b06aff55,#1a1130 60%)}.cc.is3{background:linear-gradient(160deg,#ff9a3a66,#1a1130 60%)}
 </style>
 </head>
 <body>
@@ -930,7 +934,7 @@ function cardHTML(h){const st=S.heroes[h.id],c=EL[h.el];return`<div class="card 
 const ALBUM_SLOTS={fire:8,water:6,earth:7,light:6};
 function heroArt(h){return h.card?A[h.card]:A[h.chibi]}
 function renderTeam(){if(albCat!=='hero'){$('team').innerHTML=renderAlbumTabs()+renderAlbumCards(albCat);bindAlb();return}$('team').innerHTML=renderAlbumTabs()+`<p class="note">Tocca una carta per vederla ed evolverla fondendo le copie. Il numero nell'angolo indica quante copie possiedi.</p>`+ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),own=hs.filter(owned).length;
-  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${own} / ${hs.length}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return owned(h)?`<button type="button" class="fig r${hr(h)}${evCls(hev(h))}${canEvolve(h)?' canev':''}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})"></span><span class="ccount">${heroCopies(h)}</span>${canEvolve(h)?'<span class="evready">Evolvi!</span>':''}<b>${h.name}</b><small>Liv. ${st.lv} · ${'★'.repeat(hr(h)+1)}</small></button>`:`<div class="fig empty"><span class="fimg lockimg" style="background-image:url(${A[h.chibi]})"></span><b>Da reclutare</b><small>Cap. ${h.ch} · ${h.need}★</small></div>`}).join('')}</div></div>`}).join('');
+  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${own} / ${hs.length}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return owned(h)?`<button type="button" class="fig r${hr(h)}${evCls(hev(h))}${canEvolve(h)?' canev':''}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})"></span><span class="ccount">${ensureC().cards[hver(h)+':'+h.id]||0}</span>${canEvolve(h)?'<span class="evready">Evolvi!</span>':''}<b>${h.name}</b><small>Liv. ${st.lv} · ${'★'.repeat(hr(h)+1)}</small></button>`:`<div class="fig empty"><span class="fimg lockimg" style="background-image:url(${A[h.chibi]})"></span><b>Da reclutare</b><small>Cap. ${h.ch} · ${h.need}★</small></div>`}).join('')}</div></div>`}).join('');
  $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHeroCard(b.dataset.h));bindAlb()}
 function bindAlb(){$('team').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{albCat=b.dataset.a;renderTeam()});$('team').querySelectorAll('.cfig[data-c]').forEach(b=>b.onclick=()=>openCard(b.dataset.c))}
 /* ===== SQUADRA: formazione, livello, evoluzione, equipaggiamento (tutto in una pagina, senza finestre sovrapposte) ===== */
@@ -944,13 +948,13 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
  const els=S.team.map(id=>HERO[id].el),miss=ELS.filter(e=>!els.includes(e));
  const trainCost=Math.round(need*.25)*3,canTrain=st.lv<30;
  const eqList=sqEq===null?'':`<div class="eqpick"><div class="eqh"><b>Slot ${sqEq+1}: scegli un oggetto</b><button type="button" class="btn2 sm" data-act="eqclose">Chiudi</button></div>${st.eq[sqEq]?`<button type="button" class="btn2 wide" data-act="unequip">Togli l'oggetto dallo slot</button>`:''}
-  ${S.inv.length?invGroups().sort((p,q)=>(q.cls===h.cls)-(p.cls===h.cls)||q.atk+q.hp/30-(p.atk+p.hp/30)).map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5,cur=st.eq[sqEq]===it.u;
-  return`<button type="button" class="eqrow${cur?' cur':''}" data-act="equip" data-u="${it.u}"${cur?' disabled':''}><span class="eqi">${itemArt(it)}${it.k>1?`<span class="ccount">${it.k}</span>`:''}</span><span class="eqt"><b>${esc(it.n)}${it.s?' '+'✦'.repeat(it.s):''}</b><small>${CLS[it.cls]}${by?' · su '+esc(by.name):''}</small></span><span class="eqv">${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?'<small>50%</small>':''}</span></button>`}).join(''):'<p class="note">Inventario vuoto: compra qualcosa in Negozio o vinci un livello.</p>'}</div>`;
+  ${S.inv.length?S.inv.map(x=>invItem(x.u)).sort((p,q)=>(q.cls===h.cls)-(p.cls===h.cls)||q.atk+q.hp/30-(p.atk+p.hp/30)).map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5,cur=st.eq[sqEq]===it.u;
+  return`<button type="button" class="eqrow${cur?' cur':''}${it.s?' is'+it.s:''}" data-act="equip" data-u="${it.u}"${cur?' disabled':''}><span class="eqi">${itemArt(it)}</span><span class="eqt"><b>${esc(it.n)}${it.s?' '+'✦'.repeat(it.s):''}</b><small>${CLS[it.cls]}${by?' · su '+esc(by.name):''}</small></span><span class="eqv">${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?'<small>50%</small>':''}</span></button>`}).join(''):'<p class="note">Inventario vuoto: compra qualcosa in Negozio o vinci un livello.</p>'}</div>`;
  $('squad').innerHTML=`<h3 class="sub">Formazione</h3><p class="note">Tocca una posizione, poi un personaggio per metterlo lì. Retro e fronte cambiano solo il punto in cui compaiono in battaglia. Puoi ripetere lo stesso colore: ogni gemma di quel colore fa attaccare tutti i personaggi di quel colore.</p>
  <div class="form">${[0,1,2,3].map(slot).join('')}</div>
  ${miss.length?`<p class="note warn">Nessun personaggio di ${miss.map(e=>EL[e].n).join(', ')}: le gemme di quel colore attaccano a metà potenza.</p>`:''}
  ${sqSlot!==null?`<p class="note hint2">Scegli chi mettere in <b>${TEAM_POS[sqSlot]}</b> <button type="button" class="btn2 sm" data-act="cancel">Annulla</button></p>`:''}
- <h3 class="sub">Personaggi</h3><div class="roster">${HEROES.map(x=>{const o=owned(x),inT=S.team.includes(x.id);return o?`<button type="button" class="rfig${x.id===sqHero?' sel':''}${inT?' inteam':''}" data-act="hero" data-h="${x.id}" style="--c:${EL[x.el].c}"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>Liv. ${S.heroes[x.id].lv}${hev(x)?' · '+EVN[hev(x)]:''}</small>${inT?'<i>in squadra</i>':''}<span class="ccount">${heroCopies(x)}</span>${canEvolve(x)?'<span class="evready">Evolvi!</span>':''}</button>`:`<div class="rfig lock"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>Cap. ${x.ch} · ${x.need}★</small></div>`}).join('')}</div>
+ <h3 class="sub">Personaggi</h3><div class="roster">${HEROES.map(x=>{const o=owned(x),inT=S.team.includes(x.id);return o?`<button type="button" class="rfig${x.id===sqHero?' sel':''}${inT?' inteam':''}" data-act="hero" data-h="${x.id}" style="--c:${EL[x.el].c}"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>Liv. ${S.heroes[x.id].lv}${hev(x)?' · '+EVN[hev(x)]:''}</small>${inT?'<i>in squadra</i>':''}${canEvolve(x)?'<span class="evready">Evolvi!</span>':''}</button>`:`<div class="rfig lock"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>Cap. ${x.ch} · ${x.need}★</small></div>`}).join('')}</div>
  <div class="sqd"><div class="sqcard" data-act="zoom">${cardHTML(h)}</div><div class="sqinfo"><h2>${esc(h.name)}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}</div>
   <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
   <div class="st"><span>ATK ${s.atk}${s.ea?` <small>+${s.ea}</small>`:''}</span><span>HP ${s.hp}${s.eh?` <small>+${s.eh}</small>`:''}</span></div>
@@ -958,7 +962,7 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
  <div class="evo2"><div class="evh"><b>Evoluzione: ${EVN[ev]}</b><span>${'◆'.repeat(ev)}${'◇'.repeat(6-ev)}</span></div>
   ${ev<6?`<div class="evbar"><i style="width:${Math.min(100,heroSpare(h)/EVC[ev]*100)}%"></i><span>Copie da fondere ${heroSpare(h)} / ${EVC[ev]}</span></div><button type="button" class="btn wide evbtn" data-act="evolve"${canEvolve(h)?'':' disabled'}>Evolvi a ${EVN[ev+1]} · ${EVC[ev]} copie + ${EVG[ev].toLocaleString('it-IT')} oro</button><p class="note">Prossimo effetto: «${EVFX[ev+1]}». Le copie arrivano dalle buste, dallo scambio punti e rigiocando il boss del capitolo in cui il personaggio si è unito a voi.</p>`:'<p class="note">Grado massimo raggiunto.</p>'}<p class="note">In campo: versione ${VER[hver(h)].n}${VER[hver(h)].b>1?' (+'+Math.round((VER[hver(h)].b-1)*100)+'% statistiche)':''} · <button type="button" class="linkb" data-act="card">vedi carta e versioni</button></p></div>
  <div class="skill"><b>${esc(h.sk.n)}</b> · ${esc(h.sk.d)} Ricarica ${h.sk.cd} turni.</div>${h.ps?`<div class="skill">${esc(h.ps.d)}</div>`:''}<p class="note">${esc(h.bio||'')}</p>
- <h3 class="sub">Equipaggiamento</h3><div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}${sqEq===k?' on':''}" data-act="eq" data-k="${k}">${it?itemArt(it)+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div>${eqList}
+ <h3 class="sub">Equipaggiamento</h3><div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}${it&&it.s?' is'+it.s:''}${sqEq===k?' on':''}" data-act="eq" data-k="${k}">${it?itemArt(it)+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div>${eqList}
  <p class="note" style="margin:10px 0 0">Oggetti della propria classe al 100%, di un'altra classe al 50%; "Tutte le classi" sempre al 100%.</p>`;
  tilt($('squad'))}
 $('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const act=b.dataset.act,h=HERO[sqHero],st=S.heroes[sqHero];
@@ -1002,7 +1006,7 @@ let shopTab='buy';
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderShop()});
 function renderShop(){
  if(shopTab==='buy')$('shop').innerHTML=shopList().map(id=>{const it=ITEM[id];return`<div class="item"><div class="ico">${icon(it.k)}<b>${esc(it.n)}</b></div><span class="cls">${CLS[it.cls]}</span><span class="val">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}</span><button type="button" class="btn2" data-id="${id}"${S.gold<it.price?' disabled':''}>${it.price.toLocaleString('it-IT')} oro</button></div>`}).join('');
- else $('shop').innerHTML=S.inv.length?S.inv.map(x=>{const it=invItem(x.u),by=equippedBy(x.u);return`<div class="item"><div class="ico">${itemArt(it)}<b>${esc(it.n)}${it.s?' '+'✦'.repeat(it.s):''}</b></div><span class="cls">${CLS[it.cls]}${by?' · su '+by.name:''}</span><span class="val">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}</span><button type="button" class="btn2" data-sell="${x.u}">Vendi ${Math.round(it.price/4).toLocaleString('it-IT')}</button></div>`}).join(''):'<p class="note">Ancora nessun oggetto.</p>';
+ else $('shop').innerHTML=S.inv.length?S.inv.map(x=>{const it=invItem(x.u),by=equippedBy(x.u);return`<div class="item${it.s?' is'+it.s:''}"><div class="ico">${itemArt(it)}<b>${esc(it.n)}${it.s?' '+'✦'.repeat(it.s):''}</b></div><span class="cls">${CLS[it.cls]}${by?' · su '+by.name:''}</span><span class="val">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}</span><button type="button" class="btn2" data-sell="${x.u}">Vendi ${Math.round(it.price/4).toLocaleString('it-IT')}</button></div>`}).join(''):'<p class="note">Ancora nessun oggetto.</p>';
  $('shop').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const it=ITEM[+b.dataset.id];if(S.gold<it.price)return;S.gold-=it.price;S.inv.push({u:S.uid++,id:it.id});save();setGold();renderShop();toast(it.n+' acquistato')});
  $('shop').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const u=+b.dataset.sell,x=S.inv.find(i=>i.u===u),it=ITEM[x.id];HEROES.forEach(o=>{const q=S.heroes[o.id].eq;q.forEach((y,i)=>{if(y===u)q[i]=null})});S.inv=S.inv.filter(i=>i.u!==u);S.gold+=Math.round(it.price/4);save();setGold();renderShop();toast('Venduto')})}
 $('wipe').onclick=()=>{if($('wipe').dataset.sure){S=fresh();save();delete $('wipe').dataset.sure;$('wipe').textContent='Azzera progressi';renderTeam();setGold();toast('Progressi azzerati')}else{$('wipe').dataset.sure=1;$('wipe').textContent='Tocca di nuovo per confermare'}};
@@ -1063,8 +1067,8 @@ function grant(card){const c=ensureC(),isNew=!c.cards[card.id];c.cards[card.id]=
  if(card.t==='hero'){const h=HEROES.find(x=>x.id===card.hero);if(h){note=`${h.name}: +1 copia (vale ${VER[card.id[0]].v} per l'evoluzione)`}}
  return{isNew,note}}
 /* ---- disegno carta ---- */
-function cardFace(card,o={}){const own=card.t==='item'?itemCopies(card.item):(ensureC().cards[card.id]||0);const hh=card.t==='hero'&&HERO[card.hero],ev=hh&&owned(hh)?evCls(hev(hh)):'';const img=card.t==='item'&&!card.img?`<span class="ci-ico">${icon(ITEM[card.item].k)}</span>`:`<span class="ci-img${card.t==='mob'||card.t==='boss'?' spr':''}" style="background-image:url(${card.img})"></span>`;
- return`<div class="cc r${card.r}${card.fx?' fx-'+card.fx:''}${o.small?' sm':''}${ev}">${img}<b class="cn">${esc(card.n)}</b><span class="cr">${RAR[card.r].s}</span>${o.isNew?'<span class="cnew">NUOVA</span>':''}${o.count&&own>0?`<span class="ccount">${own}</span>`:''}${ev?`<span class="cev">${EVN[hev(hh)]}</span>`:''}</div>`}
+function cardFace(card,o={}){const own=card.t==='item'?itemCopies(card.item):(ensureC().cards[card.id]||0);const hh=card.t==='hero'&&HERO[card.hero],ev=(hh&&owned(hh)?evCls(hev(hh)):'')+(card.t==='item'&&itemBase(card.item)&&itemBase(card.item).s?' is'+itemBase(card.item).s:'');const img=card.t==='item'&&!card.img?`<span class="ci-ico">${icon(ITEM[card.item].k)}</span>`:`<span class="ci-img${card.t==='mob'||card.t==='boss'?' spr':''}" style="background-image:url(${card.img})"></span>`;
+ return`<div class="cc r${card.r}${card.fx?' fx-'+card.fx:''}${o.small?' sm':''}${ev}">${img}<b class="cn">${esc(card.n)}</b><span class="cr">${RAR[card.r].s}</span>${o.isNew?'<span class="cnew">NUOVA</span>':''}${o.count&&own>0?`<span class="ccount">${own}</span>`:''}${hh&&owned(hh)&&hev(hh)?`<span class="cev">${EVN[hev(hh)]}</span>`:''}</div>`}
 /* ---- schermata buste ---- */
 let packSel=0,bTimer=null;
 function renderBuste(){const c=ensureC(),n=Date.now(),avail=Math.floor(c.pst/H12),next=avail>=2?0:H12-(c.pst%H12),wh=Math.floor(c.wst/H12),wnext=wh>=5?0:H12-(c.wst%H12),P=PACKS[packSel];
@@ -1103,7 +1107,7 @@ function reveal(got){const ov=$('pkov');let k=0;
  const step=()=>{if(k>=got.length){summary(got);return}const g=got[k],last=got.length-k;ov.innerHTML=`<div class="rev"><div class="stack">${Array.from({length:last-1},(_,j)=>`<div class="back" style="--j:${j}"></div>`).join('')}<div class="flip r${g.card.r}">${cardFace(g.card,{isNew:g.isNew})}</div></div><p class="hint">${RAR[g.card.r].n}${g.note?' · '+esc(g.note):''}<br>Tocca per la carta successiva (${k+1}/5)</p></div>`;
   if(g.card.r>=5)ov.querySelector('.flip').classList.add('shine');k++};
  ov.onclick=step;step()}
-function summary(got){const ov=$('pkov');ov.onclick=null;const offs=offersFor(got.map(g=>g.card)),evs=[...new Set(got.filter(g=>g.card.t==='hero').map(g=>g.card.hero))].filter(id=>canEvolve(HERO[id]));ov.innerHTML=`<div class="sum"><h2>Hai ottenuto</h2><div class="sumg">${got.map(g=>cardFace(g.card,{isNew:g.isNew,count:1})).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}</p>${offersHTML(offs,'p')}${evs.length?`<p class="note evnote">Puoi evolvere: ${evs.map(id=>esc(HERO[id].name)).join(', ')} (Carte → tocca la carta → Evolvi)</p>`:''}<button type="button" class="btn" id="pkok">OK</button></div>`;bindOffers(ov,offs,'p');
+function summary(got){const ov=$('pkov');ov.onclick=null;const offs=offersFor(got.map(g=>g.card)),evs=[...new Set(got.filter(g=>g.card.t==='hero').map(g=>g.card.hero))].filter(id=>canEvolve(HERO[id]));ov.innerHTML=`<div class="sum"><h2>Hai ottenuto</h2><div class="sumg">${got.map(g=>cardFace(g.card,{isNew:g.isNew})).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}</p>${offersHTML(offs,'p')}${evs.length?`<p class="note evnote">Puoi evolvere: ${evs.map(id=>esc(HERO[id].name)).join(', ')} (Carte → tocca la carta → Evolvi)</p>`:''}<button type="button" class="btn" id="pkok">OK</button></div>`;bindOffers(ov,offs,'p');
  $('pkok').onclick=()=>{ov.classList.remove('on');ov.innerHTML='';renderBuste()}}
 /* ---- Scelta del Destino: buste simulate di altri collezionisti, nuove ogni 3 ore, valide 24 ore ---- */
 const WHO=['Marta_PD','Lucciola88','Giulio.Spadone','NonnaRuna','Ciro_il_Mago','Elfa_di_Vigonza','Pietrolino','Saetta_92','Bea_Cristallo','Il_Gatto_Arciere','Tobia_Neon','Sofi.Portali'];
@@ -1204,7 +1208,7 @@ function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id
  if($('setver'))$('setver').onclick=()=>{st.ver=v;save();toast(h.name+': versione '+VER[v].n+' in campo');openHeroCard(id,v)};
  $('tosq').onclick=()=>{closeModal();openHero(id)};
  $('czoom').onclick=()=>{const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolve(h))return;closeModal();await evoAnim(heroCardFace(h,v),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»');openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
+ if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»');openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
 /* ---- dettaglio carta oggetto ---- */
 function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(id),k=itemEvoCost(id),offers=itemOffers(id);
  const best=k.b?invItem(k.b.u):null;
@@ -1216,7 +1220,7 @@ function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(
  ${offersHTML(offers,'i')}<p class="note">Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;bindOffers($('modalBox'),offers,'i',()=>setTimeout(()=>openItemCard(cid),500));
  $('czoom').onclick=()=>{if(!x.img)return;const f=$('fs');f.innerHTML=`<img src="${x.img}" alt="${esc(it.n)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(cardFace(x,{count:1}),it.n+' '+'✦'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
+ if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(cardFace(x),it.n+' '+'✦'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
 
 /* disegno delle gemme esagonali */
 function gem(el,R){const c=document.createElement('canvas'),s=R*2+16;c.width=c.height=s;const g=c.getContext('2d'),e=EL[el],cx=s/2,cy=s/2;
@@ -1366,7 +1370,8 @@ async function useSkill(h){busy=true;h.cd=h.sk.cd;h.lunge=1;float(h.pos[0]+30,h.
  if(h.sk.id==='barrage'){for(let k=0;k<3;k++){for(const f of alive())hitFoe(f,dmgVs(f,h.atk*2,h.el),h.el);shake=8;await sleep(220)}}
  if(Math.random()<.5)say(h,h.sk.n+'!');
  await sleep(500);checkWave()}
-async function resolve(ch){busy=true;moves++;const counts={};let heal=0,maxCombo=0;combo=-1;
+async function resolve(ch){try{await resolveMove(ch)}catch(e){console.error(e);try{CELLS.forEach(([c,r])=>{const g=grid[c][r];if(g){g.pend=0;g.act=0}});collapse();await settle();ensureMove()}catch(e2){}busy=false}}
+async function resolveMove(ch){busy=true;moves++;const counts={};let heal=0,maxCombo=0;combo=-1;
  const firstCol=ch.map(p=>G(p)).find(g=>g.t==='n').el,add=el=>{counts[el]=(counts[el]||0)+1};
  let last=null;
  for(const p of ch){const g=G(p);
@@ -1422,13 +1427,13 @@ function recruitCheck(){const h=HEROES.find(x=>!x.start&&joinStage(x)===stage.id
 function finish(win,retired){busy=true;const st=STORY[stage.id];
  const after=()=>{const rc=win?recruitCheck():null;save();if(rc&&(rc.join||rc.wait))playDialog(rc.join?RSTORY[rc.h.id].join:RSTORY[rc.h.id].wait).then(()=>finishShow(win,retired,rc));else finishShow(win,retired,rc)};
  if(win&&st&&st.post&&!S.seen[stage.id+'o']){setTimeout(()=>playDialog(st.post).then(()=>{S.seen[stage.id+'o']=1;save();after()}),600);return}after()}
-function finishShow(win,retired,rc){busy=true;const box=$('overIn');
+function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[];
  if(!win){box.innerHTML=`<h2>${retired?'Ritirata':'Sconfitta'}</h2><p class="note">${retired?'La squadra torna alla mappa.':'La squadra è stata sopraffatta. Prova a equipaggiarla meglio o a livellare.'}</p><div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button><button class="btn" type="button" id="again">Riprova</button></div>`}
  else{const st=1+(team.hp/team.max>=.5?1:0)+(moves<=stage.par?1:0),prev=S.stars[stage.id]||0,first=!prev;mission('win');if(first)ensureC().hg+=1;S.stars[stage.id]=Math.max(prev,st);
   const gold=first?stage.gold:Math.round(stage.gold/2);S.gold+=gold;const ups=[...new Set(S.team)].map(id=>[HERO[id],gainExp(HERO[id],stage.exp)]).filter(x=>x[1]);
   let drop=null;if(Math.random()<(stage.boss?1:.6)){const g=stage.ch<=3?Math.min(3,stage.ch+(stage.boss?1:0)):Math.min(5,(stage.ch<=5?3:stage.ch<=8?4:5)+(stage.boss&&stage.ch!==5&&stage.ch!==8?1:0)),pool=ITEMS.filter(i=>i.g===g);drop=pool[Math.random()*pool.length|0];S.inv.push({u:S.uid++,id:drop.id})}
   save();setGold();const nx=STAGES[stageIdx+1],nextI=nx&&(stage.world?nx.ch===stage.ch:!nx.world)?stageIdx+1:-1;
-  const bOffs=drop?itemOffers(drop.id):[];
+  bOffs=drop?itemOffers(drop.id):[];
   box.innerHTML=`<h2>Vittoria</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><ul class="rew"><li>Mosse<b>${moves} (★ entro ${stage.par})</b></li><li>HP rimasti<b>${Math.round(team.hp/team.max*100)}%</b></li><li>Oro<b>+${gold}${first?'':' (ripetizione)'}</b></li>${first?'<li>Clessidra busta<b>+1 ⏳</b></li>':''}<li>EXP alla squadra<b>+${stage.exp}</b></li>${rc&&rc.join?`<li>Nuova recluta<b>${esc(rc.h.name)}!</b></li>`:''}${rc&&rc.wait?`<li>${esc(rc.h.name)}<b>serve ${rc.h.need}★ in ${rc.h.ch}-1…${rc.h.ch}-5 (hai ${chStars(rc.h.ch)})</b></li>`:''}${rc&&rc.dup?`<li>Copia di ${esc(rc.h.name)}<b>+1</b></li>`:''}${ups.map(([h,n])=>`<li>${h.name}<b>Livello ${S.heroes[h.id].lv}!</b></li>`).join('')}${drop?`<li>Trovato<b>${esc(drop.n)}</b></li>`:''}${stage.boss&&first&&CHAPTERS[stage.ch+1]?`<li>Sbloccato<b>Capitolo ${stage.ch+1}: ${esc(CHAPTERS[stage.ch+1].n)}</b></li><li>Bottega<b>nuovi oggetti</b></li>`:''}${stage.boss&&first&&!CHAPTERS[stage.ch+1]?`<li>Pietre Spirituali<b>3 su 3</b></li>`:''}</ul>${offersHTML(bOffs,'b')}<div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button>${nextI>0?'<button class="btn" type="button" id="next">Livello successivo</button>':'<button class="btn" type="button" id="again">Rigioca</button>'}</div>`}
  bindOffers(box,bOffs,'b'); $('over').classList.add('on');$('toMap').onclick=()=>show('map');if($('again'))$('again').onclick=()=>startStage(stageIdx);if($('next'))$('next').onclick=()=>startStage(stageIdx+1)}
 /* disegno */

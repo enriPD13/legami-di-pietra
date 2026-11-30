@@ -348,13 +348,6 @@ nav button{min-height:50px;font-size:11px!important}
 .fimg.lockimg{background-size:contain!important;filter:brightness(0) drop-shadow(0 0 2px #fff6)}
 .evt{font:900 9px Nunito;color:#2a1a05;background:#ffe08a;border-radius:6px;padding:0 4px;vertical-align:middle}
 /* cornici di evoluzione */
-.card.ev1 .frame{box-shadow:0 0 0 2px #8dffb0}
-.card.ev2 .art img{transform:scale(1.08)}
-.card.ev3 .frame{box-shadow:0 0 14px #6ad0ff,0 0 0 2px #6ad0ff}
-.card.ev4 .holo{opacity:.5;animation:holo 4s linear infinite}
-.card.ev5 .frame{background:conic-gradient(from 0deg,#fff3b0,#e8b85a,#8a5a10,#fff3b0,#e8b85a,#fff3b0)!important;animation:spin 5s linear infinite;box-shadow:0 0 20px #ffd36a}
-.card.ev6 .frame{background:conic-gradient(from 0deg,#ff3a6a,#ffd36a,#7dffb0,#6ad0ff,#b06aff,#ff3a6a)!important;animation:spin 2.5s linear infinite;box-shadow:0 0 26px #fff}
-.card.ev6 .art img{transform:scale(1.12)}
 .cc .ci-img{background-color:#0005}
 
 /* ===== numero di copie nell'angolo (come nelle collezioni di carte) ===== */
@@ -412,6 +405,17 @@ nav button{min-height:50px;font-size:11px!important}
 .evtxt b{display:block;font:900 34px Cinzel,serif;background:linear-gradient(#fff3b0,#e8b85a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #000)}.evtxt span{color:#fff;font-weight:800}
 .evov .spk{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px #ffd36a;opacity:0;z-index:3}
 .evov.done .spk{animation:spk var(--t) ease-out forwards}@keyframes spk{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}
+
+/* colore del bordo per grado di evoluzione: verde, blu, viola, arancio, rosso, arcobaleno */
+.cc.ev1,.fig.ev1{border-color:#4fd16a!important}.cc.ev1{background:linear-gradient(160deg,#4fd16a55,#1a1130 60%)}.card.ev1 .frame{background:linear-gradient(145deg,#4fd16a,#fff8 45%,#4fd16a 70%,#0006)!important}
+.cc.ev2,.fig.ev2{border-color:#3aa0ff!important}.cc.ev2{background:linear-gradient(160deg,#3aa0ff55,#1a1130 60%)}.card.ev2 .frame{background:linear-gradient(145deg,#3aa0ff,#fff8 45%,#3aa0ff 70%,#0006)!important}
+.cc.ev3,.fig.ev3{border-color:#b06aff!important}.cc.ev3{background:linear-gradient(160deg,#b06aff55,#1a1130 60%)}.card.ev3 .frame{background:linear-gradient(145deg,#b06aff,#fff8 45%,#b06aff 70%,#0006)!important}
+.cc.ev4,.fig.ev4{border-color:#ff9a3a!important}.cc.ev4{background:linear-gradient(160deg,#ff9a3a55,#1a1130 60%)}.card.ev4 .frame{background:linear-gradient(145deg,#ff9a3a,#fff8 45%,#ff9a3a 70%,#0006)!important}
+.cc.ev5,.fig.ev5{border-color:#ff3a4a!important}.cc.ev5{background:linear-gradient(160deg,#ff3a4a55,#1a1130 60%)}.card.ev5 .frame{background:linear-gradient(145deg,#ff3a4a,#fff8 45%,#ff3a4a 70%,#0006)!important}
+.card.ev6 .frame{background:conic-gradient(from 0deg,#ff3a6a,#ffd36a,#7dffb0,#6ad0ff,#b06aff,#ff3a6a)!important}.cc.ev6{background:linear-gradient(160deg,#ff6ad566,#6ad0ff44,#1a1130 65%)}
+/* oggetti evoluti: 1 stella verde, 2 viola, 3 arancio */
+.cc.is1,.slot.is1,.eqrow.is1,.item.is1{border-color:#4fd16a!important}.cc.is2,.slot.is2,.eqrow.is2,.item.is2{border-color:#b06aff!important}.cc.is3,.slot.is3,.eqrow.is3,.item.is3{border-color:#ff9a3a!important;box-shadow:0 0 12px #ff9a3a66}
+.cc.is1{background:linear-gradient(160deg,#4fd16a44,#1a1130 60%)}.cc.is2{background:linear-gradient(160deg,#b06aff55,#1a1130 60%)}.cc.is3{background:linear-gradient(160deg,#ff9a3a66,#1a1130 60%)}
 </style>
 </head>
 <body>
