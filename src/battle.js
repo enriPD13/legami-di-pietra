@@ -63,7 +63,7 @@ function pos(ev){const b=cv.getBoundingClientRect();return[(ev.clientX-b.left)*W
 const G=p=>grid[p[0]][p[1]],same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 function chainColor(ch){let col=null;for(const p of ch){const g=G(p);if(g.t==='r')col=null;else if(g.t==='n')col=g.el}return col}
 function canAdd(p){const L=chain[chain.length-1];if(!nb(...L).some(q=>same(q,p)))return false;if(chain.some(q=>same(q,p)))return false;const g=G(p),lg=G(L);if(g.t==='x'||g.lk>0)return false;
- if(g.t==='s')return!chain.some(q=>G(q).t==='s');if(g.t==='r'||lg.t==='r')return true;const col=chainColor(chain);return col===null||col===g.el}
+ if(g.t==='s'){const sk=chain.map(G).filter(q=>q.t==='s');return!sk.length||sk.every(q=>q.k===g.k)}if(g.t==='r'||lg.t==='r')return true;const col=chainColor(chain);return col===null||col===g.el}
 cv.addEventListener('pointerdown',ev=>{if(busy)return;const[x,y]=pos(ev);
  if(y<400){const fi=foes.findIndex(f=>!f.dead&&Math.abs(x-f.x)<f.h*.35&&y>f.y-f.h&&y<f.y+10);if(fi>=0){target=fi;burst(foes[fi].x,foes[fi].y-foes[fi].h/2,'#fff',10,3);return}
   const h=HEROES.find(h=>Math.abs(x-h.pos[0])<38&&y>h.pos[1]-105&&y<h.pos[1]+8);if(h){if(h.cd>0)float(h.pos[0],h.pos[1]-110,'Pronta tra '+h.cd,'#fff');else useSkill(h)}return}
