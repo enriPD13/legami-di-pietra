@@ -198,17 +198,6 @@ nav button:disabled{opacity:.45}
 .portal .lock{position:absolute;top:8px;right:8px;font:800 12px Nunito;background:#000a;border-radius:10px;padding:2px 8px}
 .eps{display:grid;gap:6px;margin-top:8px}.ep{display:flex;justify-content:space-between;align-items:center;width:100%}.ep span{color:#ffd34d;font-size:13px}.ep.off{opacity:.45}
 
-/* --- layout mobile compatto --- */
-#v-map .map{width:min(100%,calc((100dvh - 400px) * 720 / 830));min-width:min(100%,280px);margin:0 auto}
-#sheet{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:4;margin-top:8px;padding:10px 12px;box-shadow:0 -8px 24px #000a}
-#sheet .head{grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:center}
-#sheet .head img{width:58px}
-#sheet h2{font-size:18px;margin:0}
-#sheet .head p{margin:2px 0 0;font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#sheet .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;margin:8px -12px 8px;padding:0 12px;scrollbar-width:none}
-#sheet .chips::-webkit-scrollbar{display:none}
-#sheet .chip{white-space:nowrap;flex:none;font-size:12px}
-#sheet .acts{display:flex;gap:8px}#sheet .acts .btn{flex:1;margin:0}#sheet .acts .btn2{flex:none;margin:0;padding:0 14px}
 .banner{min-height:64px;padding-bottom:6px}.banner h2{font-size:24px}
 .hero{grid-template-columns:88px minmax(0,1fr);gap:10px 12px;padding:10px;margin-bottom:10px}
 .hero h3{margin:0;font-size:18px}.hero .lv,.hero .st{margin:4px 0}
@@ -219,6 +208,47 @@ nav button:disabled{opacity:.45}
 .hero .slot{min-width:0;font-size:12px;line-height:1.2;text-align:left;padding:6px}
 .hero .slot>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cit{quotes:'«' '»';font-style:italic;font-weight:800;color:#ffd98a;text-shadow:0 0 10px #e8b85a66}
+
+/* --- mappa a tutto schermo --- */
+#v-map.on{display:flex;flex-direction:column;height:calc(100dvh - 126px - env(safe-area-inset-bottom));padding:0 8px 4px}
+#v-map .tabs{flex:none;margin:0 0 6px}
+#v-map .map{flex:1;min-height:0;aspect-ratio:auto;width:100%;background:#120b22;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#v-map .map::-webkit-scrollbar{display:none}
+.mapin{position:relative;height:100%;aspect-ratio:720/830;min-width:100%;margin:0 auto;background:center/cover no-repeat}
+.sheetbg{position:fixed;inset:0;background:#0007;z-index:14;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheetbg.open{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:15;margin:0;box-shadow:0 10px 40px #000c;transition:.2s}
+#sheet.open{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#sheet .head{grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding-right:28px}
+#sheet .head img{width:72px}
+#sheet h2{font-size:19px;margin:0}
+#sheet .head p{margin:3px 0 0;font-size:14px;line-height:1.35}
+#sheet .chips{margin:10px 0}
+#sheet .acts{display:flex;gap:8px}#sheet .acts .btn{flex:1;margin:0}#sheet .acts .btn2{flex:none;margin:0;padding:0 14px}
+.x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid #e8b85a66;background:#0006;color:#fff;font:900 15px Nunito;cursor:pointer;z-index:2}
+/* --- album --- */
+.albtitle{font-size:22px;margin:6px 4px 10px}
+.alb{margin:0 0 14px}
+.alb h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 2px 8px;color:#ffe3a3}
+.alb h3 i{width:14px;height:14px;transform:rotate(30deg);background:var(--c);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.alb h3 span{margin-left:auto;font:800 12px Nunito;color:var(--mute)}
+.albgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fig{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px 6px;border-radius:12px;border:2px solid #e8b85a55;background:#1a1130;color:var(--ink);cursor:pointer;font:inherit;min-width:0}
+.fig .fimg{width:100%;aspect-ratio:2/3;border-radius:8px;background:center/cover no-repeat #0005;display:grid;place-items:center;font:900 26px Cinzel;color:#ffffff33}
+.fig b{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fig small{font-size:10.5px;color:#ffd34d;line-height:1}
+.fig.r1{border-color:#b07a44}.fig.r2{border-color:#c8d2de}.fig.r3{border-color:#ffd36a}.fig.r4{border-color:#b06aff}.fig.r5{border-color:#ff5a3a}.fig.r6{border-color:#fff}
+.fig.empty{cursor:default;border-style:dashed;border-color:#ffffff22;opacity:.6}.fig.empty b{color:var(--mute);font-weight:700}
+.modal.big{place-items:center}
+.modal.big .box{position:relative;max-height:92dvh;border-radius:18px;width:min(520px,calc(100% - 16px))}
+.hdet{display:grid;grid-template-columns:44% minmax(0,1fr);gap:14px;align-items:start;margin:4px 0 10px}
+.hdet h2{margin:0;font-size:24px}
+.hcard{cursor:zoom-in}
+.hdet .lv,.hdet .st{margin:6px 0}.hdet .st{flex-wrap:wrap;gap:6px 12px}
+.sub{font-size:15px;margin:12px 0 6px}
+.fs{position:fixed;inset:0;z-index:40;background:#000e;display:none;place-items:center;cursor:zoom-out;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.fs.on{display:grid}
+.fs img{width:100vw;height:100dvh;object-fit:contain}
 </style>
 </head>
 <body>
@@ -241,7 +271,7 @@ nav button:disabled{opacity:.45}
 <section id="v-map">
   <div class="tabs" id="maptabs"></div>
   <div class="map" id="map"></div>
-  <div class="sheet" id="sheet"></div>
+  <div class="sheetbg" id="sheetBg"></div><div class="sheet" id="sheet"></div>
 </section>
 
 <section id="v-battle">
@@ -251,13 +281,13 @@ nav button:disabled{opacity:.45}
   <p class="note" style="margin:8px 4px">Collega 3 o più gemme dello stesso colore. Tocca un nemico per sceglierlo come bersaglio. Quando un'eroina ha il simbolo dorato, toccala per usare la sua abilità.</p>
 </section>
 
-<section id="v-team"><div class="banner"><h2>Sala delle Rune</h2></div><div id="team"></div><p class="note" style="margin:4px 4px 12px">Equipaggiamento della propria classe al 100%, di un'altra classe al 50% (regola originale). Gli oggetti "Tutte le classi" valgono sempre al 100%.</p><button class="btn2" id="wipe" type="button">Azzera progressi</button></section>
+<section id="v-team"><h2 class="albtitle">Album delle eroine</h2><div id="team"></div><button class="btn2" id="wipe" type="button">Azzera progressi</button></section>
 
 <section id="v-shop"><div class="banner"><h2>Bottega</h2></div><div class="tabs"><button type="button" data-t="buy" aria-pressed="true">Negozio</button><button type="button" data-t="inv" aria-pressed="false">Inventario</button></div><div class="items" id="shop"></div></section>
 
 <nav id="nav" class="hide"><button data-v="lobby" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Principale</span></button><button data-v="map" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v16M15 5v16" stroke="currentColor" stroke-width="2"/></svg><span>Mappa</span></button><button data-v="team" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" fill="currentColor" opacity=".6"/></svg><span>Carte</span></button><button data-v="summon" aria-pressed="false" type="button" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l2.5 8L12 20l-2.5-8z" fill="currentColor"/></svg><span>Evoca</span></button><button data-v="shop" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="currentColor"/><path d="M8 8a4 4 0 018 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Negozio</span></button></nav>
 </div>
-<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="fs" id="fs" role="dialog" aria-label="Immagine a schermo intero"></div><div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 <div class="dlg" id="dlg" role="dialog" aria-live="polite"></div>
 <script>
@@ -582,7 +612,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clear
 function setGold(){$('goldv').textContent=S.gold.toLocaleString('it-IT')}
 /* navigazione */
 function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}
- if(v==='map'){pickCurrent();renderMap()}if(v==='team')renderTeam();if(v==='shop')renderShop();setGold();window.scrollTo(0,0)}
+ if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='shop')renderShop();setGold();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
 const unlocked=i=>i===0||(STAGES[i].world?STAGES[i].wi===0:false)||(S.stars[STAGES[i-1].id]||0)>0;
@@ -592,10 +622,12 @@ function renderMap(){
  $('maptabs').innerHTML=chs.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===selCh}"${open(c)?'':' disabled'}>Cap. ${c}${open(c)?'':' · chiuso'}</button>`).join('');
  $('maptabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.c==='P'){selCh='P';renderMap();return}selCh=+b.dataset.c;const f=STAGES.findIndex((s,i)=>s.ch===selCh&&unlocked(i)&&!S.stars[s.id]);selStage=f>=0?f:STAGES.findIndex(s=>s.ch===selCh);renderMap()});
  if(selCh==='P')selCh=1;
- $('ttl').textContent=CHAPTERS[selCh].n;$('map').style.backgroundImage=`url(img/${CHAPTERS[selCh].map||'bg_map'}.jpg)`;{const tb=$('maptabs').querySelector('[aria-pressed=true]');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
- $('map').innerHTML=STAGES.map((s,i)=>{if(s.ch!==selCh)return'';const st=S.stars[s.id]||0,lk=!unlocked(i),nx=!lk&&!st;return`<button type="button" class="node${s.boss?' boss':''}${lk?' lock':''}${nx?' next':''}${i===selStage?' sel':''}" style="left:${s.at[0]}%;top:${s.at[1]}%" data-i="${i}" aria-label="Livello ${s.id} ${esc(s.n)}${lk?' bloccato':''}">${s.boss?'♛':s.id}<span class="nstars">${st?'★'.repeat(st)+'☆'.repeat(3-st):''}</span></button>`}).join('');
- $('map').querySelectorAll('.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlocked(i)){toast('Completa prima il livello precedente');return}selStage=i;renderMap()});
- renderSheet()}
+ $('ttl').textContent=CHAPTERS[selCh].n;{const tb=$('maptabs').querySelector('[aria-pressed=true]');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
+ $('map').innerHTML='<div class="mapin" id="mapin" style="background-image:url(img/'+(CHAPTERS[selCh].map||'bg_map')+'.jpg)">'+STAGES.map((s,i)=>{if(s.ch!==selCh)return'';const st=S.stars[s.id]||0,lk=!unlocked(i),nx=!lk&&!st;return`<button type="button" class="node${s.boss?' boss':''}${lk?' lock':''}${nx?' next':''}${i===selStage?' sel':''}" style="left:${s.at[0]}%;top:${s.at[1]}%" data-i="${i}" aria-label="Livello ${s.id} ${esc(s.n)}${lk?' bloccato':''}">${s.boss?'♛':s.id}<span class="nstars">${st?'★'.repeat(st)+'☆'.repeat(3-st):''}</span></button>`}).join('')+'</div>';
+ $('map').querySelectorAll('.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlocked(i)){toast('Completa prima il livello precedente');return}selStage=i;renderMap();openSheet()});
+ renderSheet();requestAnimationFrame(()=>{const m=$('map'),n=m.querySelector('.node.sel')||m.querySelector('.node.next');if(n)m.scrollLeft=n.offsetLeft-m.clientWidth/2})}
+function openSheet(){$('sheet').classList.add('open');$('sheetBg').classList.add('open')}
+function closeSheet(){$('sheet').classList.remove('open');$('sheetBg').classList.remove('open')}
 function renderPortals(){const open=chDone(3);$('ttl').textContent='Portali';const ids=Object.keys(WCH);
  const wst=k=>STAGES.filter(s=>s.ch===k).reduce((a,s)=>a+(S.stars[s.id]||0),0);
  $('map').innerHTML=`<div class="portals">${ids.map(k=>{const w=WCH[k],n=wst(k);return`<button type="button" class="portal" data-w="${k}" style="--g:${w.g}"><span class="lock">${n?'★ '+n+'/9':'Nuovo'}</span><small>${esc(w.t)}</small><b>${esc(w.n)}</b></button>`}).join('')}</div>`;
@@ -608,25 +640,33 @@ function renderPortals(){const open=chDone(3);$('ttl').textContent='Portali';con
 function pickCurrent(){const f=STAGES.findIndex((s,i)=>!s.world&&unlocked(i)&&!S.stars[s.id]);selStage=f<0?STAGES.length-1:f;selCh=STAGES[selStage].ch}
 const tintCSS=f=>f&&f.hue!=null?` style="filter:hue-rotate(${f.hue}deg) saturate(${f.sat||1})"`:'';
 function renderSheet(){const s=STAGES[selStage],foes={};s.waves.flat().forEach(f=>{foes[f.k]=f});const F=EN[s.foe];
- $('sheet').innerHTML=`<div class="head">${F.ill?`<img src="img/ill_${F.ill}.jpg" alt="${esc(F.n)}"${tintCSS(F)}>`:`<img class="spr" src="img/spr_${F.img}.webp" alt="${esc(F.n)}">`}<div><div class="note">${esc(chInfo(s.ch).n)}</div><h2>${s.id} · ${esc(s.n)}</h2><p>${esc(s.d)}</p></div></div><div class="chips">${Object.values(foes).map(f=>`<span class="chip">${esc(EN[f.k].n)}${f.weak?` · debole a ${EL[f.weak].n}`:''}</span>`).join('')}<span class="chip">${s.waves.length} ondate</span><span class="chip">★★★ in ${s.par} mosse</span><span class="chip">+${s.gold} oro · +${s.exp} EXP</span></div><div class="acts">${STORY[s.id]&&(S.seen[s.id+'p']||S.seen[s.id+'o'])?'<button class="btn2 story" id="story" type="button" aria-label="Rivedi la storia">📜</button>':''}<button class="btn" id="go" type="button">Combatti</button></div>`;
- $('go').onclick=()=>startStage(selStage);if($('story'))$('story').onclick=()=>{const st=STORY[s.id];playDialog([...(S.seen[s.id+'p']?st.pre:[]),...(S.seen[s.id+'o']?st.post:[])])}}
+ $('sheet').innerHTML=`<button type="button" class="x" id="sheetX" aria-label="Chiudi">✕</button><div class="head">${F.ill?`<img src="img/ill_${F.ill}.jpg" alt="${esc(F.n)}"${tintCSS(F)}>`:`<img class="spr" src="img/spr_${F.img}.webp" alt="${esc(F.n)}">`}<div><div class="note">${esc(chInfo(s.ch).n)}</div><h2>${s.id} · ${esc(s.n)}</h2><p>${esc(s.d)}</p></div></div><div class="chips">${Object.values(foes).map(f=>`<span class="chip">${esc(EN[f.k].n)}${f.weak?` · debole a ${EL[f.weak].n}`:''}</span>`).join('')}<span class="chip">${s.waves.length} ondate</span><span class="chip">★★★ in ${s.par} mosse</span><span class="chip">+${s.gold} oro · +${s.exp} EXP</span></div><div class="acts">${STORY[s.id]&&(S.seen[s.id+'p']||S.seen[s.id+'o'])?'<button class="btn2 story" id="story" type="button" aria-label="Rivedi la storia">📜</button>':''}<button class="btn" id="go" type="button">Combatti</button></div>`;
+ $('sheetX').onclick=closeSheet;$('go').onclick=()=>{closeSheet();startStage(selStage)};if($('story'))$('story').onclick=()=>{const st=STORY[s.id];playDialog([...(S.seen[s.id+'p']?st.pre:[]),...(S.seen[s.id+'o']?st.post:[])])}}
 /* squadra */
 function cardHTML(h){const st=S.heroes[h.id],c=EL[h.el];return`<div class="card r${hr(h)}" tabindex="0"><div class="frame"></div><div class="art">${h.card?`<img alt="Illustrazione di ${h.name}" src="${A[h.card]}">`:`<div class="soon">Illustrazione in arrivo</div>`}</div><div class="holo"></div><div class="plate"><b>${h.name}</b><div class="stars">${'★'.repeat(hr(h)+1)}</div></div><svg class="el" viewBox="0 0 34 34"><polygon points="17,1 31,9 31,25 17,33 3,25 3,9" fill="${c.c}" stroke="#fff" stroke-width="2"/><polygon points="17,8 25,13 25,21 17,26 9,21 9,13" fill="${c.l}" opacity=".7"/></svg></div>`}
-function renderTeam(){$('team').innerHTML=HEROES.map(h=>{const st=S.heroes[h.id],s=stats(h),c=CURVES[hkey(h)],need=c.exp[st.lv-1];
- return`<div class="hero">${cardHTML(h)}<div><h3>${h.name}</h3><div class="note">${EL[h.el].n} · ${CLS[h.cls]}</div>
+/* album delle figurine: categorie per elemento, scheda grande, immagine a schermo intero */
+const ALBUM_SLOTS={fire:8,water:6,earth:7,light:6};
+function heroArt(h){return h.card?A[h.card]:A[h.chibi]}
+function renderTeam(){$('team').innerHTML=ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),tot=Math.max(ALBUM_SLOTS[el],hs.length);
+  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${hs.length} / ${tot}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return`<button type="button" class="fig r${hr(h)}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})${h.card?'':';background-size:contain;background-color:#1a1130'}"></span><b>${h.name}</b><small>Liv. ${st.lv} · ${'★'.repeat(hr(h)+1)}</small></button>`}).join('')}${Array.from({length:tot-hs.length},()=>`<div class="fig empty"><span class="fimg">?</span><b>Da scoprire</b><small>&nbsp;</small></div>`).join('')}</div></div>`}).join('');
+ $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHero(b.dataset.h))}
+function openHero(id){const h=HEROES.find(x=>x.id===id),st=S.heroes[h.id],s=stats(h),c=CURVES[hkey(h)],need=c.exp[st.lv-1];
+ $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="hdet"><div class="hcard" id="hzoom" role="button" tabindex="0" aria-label="Ingrandisci">${cardHTML(h)}</div><div><h2>${h.name}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}</div>
  <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
- <div class="st"><span>ATK ${s.atk}${s.ea?` <small>+${s.ea}</small>`:''}</span><span>HP ${s.hp}${s.eh?` <small>+${s.eh}</small>`:''}</span></div>
- </div><div class="hb"><div class="skill"><b>${h.sk.n}</b> · ${h.sk.d} Ricarica ${h.sk.cd} turni.</div>
+ <div class="st"><span>ATK ${s.atk}${s.ea?` <small>+${s.ea}</small>`:''}</span><span>HP ${s.hp}${s.eh?` <small>+${s.eh}</small>`:''}</span></div></div></div>
+ <div class="skill"><b>${h.sk.n}</b> · ${h.sk.d} Ricarica ${h.sk.cd} turni.</div>
  ${st.lv>=30&&hr(h)<RMAX?`<button type="button" class="btn evo" data-evo="${h.id}"${S.gold<EVO_COST[hr(h)]?' disabled':''}>Evolvi a ${RNAME[hr(h)+1]} · ${EVO_COST[hr(h)].toLocaleString('it-IT')} oro</button>`:`<div class="note" style="margin:0 0 8px">${hr(h)<RMAX?'Evoluzione a '+RNAME[hr(h)+1]+' al livello 30':'Grado massimo'}</div>`}
- <div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}" data-h="${h.id}" data-k="${k}">${it?icon(it.k)+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div></div></div>`}).join('');
- $('team').querySelectorAll('.slot').forEach(b=>b.onclick=()=>pickItem(b.dataset.h,+b.dataset.k));
- $('team').querySelectorAll('[data-evo]').forEach(b=>b.onclick=()=>{const h=HEROES.find(x=>x.id===b.dataset.evo),st=S.heroes[h.id],r=hr(h),cost=EVO_COST[r];if(S.gold<cost||st.lv<30)return;S.gold-=cost;st.r=r+1;st.lv=1;st.exp=0;save();setGold();renderTeam();toast(h.name+' è evoluta: '+RNAME[r+1]+'!')});tilt($('team'))}
-function equippedBy(u){for(const h of HEROES){const k=S.heroes[h.id].eq.indexOf(u);if(k>=0)return h}return null}
+ <h3 class="sub">Equipaggiamento</h3><div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}" data-k="${k}">${it?icon(it.k)+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div>
+ <p class="note" style="margin:10px 0 0">Oggetti della propria classe al 100%, di un'altra classe al 50%; "Tutte le classi" sempre al 100%.</p>`;
+ $('modal').classList.add('on','big');$('cls').onclick=closeModal;
+ $('hzoom').onclick=()=>{const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${h.name}">`;f.classList.add('on')};
+ $('modalBox').querySelectorAll('.slot').forEach(b=>b.onclick=()=>pickItem(h.id,+b.dataset.k));
+ $('modalBox').querySelectorAll('[data-evo]').forEach(b=>b.onclick=()=>{const r=hr(h),cost=EVO_COST[r];if(S.gold<cost||st.lv<30)return;S.gold-=cost;st.r=r+1;st.lv=1;st.exp=0;save();setGold();renderTeam();openHero(id);toast(h.name+' è evoluta: '+RNAME[r+1]+'!')});tilt($('modalBox'))}
 function pickItem(hid,k){const h=HEROES.find(x=>x.id===hid),cur=S.heroes[hid].eq[k];
  const list=S.inv.map(x=>({...ITEM[x.id],u:x.u})).sort((a,b)=>(b.cls===h.cls)-(a.cls===h.cls)||b.atk+b.hp/30-(a.atk+a.hp/30));
- $('modalBox').innerHTML=`<h2>Slot ${k+1} · ${h.name}</h2>${list.length?'':'<p class="note">Inventario vuoto: compra qualcosa al Negozio o vinci un livello.</p>'}<div class="items">${list.map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5;return`<div class="item"><div class="ico">${icon(it.k)}<b>${esc(it.n)}</b></div><span class="cls">${CLS[it.cls]}${by?` · su ${by.name}`:''}</span><span class="val">${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?' (50%)':''}</span><button type="button" class="btn2" data-u="${it.u}"${it.u===cur?' disabled':''}>${it.u===cur?'Equipaggiato':'Equipaggia'}</button></div>`}).join('')}</div><div class="row2" style="margin-top:14px">${cur?'<button type="button" class="btn2" id="unq">Rimuovi</button>':''}<button type="button" class="btn" id="cls">Chiudi</button></div>`;
- $('modal').classList.add('on');$('cls').onclick=closeModal;if($('unq'))$('unq').onclick=()=>{S.heroes[hid].eq[k]=null;save();closeModal();renderTeam()};
- $('modalBox').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const u=+b.dataset.u;HEROES.forEach(o=>{const q=S.heroes[o.id].eq;q.forEach((x,i)=>{if(x===u)q[i]=null})});S.heroes[hid].eq[k]=u;save();closeModal();renderTeam();toast('Equipaggiato')})}
+ $('modal').classList.remove('big');$('modalBox').innerHTML=`<h2>Slot ${k+1} · ${h.name}</h2>${list.length?'':'<p class="note">Inventario vuoto: compra qualcosa al Negozio o vinci un livello.</p>'}<div class="items">${list.map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5;return`<div class="item"><div class="ico">${icon(it.k)}<b>${esc(it.n)}</b></div><span class="cls">${CLS[it.cls]}${by?` · su ${by.name}`:''}</span><span class="val">${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?' (50%)':''}</span><button type="button" class="btn2" data-u="${it.u}"${it.u===cur?' disabled':''}>${it.u===cur?'Equipaggiato':'Equipaggia'}</button></div>`}).join('')}</div><div class="row2" style="margin-top:14px">${cur?'<button type="button" class="btn2" id="unq">Rimuovi</button>':''}<button type="button" class="btn" id="cls">Indietro</button></div>`;
+ $('modal').classList.add('on');$('cls').onclick=closeModal;$('cls').onclick=()=>openHero(hid);if($('unq'))$('unq').onclick=()=>{S.heroes[hid].eq[k]=null;save();renderTeam();openHero(hid)};
+ $('modalBox').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const u=+b.dataset.u;HEROES.forEach(o=>{const q=S.heroes[o.id].eq;q.forEach((x,i)=>{if(x===u)q[i]=null})});S.heroes[hid].eq[k]=u;save();renderTeam();openHero(hid);toast('Equipaggiato')})}
 $('play').onclick=()=>show('lobby');
 /* dialoghi */
 const OWL='<svg viewBox="0 0 80 80"><ellipse cx="40" cy="48" rx="24" ry="26" fill="#8a6a4a"/><ellipse cx="40" cy="54" rx="15" ry="17" fill="#e8d3a0"/><path d="M18 30l6-14 10 10M62 30l-6-14-10 10" fill="#8a6a4a"/><circle cx="30" cy="36" r="10" fill="#fff"/><circle cx="50" cy="36" r="10" fill="#fff"/><circle cx="30" cy="37" r="5" fill="#1a1030"/><circle cx="50" cy="37" r="5" fill="#1a1030"/><path d="M24 27h12M44 27h12" stroke="#4a3a2a" stroke-width="3"/><path d="M37 44l3 6 3-6z" fill="#e8a03a"/><path d="M28 60q-4 6 0 10M52 60q4 6 0 10" stroke="#6a4a2a" stroke-width="2" fill="none"/><circle cx="54" cy="37" r="11" fill="none" stroke="#e8b85a" stroke-width="2"/></svg>';
@@ -647,7 +687,8 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Prossim
 document.querySelectorAll('[data-side=missions]').forEach(b=>b.onclick=()=>{const rows=Object.entries(CHAPTERS).map(([c,ch])=>{const ss=STAGES.filter(s=>s.ch==c&&!s.world),st=ss.reduce((a,s)=>a+(S.stars[s.id]||0),0);return`<li>${esc(ch.n)}<b>${st} / ${ss.length*3} ★</b></li>`}).join('');
  $('modalBox').innerHTML=`<h2>Missioni</h2><ul class="rew" style="max-width:none">${rows}<li>Eroine evolute<b>${HEROES.filter(h=>hr(h)>h.r).length} / 4</b></li><li>Oggetti posseduti<b>${S.inv.length}</b></li></ul><div class="row2"><button type="button" class="btn" id="cls">Chiudi</button></div>`;$('modal').classList.add('on');$('cls').onclick=closeModal});
 document.querySelectorAll('[data-side=notice]').forEach(b=>b.onclick=()=>{$('modalBox').innerHTML=`<h2>Avvisi</h2><ul class="rew" style="max-width:none">${NEWS.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="row2"><button type="button" class="btn" id="cls">Chiudi</button></div>`;$('modal').classList.add('on');$('cls').onclick=closeModal});
-function closeModal(){$('modal').classList.remove('on')}
+function closeModal(){$('modal').classList.remove('on','big')}
+$('fs').onclick=()=>$('fs').classList.remove('on');$('sheetBg').onclick=closeSheet;
 $('modal').onclick=ev=>{if(ev.target.id==='modal')closeModal()};
 let shopTab='buy';
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderShop()});
