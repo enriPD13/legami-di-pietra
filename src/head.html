@@ -356,6 +356,62 @@ nav button{min-height:50px;font-size:11px!important}
 .card.ev6 .frame{background:conic-gradient(from 0deg,#ff3a6a,#ffd36a,#7dffb0,#6ad0ff,#b06aff,#ff3a6a)!important;animation:spin 2.5s linear infinite;box-shadow:0 0 26px #fff}
 .card.ev6 .art img{transform:scale(1.12)}
 .cc .ci-img{background-color:#0005}
+
+/* ===== numero di copie nell'angolo (come nelle collezioni di carte) ===== */
+.ccount,.cc .ccount{position:absolute;right:3px;bottom:3px;left:auto;top:auto;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fff;color:#1a1130;border:2px solid #e8b85a;font:900 11px/16px Nunito;text-align:center;z-index:6;box-shadow:0 2px 6px #0008}
+.cc.sm .ccount{min-width:17px;height:17px;font-size:10px;line-height:13px;right:2px;bottom:2px}
+.fig,.rfig,.eqi{position:relative}.eqi .ccount{right:-4px;bottom:-4px}
+.evready{position:absolute;left:4px;top:4px;z-index:6;background:linear-gradient(#ffe7a8,#d99c32);color:#2a1a05;font:900 10px Nunito;padding:1px 6px;border-radius:8px;animation:evp 1s ease-in-out infinite alternate}
+@keyframes evp{to{transform:scale(1.12);box-shadow:0 0 12px #ffd36a}}
+.cc .cev{position:absolute;right:4px;top:4px;z-index:6;font:900 9px Nunito;background:#000b;color:#ffe08a;border:1px solid #ffe08a88;padding:0 5px;border-radius:6px}.cc.sm .cev{display:none}
+.linkb{background:none;border:0;color:#ffe08a;text-decoration:underline;font:inherit;padding:0;cursor:pointer}
+.vers{display:flex;gap:6px;margin:8px 0}.vbtn{flex:1;position:relative;min-height:50px;border-radius:12px;border:2px solid #e8b85a44;background:#1a1130;color:#ffd36a;font:900 14px Nunito;cursor:pointer}.vbtn small{display:block;color:#fff;font-size:11px}.vbtn.on{border-color:#ffe08a;background:#3a2a6b}.vbtn i{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font:900 9px Nunito;font-style:normal;background:#8dffb0;color:#0a2a15;border-radius:6px;padding:0 5px;white-space:nowrap}
+.offers{margin:10px 0;padding:8px;border:1px solid #8dffb066;border-radius:12px;background:#0a2a1555}.offers b{display:block;color:#8dffb0;margin-bottom:4px}
+.evnote{color:#ffe08a!important}
+.evbtn:not([disabled]){background:linear-gradient(#ffe7a8,#d99c32);color:#2a1a05;animation:evp 1.2s ease-in-out infinite alternate}
+/* ===== effetti di evoluzione, cumulativi (e1 … e6) ===== */
+/* 1 · Fuori cornice: l'illustrazione esce dal bordo */
+.cc.e1{overflow:visible}.cc.e1 .ci-img{translate:0 -9%;scale:1.07;box-shadow:0 8px 14px #000a;position:relative;z-index:1;border-radius:6px 6px 4px 4px}
+.card.e1 .art{overflow:visible}.card.e1 .art img{translate:0 -6%;scale:1.07;filter:drop-shadow(0 8px 10px #000a)}
+.fig.e1 .fimg{translate:0 -6%;scale:1.06;box-shadow:0 6px 12px #000a}
+/* 2 · Profondità 3D: la carta ondeggia nello spazio */
+.cc.e2,.fig.e2{animation:sway 5s ease-in-out infinite;transform-style:preserve-3d}
+.card.e2:not(.tilt){animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:perspective(600px) rotateY(-9deg) rotateX(3deg)}50%{transform:perspective(600px) rotateY(9deg) rotateX(-3deg)}}
+/* 3 · Animata: l'illustrazione prende vita */
+.cc.e3 .ci-img,.fig.e3 .fimg{animation:kb 6s ease-in-out infinite alternate}.card.e3 .art img{animation:kb 6s ease-in-out infinite alternate}
+@keyframes kb{from{scale:1.07;translate:0 -9%}to{scale:1.17;translate:2% -12%}}
+/* 4 · Nome in lamina */
+.cc.e4 .cn,.card.e4 .plate b,.fig.e4 b{background:linear-gradient(90deg,#fff3b0,#ff9ad5,#9af0ff,#7dffb0,#fff3b0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 3s linear infinite}
+@keyframes foil{to{background-position:300% 0}}
+/* 5 · Crepitio: texture cristallina che brilla */
+.cc.e5::before,.card.e5::after,.fig.e5::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+ background:repeating-linear-gradient(62deg,#fff0 0 9px,#ffffff70 9px 10px,#fff0 10px 17px),repeating-linear-gradient(-58deg,#fff0 0 11px,#ffe08a80 11px 12px,#fff0 12px 23px),repeating-linear-gradient(3deg,#fff0 0 13px,#9af0ff70 13px 14px);
+ mix-blend-mode:overlay;background-size:200% 200%;animation:krk 3.5s linear infinite}
+@keyframes krk{0%{background-position:0 0;opacity:.45}50%{opacity:.95}100%{background-position:100% 60%;opacity:.45}}
+/* 6 · Infinita: bordo arcobaleno vivo e scintille */
+.cc.e6,.fig.e6{border-color:#fff!important;animation:sway 5s ease-in-out infinite,infg 2.4s linear infinite}
+.card.e6 .frame{animation:infg 2.4s linear infinite}
+@keyframes infg{0%{box-shadow:0 0 0 2px #ff3a6a,0 0 18px 3px #ff3a6a}20%{box-shadow:0 0 0 2px #ffd36a,0 0 18px 3px #ffd36a}40%{box-shadow:0 0 0 2px #7dffb0,0 0 18px 3px #7dffb0}60%{box-shadow:0 0 0 2px #6ad0ff,0 0 18px 3px #6ad0ff}80%{box-shadow:0 0 0 2px #b06aff,0 0 18px 3px #b06aff}100%{box-shadow:0 0 0 2px #ff3a6a,0 0 18px 3px #ff3a6a}}
+/* versione in campo */
+.card.v-holo .holo{opacity:.55;animation:holo 4s linear infinite}.card.v-gold{box-shadow:0 0 0 3px #fff3b0,0 0 22px #ffd36a}
+@media (prefers-reduced-motion:reduce){.cc.e2,.fig.e2,.card.e2,.cc.e3 .ci-img,.fig.e3 .fimg,.card.e3 .art img,.cc.e6,.fig.e6{animation:none}}
+/* ===== animazione di evoluzione ===== */
+.evov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(#2a1a50ee,#05020cf5);overflow:hidden;cursor:pointer}
+.evov .evcard{width:min(230px,60vw);position:relative;z-index:2;transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+.evov .evcard .cc,.evov .evcard .card{width:100%}.evov .evcard .cc{border-width:4px}.evov .evcard .cn{font-size:15px}
+.evov.go .evcard{transform:scale(1);opacity:1;animation:evshake .7s .35s ease-in-out}
+@keyframes evshake{0%,100%{rotate:0deg}20%{rotate:-4deg}40%{rotate:5deg}60%{rotate:-6deg}80%{rotate:4deg}}
+.evov::after{content:'';position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
+.evov.done::after{animation:flash .6s ease-out}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.evov.done .evcard{animation:evpop .6s ease-out;filter:drop-shadow(0 0 30px #ffd36a)}
+@keyframes evpop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.evrays{position:absolute;width:160vmax;height:160vmax;left:50%;top:50%;translate:-50% -50%;background:repeating-conic-gradient(#ffd36a22 0 8deg,#0000 8deg 20deg);opacity:0;transition:opacity .6s;animation:spin2 14s linear infinite}
+.evov.done .evrays{opacity:1}@keyframes spin2{to{rotate:360deg}}
+.evtxt{position:absolute;bottom:12%;left:0;right:0;text-align:center;z-index:4;opacity:0;transform:translateY(20px);transition:all .5s}.evov.done .evtxt{opacity:1;transform:none}
+.evtxt b{display:block;font:900 34px Cinzel,serif;background:linear-gradient(#fff3b0,#e8b85a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #000)}.evtxt span{color:#fff;font-weight:800}
+.evov .spk{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px #ffd36a;opacity:0;z-index:3}
+.evov.done .spk{animation:spk var(--t) ease-out forwards}@keyframes spk{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}
 </style>
 </head>
 <body>

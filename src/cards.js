@@ -50,11 +50,11 @@ function rollPack(pack,rng=Math.random){if(rng()<.0005)return{rare:1,cards:[0,1,
  return{rare:0,cards:[pickCard(pack,1,rng),pickCard(pack,1,rng),pickCard(pack,1,rng),pickCard(pack,rollR(SLOT4,rng),rng),pickCard(pack,rollR(SLOT5,rng),rng)]}}
 function grant(card){const c=ensureC(),isNew=!c.cards[card.id];c.cards[card.id]=(c.cards[card.id]||0)+1;let note='';
  if(card.t==='item'){S.inv.push({u:S.uid++,id:card.item});note='nell\'inventario'}
- if(card.t==='hero'){const h=HEROES.find(x=>x.id===card.hero);if(h){const st=S.heroes[h.id],d=HERO_DUP[card.r]||1;st.dup+=d;note=`${h.name}: +${d} copie per l'evoluzione`}}
+ if(card.t==='hero'){const h=HEROES.find(x=>x.id===card.hero);if(h){note=`${h.name}: +1 copia (vale ${VER[card.id[0]].v} per l'evoluzione)`}}
  return{isNew,note}}
 /* ---- disegno carta ---- */
-function cardFace(card,o={}){const own=(ensureC().cards[card.id]||0);const img=card.t==='item'&&!card.img?`<span class="ci-ico">${icon(ITEM[card.item].k)}</span>`:`<span class="ci-img${card.t==='mob'||card.t==='boss'?' spr':''}" style="background-image:url(${card.img})"></span>`;
- return`<div class="cc r${card.r}${card.fx?' fx-'+card.fx:''}${o.small?' sm':''}">${img}<b class="cn">${esc(card.n)}</b><span class="cr">${RAR[card.r].s}</span>${o.isNew?'<span class="cnew">NUOVA</span>':''}${o.count&&own>1?`<span class="ccount">×${own}</span>`:''}</div>`}
+function cardFace(card,o={}){const own=card.t==='item'?itemCopies(card.item):(ensureC().cards[card.id]||0);const hh=card.t==='hero'&&HERO[card.hero],ev=hh&&owned(hh)?evCls(hev(hh)):'';const img=card.t==='item'&&!card.img?`<span class="ci-ico">${icon(ITEM[card.item].k)}</span>`:`<span class="ci-img${card.t==='mob'||card.t==='boss'?' spr':''}" style="background-image:url(${card.img})"></span>`;
+ return`<div class="cc r${card.r}${card.fx?' fx-'+card.fx:''}${o.small?' sm':''}${ev}">${img}<b class="cn">${esc(card.n)}</b><span class="cr">${RAR[card.r].s}</span>${o.isNew?'<span class="cnew">NUOVA</span>':''}${o.count&&own>0?`<span class="ccount">${own}</span>`:''}${ev?`<span class="cev">${EVN[hev(hh)]}</span>`:''}</div>`}
 /* ---- schermata buste ---- */
 let packSel=0,bTimer=null;
 function renderBuste(){const c=ensureC(),n=Date.now(),avail=Math.floor(c.pst/H12),next=avail>=2?0:H12-(c.pst%H12),wh=Math.floor(c.wst/H12),wnext=wh>=5?0:H12-(c.wst%H12),P=PACKS[packSel];
@@ -93,7 +93,7 @@ function reveal(got){const ov=$('pkov');let k=0;
  const step=()=>{if(k>=got.length){summary(got);return}const g=got[k],last=got.length-k;ov.innerHTML=`<div class="rev"><div class="stack">${Array.from({length:last-1},(_,j)=>`<div class="back" style="--j:${j}"></div>`).join('')}<div class="flip r${g.card.r}">${cardFace(g.card,{isNew:g.isNew})}</div></div><p class="hint">${RAR[g.card.r].n}${g.note?' · '+esc(g.note):''}<br>Tocca per la carta successiva (${k+1}/5)</p></div>`;
   if(g.card.r>=5)ov.querySelector('.flip').classList.add('shine');k++};
  ov.onclick=step;step()}
-function summary(got){const ov=$('pkov');ov.onclick=null;ov.innerHTML=`<div class="sum"><h2>Hai ottenuto</h2><div class="sumg">${got.map(g=>cardFace(g.card,{isNew:g.isNew})).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}</p><button type="button" class="btn" id="pkok">OK</button></div>`;
+function summary(got){const ov=$('pkov');ov.onclick=null;const offs=offersFor(got.map(g=>g.card)),evs=[...new Set(got.filter(g=>g.card.t==='hero').map(g=>g.card.hero))].filter(id=>canEvolve(HERO[id]));ov.innerHTML=`<div class="sum"><h2>Hai ottenuto</h2><div class="sumg">${got.map(g=>cardFace(g.card,{isNew:g.isNew,count:1})).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}</p>${offersHTML(offs,'p')}${evs.length?`<p class="note evnote">Puoi evolvere: ${evs.map(id=>esc(HERO[id].name)).join(', ')} (Carte → tocca la carta → Evolvi)</p>`:''}<button type="button" class="btn" id="pkok">OK</button></div>`;bindOffers(ov,offs,'p');
  $('pkok').onclick=()=>{ov.classList.remove('on');ov.innerHTML='';renderBuste()}}
 /* ---- Scelta del Destino: buste simulate di altri collezionisti, nuove ogni 3 ore, valide 24 ore ---- */
 const WHO=['Marta_PD','Lucciola88','Giulio.Spadone','NonnaRuna','Ciro_il_Mago','Elfa_di_Vigonza','Pietrolino','Saetta_92','Bea_Cristallo','Il_Gatto_Arciere','Tobia_Neon','Sofi.Portali'];
@@ -123,11 +123,13 @@ function showRates(){const row=(t,r)=>`<tr><td>${RAR[r].s}</td><td>${t[r]!=null?
  $('modal').classList.add('on');$('cls').onclick=closeModal}
 /* ---- album: categorie extra ---- */
 const ACAT=[['hero','Eroine'],['spec','Speciali'],['best','Bestiario'],['item','Equipaggiamento']];let albCat='hero';
-function renderAlbumTabs(){const c=ensureC();return`<div class="tabs atabs">${ACAT.map(([k,n])=>{const all=CARDS.filter(x=>x.cat===k),own=all.filter(x=>c.cards[x.id]).length;return`<button type="button" data-a="${k}" aria-pressed="${albCat===k}">${n} <small>${k==='hero'?'':own+'/'+all.length}</small></button>`}).join('')}</div>`}
+/* un oggetto conta come posseduto anche se è arrivato da negozio o battaglia */
+const hasCard=x=>(ensureC().cards[x.id]||0)>0||(x.t==='item'&&itemCopies(x.item)>0);
+function renderAlbumTabs(){const c=ensureC();return`<div class="tabs atabs">${ACAT.map(([k,n])=>{const all=CARDS.filter(x=>x.cat===k),own=all.filter(hasCard).length;return`<button type="button" data-a="${k}" aria-pressed="${albCat===k}">${n} <small>${k==='hero'?'':own+'/'+all.length}</small></button>`}).join('')}</div>`}
 function renderAlbumCards(cat){const c=ensureC(),list=CARDS.filter(x=>x.cat===cat);
  const groups=cat==='best'?Object.keys(CHAPTERS).map(Number).map(ch=>[CHAPTERS[ch].n,list.filter(x=>x.ch===ch)]):cat==='item'?[[1,'Grado 1'],[2,'Grado 2'],[3,'Grado 3'],[4,'Grado 4'],[5,'Grado 5']].map(([g,n])=>[n,list.filter(x=>ITEM[x.item].g===g)]):[['Carte speciali',list]];
- return groups.filter(g=>g[1].length).map(([n,l])=>`<div class="alb"><h3><i style="background:#e8b85a"></i>${esc(n)}<span>${l.filter(x=>c.cards[x.id]).length} / ${l.length}</span></h3><div class="albgrid cgrid">${l.map(x=>c.cards[x.id]?`<button type="button" class="cfig" data-c="${x.id}">${cardFace(x,{small:1,count:1})}</button>`:`<div class="cfig miss"><div class="cc sm miss"><span class="ci-img">?</span><span class="cr">${RAR[x.r].s}</span></div></div>`).join('')}</div></div>`).join('')}
-function openCard(id){const x=CARD[id],c=ensureC();
+ return groups.filter(g=>g[1].length).map(([n,l])=>`<div class="alb"><h3><i style="background:#e8b85a"></i>${esc(n)}<span>${l.filter(hasCard).length} / ${l.length}</span></h3><div class="albgrid cgrid">${l.map(x=>hasCard(x)?`<button type="button" class="cfig" data-c="${x.id}">${cardFace(x,{small:1,count:1})}</button>`:`<div class="cfig miss"><div class="cc sm miss"><span class="ci-img">?</span><span class="cr">${RAR[x.r].s}</span></div></div>`).join('')}</div></div>`).join('')}
+function openCard(id){const x=CARD[id],c=ensureC();if(x.t==='hero'&&owned(HERO[x.hero]))return openHeroCard(x.hero,id[0]);if(x.t==='item')return openItemCard(id);
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${cardFace(x)}</div><h2 style="margin:10px 0 0">${esc(x.n)}</h2><p class="note">${RAR[x.r].s} ${RAR[x.r].n} · possedute: ${c.cards[id]||0}${x.t==='item'?` · ${CLS[ITEM[x.item].cls]} · ${ITEM[x.item].atk?'ATK +'+ITEM[x.item].atk:'HP +'+ITEM[x.item].hp}`:''}</p><p class="note">Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;
  $('czoom').onclick=()=>{if(!x.img)return;const f=$('fs');f.innerHTML=`<img src="${x.img}" alt="${esc(x.n)}">`;f.classList.add('on')}}
