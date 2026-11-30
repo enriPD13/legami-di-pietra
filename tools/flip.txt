@@ -1,0 +1,15 @@
+egitto_1
+egitto_2
+egitto_b
+grecia_3
+heroes_0
+heroes_1
+heroes_b
+neon_1
+orbit_0
+roma_0
+roma_2
+roma_3
+roma_b
+sengoku_0
+sengoku_2

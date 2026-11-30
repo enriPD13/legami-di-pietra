@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Legami di Pietra">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
+<title>Legami di Pietra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fiaba eroica notturna, giocosa ma preziosa
+   IDEA: l'astuccio di un gioco di carte: velluto viola, oro inciso, gemme vere
+   PICTURE: il gioco stesso: mappa illustrata, battaglia, carte olografiche
+   COLOUR/TYPE: viola notte #1a1030, oro #e8b85a, gemme sature; Cinzel per titoli, Nunito per testo
+   LAYOUT: colonna da telefono centrata, barra di navigazione in basso */
+:root{color-scheme:dark;--bg:#120b22;--panel:#1f1538;--panel2:#2a1d4f;--gold:#e8b85a;--gold2:#fff0c4;--ink:#f3ecff;--mute:#b6a8d6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#2b1a52 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 6px}
+h1{font:900 22px/1.05 Cinzel,serif;margin:0;color:var(--gold2);text-shadow:0 2px 0 #6b4a12,0 0 18px #e8b85a55}
+h2{font:900 20px/1.1 Cinzel,serif;margin:0 0 8px;color:var(--gold2)}
+.gold{display:flex;align-items:center;gap:6px;font-weight:900;color:#ffe08a;background:#0006;border:1px solid #e8b85a66;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.coin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c4,#e8b85a 45%,#8a5a10);box-shadow:0 0 0 1.5px #6b4a12}
+.note{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:linear-gradient(#120b2200,#120b22 30%);margin-top:auto;z-index:5}
+nav.hide{display:none}
+nav button,.btn,.btn2{min-height:48px;border-radius:12px;font:800 15px Nunito;cursor:pointer}
+nav button{flex:1;border:1px solid #e8b85a55;background:linear-gradient(#2c1f4f,#1a1130);color:var(--mute)}
+nav button[aria-pressed=true]{color:#2a1a05;background:linear-gradient(#ffe7a8,#d99c32);border-color:#fff3c9}
+.btn{padding:0 22px;border:2px solid #fff3c9;background:linear-gradient(#ffe7a8,#d99c32);color:#2a1a05;border-radius:24px;font-size:16px}
+.btn2{padding:0 18px;border:1px solid #e8b85a88;background:linear-gradient(#2c1f4f,#1a1130);color:var(--gold2);border-radius:24px}
+.btn:disabled,.btn2:disabled{opacity:.45;cursor:default}
+button:focus-visible,.card:focus-visible,.node:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section{display:none;padding:0 12px 16px}section.on{display:block}
+#v-team,#v-shop{border-radius:18px;margin:0 8px 8px;padding-top:12px;background-size:cover;background-position:center top}
+#v-team{background-image:linear-gradient(#120b2200 0,#120b2255 120px,#120b22e8 330px,#120b22f5),url(img/bg_team.jpg);background-size:100% auto;background-repeat:no-repeat;background-color:#120b22}
+#v-shop{background-image:linear-gradient(#120b2200 0,#120b2244 120px,#120b22e8 330px,#120b22f5),url(img/bg_shop.jpg);background-size:100% auto;background-repeat:no-repeat;background-color:#120b22}
+.banner{min-height:150px;display:flex;align-items:flex-end;padding:0 6px 12px}.banner h2{font-size:28px;text-shadow:0 3px 0 #000,0 0 18px #000}
+#v-home{position:relative;min-height:calc(100vh - 70px);margin:0 8px 8px;border-radius:18px;overflow:hidden;background:#1b1347 url(img/bg_menu.jpg) center/cover;display:none;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:24px 20px 40px}
+#v-home.on{display:flex}
+#v-home::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#120b22d0 80%,#120b22)}
+#v-home>*{position:relative}
+#v-home .logo{font:900 clamp(40px,12vw,58px)/1 Cinzel,serif;color:var(--gold2);text-shadow:0 4px 0 #6b4a12,0 0 30px #b06aff;margin:0 0 6px}
+#v-home p{color:#e8e0ff;margin:0 0 20px;max-width:34ch}
+.sheet .head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.sheet .head img{width:96px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:2px solid #e8b85a88}
+.sheet .head img.spr{object-fit:contain;background:radial-gradient(circle at 50% 60%,#ffffff22,#0000 70%),#1a1130;padding:6px}
+.splash{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s}
+.splash.on{opacity:1}
+.splash>div{text-align:center;background:#0a0614cc;padding:18px 18px 14px;border-radius:16px;border:1px solid #c86bffaa;transform:translateY(-12%)}
+.splash img{width:min(220px,55vw);border-radius:12px;border:3px solid #c86bff;box-shadow:0 0 40px #c86bff88;display:block;margin:0 auto 10px}
+.splash b{font:900 26px Cinzel,serif;color:#fff;text-shadow:0 0 14px #c86bff}
+/* mappa */
+.map{position:relative;width:100%;aspect-ratio:720/830;background:#e9d6ae url(img/bg_map.jpg) center/cover;border-radius:18px;overflow:hidden;border:2px solid #e8b85a88;box-shadow:0 0 0 4px #00000066,0 12px 40px #000a}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:3px solid #fff3c9;background:radial-gradient(circle at 35% 30%,#ffe7a8,#d99c32 60%,#7a4a10);color:#2a1a05;font:900 17px Cinzel,serif;cursor:pointer;box-shadow:0 4px 0 #5a3a08,0 0 18px #ffd34d88;display:grid;place-items:center;padding:0}
+.node.boss{width:72px;height:72px;background:radial-gradient(circle at 35% 30%,#ffb0e0,#c86bff 55%,#4a1a6a);color:#fff;box-shadow:0 4px 0 #2a0a3a,0 0 24px #c86bffaa}
+.node.lock{filter:grayscale(1) brightness(.55);cursor:not-allowed}
+.node.sel{outline:3px solid #fff;outline-offset:3px}
+.evo{width:100%;margin:0 0 8px;min-height:44px;font-size:14px}
+.tabs button:disabled{opacity:.4;cursor:not-allowed}
+.node.next{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 4px 0 #5a3a08,0 0 34px #fff2a8}}
+.nstars{background:#000a;border-radius:8px;padding:0 4px;position:absolute;left:50%;top:100%;transform:translate(-50%,2px);font-size:13px;letter-spacing:1px;color:#ffd34d;text-shadow:0 1px 2px #000;white-space:nowrap}
+.sheet{margin-top:12px;background:linear-gradient(#2a1d4f,#1a1130);border:1px solid #e8b85a66;border-radius:16px;padding:14px 16px}
+.sheet p{margin:4px 0 10px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{font-size:13px;font-weight:800;background:#0005;border:1px solid #ffffff22;border-radius:12px;padding:3px 10px;white-space:nowrap;max-width:100%;overflow-wrap:anywhere}
+.sheet .chip,#sheet .chip{white-space:normal}
+/* battaglia */
+#stage{position:relative;width:100%;aspect-ratio:480/860;border-radius:18px;overflow:hidden;border:2px solid #e8b85a88;box-shadow:0 0 0 4px #00000066,0 12px 40px #000a;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#retire{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffffff55;background:#0008;color:#fff;font:800 13px Nunito;cursor:pointer;z-index:2}
+.over{position:absolute;inset:0;display:none;place-items:center;background:#0a0614d8;text-align:center;padding:20px;z-index:3}
+.over.on{display:grid}
+.over h2{font-size:38px;text-shadow:0 3px 0 #6b4a12}
+.bigstars{font-size:40px;letter-spacing:6px;color:#ffd34d;text-shadow:0 0 14px #ffd34d88;margin:-4px 0 8px}
+.bigstars .off{color:#ffffff30;text-shadow:none}
+.rew{list-style:none;padding:0;margin:0 auto 16px;max-width:300px;text-align:left}
+.rew li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff1a}
+.rew b{color:#ffe08a;white-space:nowrap}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* carte */
+.card{position:relative;aspect-ratio:2/3;border-radius:14px;padding:7px;transform-style:preserve-3d;transition:transform .25s ease-out;cursor:pointer;--rx:0deg;--ry:0deg;--mx:50%;--my:50%;transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry))}
+.card .frame{position:absolute;inset:0;border-radius:14px}
+.r1 .frame{background:linear-gradient(135deg,#7a4a26,#e0a46a 30%,#6b3d1c 55%,#d79a5f 80%,#5a3216)}
+.r2 .frame{background:linear-gradient(135deg,#6f7b8c,#f2f6fb 30%,#7f8a99 55%,#e3e9f1 80%,#5d6878)}
+.r3 .frame{background:linear-gradient(135deg,#9a6b14,#fff0b0 28%,#b8831f 52%,#ffe17d 78%,#8a5c0c)}
+.r4 .frame{background:conic-gradient(from 0deg,#ff6ad5,#ffd36a,#7dffb0,#6ad0ff,#b06aff,#ff6ad5);animation:spin 6s linear infinite}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+.art{position:absolute;inset:7px;border-radius:9px;overflow:hidden;background:#000}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art .soon{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;background:radial-gradient(circle at 50% 35%,#3a7bd5,#0c1d3f);color:#cfe6ff;font-weight:800;font-size:13px}
+.holo{position:absolute;inset:7px;border-radius:9px;pointer-events:none;mix-blend-mode:color-dodge;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--mx) var(--my),#ffffffcc 0,#ffffff00 38%),linear-gradient(115deg,#0000 20%,#ff6ad566 35%,#6ad0ff66 50%,#7dffb066 62%,#0000 78%);background-size:100% 100%,250% 250%;background-position:center,var(--mx) var(--my)}
+.card:hover .holo,.card.tilt .holo{opacity:.85}
+.plate{position:absolute;left:7px;right:7px;bottom:7px;padding:18px 8px 6px;border-radius:0 0 9px 9px;background:linear-gradient(#0000,#000c 45%)}
+.plate b{display:block;font:900 15px/1.1 Cinzel,serif;color:#fff;text-shadow:0 2px 2px #000}
+.stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+.el{position:absolute;top:2px;left:2px;width:30px;height:30px}
+/* squadra */
+.hero{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;background:linear-gradient(#2a1d4fe6,#1a1130f0);border:1px solid #e8b85a44;border-radius:16px;padding:12px;margin-bottom:12px}
+.hero h3{font:900 18px Cinzel,serif;margin:0;color:var(--gold2)}
+.lv{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin:4px 0}
+.xp{flex:1;height:8px;border-radius:5px;background:#0008;overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,#7de3ff,#b06aff)}
+.st{display:flex;gap:14px;font-weight:900;font-size:15px}.st span{white-space:nowrap}.st small{color:#8dffb0;font-weight:800}
+.skill{font-size:14px;color:var(--mute);margin:6px 0}.skill b{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slot{min-height:52px;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:1px dashed #e8b85a77;background:#0004;color:var(--ink);font:700 13px/1.2 Nunito;cursor:pointer;text-align:left}
+.slot.full{border-style:solid;background:#e8b85a1a}
+.slot svg{flex:none;width:34px;height:34px}
+/* negozio e inventario */
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{display:flex;flex-direction:column;gap:4px;background:linear-gradient(#2a1d4fe8,#1a1130f2);border:1px solid #e8b85a44;border-radius:14px;padding:10px}
+.item .ico{display:flex;align-items:center;gap:8px}.item svg{width:40px;height:40px;flex:none}
+.item b{font-size:14px;line-height:1.2}.item .cls{font-size:13px;color:var(--mute)}
+.item .val{font-weight:900;font-size:14px;color:#8dffb0}
+.item button{min-height:40px;margin-top:auto}
+.tabs{display:flex;gap:6px;margin:0 0 10px}
+#maptabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#maptabs::-webkit-scrollbar{display:none}#maptabs button{flex:none}
+.r5 .frame{background:conic-gradient(from 0deg,#ff3a3a,#ffb03a,#ff3a3a,#b0003a,#ff3a3a);animation:spin 5s linear infinite}
+.r6 .frame{background:conic-gradient(from 0deg,#fff,#ffe9a0,#9af0ff,#fff,#ffd0f6,#fff);animation:spin 4s linear infinite;box-shadow:0 0 18px #fff8}.tabs button{flex:1;min-height:40px;border-radius:20px;border:1px solid #e8b85a55;background:#0004;color:var(--mute);font:800 14px Nunito;cursor:pointer}.tabs button[aria-pressed=true]{background:#e8b85a;color:#2a1a05}
+.modal{position:fixed;inset:0;display:none;place-items:end center;background:#0009;z-index:20}
+.modal.on{display:grid}
+.modal .box{width:min(520px,100%);max-height:80vh;overflow:auto;background:#1a1130;border:1px solid #e8b85a66;border-radius:18px 18px 0 0;padding:16px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000c;border:1px solid #e8b85a88;color:#fff;padding:10px 16px;border-radius:20px;font-weight:800;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:380px){.hero{grid-template-columns:96px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.r4 .frame,.node.sel{outline:3px solid #fff;outline-offset:3px}
+.evo{width:100%;margin:0 0 8px;min-height:44px;font-size:14px}
+.tabs button:disabled{opacity:.4;cursor:not-allowed}
+.node.next{animation:none}.card{transition:none}}
+
+/* menu principale ricostruito dalla struttura originale (mainpage/main.plist): risorse in alto, barra novità, sfere principali, colonna laterale, barra inferiore */
+#v-lobby{padding:0 8px 8px}
+.lob{position:relative;min-height:calc(100vh - 150px);border-radius:18px;overflow:hidden;border:2px solid #e8b85a88;background:#1b1347 url(img/bg_menu.jpg) center 20%/cover;box-shadow:0 0 0 4px #00000066}
+.lob::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a061400 40%,#0a0614b0 78%,#0a0614e0);pointer-events:none}
+.lob>*{position:absolute;z-index:1}
+.top{top:10px;left:10px;right:10px;display:flex;flex-direction:column;gap:8px}
+.res{display:flex;gap:6px;flex-wrap:wrap}
+.res span{display:flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:16px;background:linear-gradient(#3a2412e6,#1e1208e6);border:1px solid #c99a5a;font-weight:900;font-size:14px;color:#ffe9c2;white-space:nowrap}
+.res i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;background:radial-gradient(circle at 35% 30%,#fff3c4,#d99c32 60%,#7a4a10);color:#3a2400}
+.news{position:relative;height:34px;border-radius:17px;background:#000a;border:1px solid #e8b85a66;overflow:hidden;display:flex;align-items:center}
+.news b{flex:none;height:100%;display:grid;place-items:center;padding:0 10px;background:linear-gradient(#ffe7a8,#d99c32);color:#2a1a05;font:900 13px Nunito;border-radius:17px 0 0 17px}
+.news span{flex:none;white-space:nowrap;padding-left:100%;animation:tick 26s linear infinite;font-weight:700;font-size:14px;color:#fff}
+@keyframes tick{to{transform:translateX(-100%)}}
+.side{right:10px;top:var(--st,108px);display:flex;flex-direction:column;gap:8px}
+.side button{width:54px;min-height:54px;border-radius:14px;border:2px solid #c99a5a;background:linear-gradient(#4a2e16,#22140a);color:#ffe9c2;font:800 10.5px/1.1 Nunito;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 2px;box-shadow:0 3px 0 #0008}
+.side svg{width:26px;height:26px}
+.orbs{left:0;right:0;bottom:16px;height:390px}
+.orb{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:none;cursor:pointer;padding:0;display:grid;place-items:center;background:var(--g);box-shadow:0 0 0 4px #f6d68a,0 0 0 7px #7a4a10,0 8px 0 7px #0007,inset 0 -14px 22px #0006,inset 0 10px 18px #fff6;transition:transform .12s}
+.orb:active{transform:translate(-50%,-50%) scale(.95)}
+.orb svg{width:52%;height:52%;filter:drop-shadow(0 2px 0 #0006)}
+.orb span{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);white-space:nowrap;font:900 16px Cinzel,serif;color:#fff;text-shadow:0 2px 0 #000,0 0 10px #000}
+.orb.soon{filter:saturate(.55) brightness(.8)}
+.orb.soon span::after{content:" · presto";font:800 12px Nunito;color:#ffe08a}
+.o-quest{--g:radial-gradient(circle at 35% 28%,#e8fbff 0,#7ed8ff 18%,#1f8fe0 55%,#0a3a8a 100%);left:58%;top:30%;width:150px;height:150px}
+.o-battle{--g:radial-gradient(circle at 35% 28%,#ffe8e0 0,#ff7a6a 18%,#d8202a 55%,#6a0a10 100%);left:21%;top:24%;width:112px;height:112px}
+.o-guild{--g:radial-gradient(circle at 35% 28%,#fffbe0 0,#ffe27a 18%,#e0a81f 55%,#7a5208 100%);left:22%;top:72%;width:96px;height:96px}
+.o-hell{--g:radial-gradient(circle at 35% 28%,#f6e0ff 0,#c88aff 18%,#7a2ad0 55%,#2a0a4a 100%);left:60%;top:82%;width:96px;height:96px}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;padding:2px}
+nav button svg{width:22px;height:22px}
+nav button:disabled{opacity:.45}
+@media (max-width:380px){.o-quest{width:128px;height:128px}.o-battle{width:96px;height:96px}.o-guild,.o-hell{width:84px;height:84px}}
+@media (prefers-reduced-motion:reduce){.news span{animation:none;padding-left:10px}}
+
+/* dialoghi */
+.dlg{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:linear-gradient(#0a061400 30%,#0a0614cc 70%);cursor:pointer;padding:0 10px calc(16px + env(safe-area-inset-bottom))}
+.dlg.on{display:flex}
+.dlg .box{position:relative;width:min(520px,100%);min-height:150px;display:flex;gap:12px;align-items:flex-end;background:linear-gradient(#2a1d4ff2,#140d28f7);border:2px solid #e8b85a;border-radius:18px;padding:14px;box-shadow:0 10px 40px #000c;animation:dlgIn .25s ease-out}
+.dlg .box.r{flex-direction:row-reverse}
+@keyframes dlgIn{from{transform:translateY(16px);opacity:0}}
+.pt{flex:none;width:96px;height:120px;border-radius:14px;border:2px solid #e8b85a99;background:#0a0614 center 8%/230% auto no-repeat;margin-top:-56px;box-shadow:0 6px 18px #000a}
+.pt.ill{background-size:cover;background-position:center 20%}
+.pt.svg{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#3a2a6b,#0a0614)}
+.pt.svg svg{width:84%;height:84%}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font:900 17px Cinzel,serif;color:var(--gold2);margin-bottom:4px}
+.tx p{margin:0 0 6px;font-size:16px;line-height:1.45;color:#fff}
+.nx{font-size:13px;color:var(--mute)}
+.dlg .skip{position:absolute;top:-20px;right:14px;min-height:36px;padding:0 16px;border-radius:20px;border:1px solid #ffffff66;background:#000a;color:#fff;font:800 14px Nunito;cursor:pointer}
+.story{margin-left:8px}
+/* portali */
+.portals{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;padding:10px;background:#0a0614b0;align-content:center}
+.portal{position:relative;border-radius:16px;padding:10px;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;background:var(--g);border:2px solid #ffffffaa;box-shadow:0 0 24px #ffffff44,inset 0 0 30px #0008;overflow:hidden;color:#fff;cursor:pointer;text-align:left;font:inherit}
+.portal::before{content:"";position:absolute;width:120%;aspect-ratio:1;left:-10%;top:-60%;border-radius:50%;background:radial-gradient(circle,#ffffff66,#fff0 60%);animation:swirl 6s linear infinite}
+@keyframes swirl{to{transform:rotate(360deg)}}
+.portal b{position:relative;font:900 16px/1.15 Cinzel,serif;text-shadow:0 2px 4px #000}
+.portal small{position:relative;font-weight:800;font-size:13px;opacity:.9}
+.portal .lock{position:absolute;top:8px;right:8px;font:800 12px Nunito;background:#000a;border-radius:10px;padding:2px 8px}
+.eps{display:grid;gap:6px;margin-top:8px}.ep{display:flex;justify-content:space-between;align-items:center;width:100%}.ep span{color:#ffd34d;font-size:13px}.ep.off{opacity:.45}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1 id="ttl">Valle delle Lucciole</h1><span class="gold"><span class="coin"></span><span id="goldv">0</span></span></header>
+
+<section id="v-home" class="on"><h2 class="logo">Legami di Pietra</h2><p>Le Pietre Spirituali sono andate in frantumi. Quattro eroine partono dalla Valle delle Lucciole per riunirle.</p><button class="btn" id="play" type="button">Gioca</button><p class="note" style="margin-top:14px">titolo provvisorio</p></section>
+
+<section id="v-lobby"><div class="lob">
+ <div class="top" id="topbar"><div class="res" id="res"></div>
+ <div class="news"><b>Novità</b><span id="newsTxt"></span></div></div>
+ <div class="side"><button type="button" data-side="missions"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="#f3dfb0"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#7a4a10" stroke-width="2"/></svg><span>Missioni</span></button><button type="button" data-side="notice"><svg viewBox="0 0 24 24"><path d="M4 10l12-6v16L4 14z" fill="#f3dfb0"/><rect x="2" y="10" width="4" height="4" fill="#f3dfb0"/><path d="M18 9q3 3 0 6" stroke="#f3dfb0" stroke-width="2" fill="none"/></svg><span>Avvisi</span></button><button type="button" data-side="mail" data-soon=1><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="#f3dfb0"/><path d="M3 7l9 7 9-7" stroke="#7a4a10" stroke-width="2" fill="none"/></svg><span>Posta</span></button><button type="button" data-side="daily" data-soon=1><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12z" fill="#f3dfb0"/><path d="M10 21v-6h4v6" fill="#7a4a10"/></svg><span>Dungeon</span></button></div>
+ <div class="orbs">
+  <button type="button" class="orb o-battle soon" data-soon="1" aria-label="Battaglia, prossimamente"><svg viewBox="0 0 40 40"><path d="M8 6q2 8 7 9M32 6q-2 8-7 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 10c8 0 12 5 12 12 0 4-2 6-4 7v5h-16v-5c-2-1-4-3-4-7 0-7 4-12 12-12z" fill="#fff"/><circle cx="15" cy="22" r="3.5" fill="#a0101a"/><circle cx="25" cy="22" r="3.5" fill="#a0101a"/><path d="M17 31v3M20 31v3M23 31v3" stroke="#a0101a" stroke-width="2"/></svg><span>Battaglia</span></button>
+  <button type="button" class="orb o-quest" id="oQuest" aria-label="Missione"><svg viewBox="0 0 40 40"><path d="M20 3l14 5v10c0 9-6 15-14 19C12 33 6 27 6 18V8z" fill="#fff" opacity=".95"/><path d="M20 9v22M14 15h12" stroke="#1f5fb0" stroke-width="3.5" stroke-linecap="round"/></svg><span>Missione</span></button>
+  <button type="button" class="orb o-guild soon" data-soon="1" aria-label="Gilda, prossimamente"><svg viewBox="0 0 40 40"><path d="M10 5h20v24l-10 7-10-7z" fill="#fff"/><path d="M20 11l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L11 18l6-1z" fill="#c8860a"/></svg><span>Gilda</span></button>
+  <button type="button" class="orb o-hell soon" data-soon="1" aria-label="Porta degli Inferi, prossimamente"><svg viewBox="0 0 40 40"><path d="M8 36V18a12 12 0 0124 0v18z" fill="#fff"/><path d="M14 36V20a6 6 0 0112 0v16" fill="#5a1a9a"/><path d="M20 22c3 3 3 7 0 10-3-3-3-7 0-10z" fill="#ff9a3a"/></svg><span>Inferi</span></button>
+ </div></div></section>
+
+<section id="v-map">
+  <div class="tabs" id="maptabs"></div>
+  <div class="map" id="map"></div>
+  <div class="sheet" id="sheet"></div>
+</section>
+
+<section id="v-battle">
+  <div id="stage"><canvas id="cv"></canvas><div class="splash" id="splash"></div><button id="retire" type="button">Ritirati</button>
+    <div class="over" id="over"><div id="overIn"></div></div>
+  </div>
+  <p class="note" style="margin:8px 4px">Collega 3 o più gemme dello stesso colore. Tocca un nemico per sceglierlo come bersaglio. Quando un'eroina ha il simbolo dorato, toccala per usare la sua abilità.</p>
+</section>
+
+<section id="v-team"><div class="banner"><h2>Sala delle Rune</h2></div><div id="team"></div><p class="note" style="margin:4px 4px 12px">Equipaggiamento della propria classe al 100%, di un'altra classe al 50% (regola originale). Gli oggetti "Tutte le classi" valgono sempre al 100%.</p><button class="btn2" id="wipe" type="button">Azzera progressi</button></section>
+
+<section id="v-shop"><div class="banner"><h2>Bottega</h2></div><div class="tabs"><button type="button" data-t="buy" aria-pressed="true">Negozio</button><button type="button" data-t="inv" aria-pressed="false">Inventario</button></div><div class="items" id="shop"></div></section>
+
+<nav id="nav" class="hide"><button data-v="lobby" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Principale</span></button><button data-v="map" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v16M15 5v16" stroke="currentColor" stroke-width="2"/></svg><span>Mappa</span></button><button data-v="team" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" fill="currentColor" opacity=".6"/></svg><span>Carte</span></button><button data-v="summon" aria-pressed="false" type="button" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l2.5 8L12 20l-2.5-8z" fill="currentColor"/></svg><span>Evoca</span></button><button data-v="shop" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="currentColor"/><path d="M8 8a4 4 0 018 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Negozio</span></button></nav>
+</div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<div class="dlg" id="dlg" role="dialog" aria-live="polite"></div>
+<script>
+const A=/*ASSETS*/{};
+const CURVES=/*CURVES*/{};

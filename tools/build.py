@@ -1,0 +1,20 @@
+"""Monta il gioco: unisce i sorgenti di src/ in docs/index.html (la versione giocabile).
+Uso:  python tools/build.py          -> docs/index.html
+      python tools/build.py --test   -> build/test.html con gli agganci per i test automatici"""
+import json,os,sys
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));S=lambda f:open(os.path.join(ROOT,'src',f),encoding='utf-8').read()
+html=S('head.html')+S('game.js')+'\n'+S('gems.js')+S('icons.js')+'\n'+S('battle.js')+'\n</script>\n</body>\n</html>\n'
+html=html.replace('/*ASSETS*/{}',json.dumps(json.loads(S('assets.json')))).replace('/*CURVES*/{}',json.dumps(json.loads(S('curves.json'))))
+if '--test' in sys.argv:
+    hooks="""show('home');
+window.__g=()=>({grid,foes,team,wave,busy,moves,stage,S});window.__start=startStage;window.__boss=()=>{wave=1;loadWave()};window.__finish=finish;window.__idx=id=>STAGES.findIndex(s=>s.id===id);
+window.__best=()=>{let best=[],bs=-1;const sc=c=>c.length+(c.some(p=>G(p).t==='s')?10:0)+(c.some(p=>G(p).t==='r')?3:0);
+const rec=()=>{if(validChain(chain)&&sc(chain)>bs){bs=sc(chain);best=chain.slice()}if(chain.length>=6)return;const L=chain[chain.length-1];for(const q of nb(...L)){if(canAdd(q)){chain.push(q);rec();chain.pop()}}};
+for(const[c,r]of CELLS){const g=grid[c][r];if(!g||g.t==='x'||g.lk>0)continue;chain=[[c,r]];rec()}chain=[];return best.map(p=>[p[0],p[1],G(p).t,G(p).k||G(p).el])};
+}"""
+    assert "show('home');\n}" in html
+    os.makedirs(os.path.join(ROOT,'build'),exist_ok=True)
+    out=os.path.join(ROOT,'build','test.html');open(out,'w',encoding='utf-8').write(html.replace("show('home');\n}",hooks).replace('src="img/','src="../docs/img/').replace("'img/","'../docs/img/").replace('url(img/','url(../docs/img/'))
+else:
+    out=os.path.join(ROOT,'docs','index.html');open(out,'w',encoding='utf-8').write(html)
+print('scritto',out,len(html)//1024,'KB')
