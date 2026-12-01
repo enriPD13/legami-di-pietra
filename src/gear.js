@@ -119,9 +119,9 @@ $('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]')
  else if(act==='filt')gFilt=+b.dataset.k;
  else if(act==='slot'){const i=+b.dataset.i;sqSlot=sqSlot===i?null:i}
  else if(act==='cancel')sqSlot=null;
- else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;window.scrollTo({top:0,behavior:'smooth'})}}
+ else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;appEl().scrollTo({top:0,behavior:'smooth'})}}
  else if(act==='zoom'){const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on');return}
  else if(act==='train'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],cost=Math.round(need*.25)*3;if(S.gold<cost)return;S.gold-=cost;const up=gainExp(h,Math.round(need*.25));save();setGold();if(up)toast(h.name+' sale al livello '+st.lv+'!')}
  else if(act==='evolve'){const fr=cardHTML(h),nc=EVC[hev(h)];if(!doEvolve(h))return;evoAnim(cardHTML(h),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»',{from:fr,n:nc,grade:hev(h),cl:CLP_H[hev(h)]}).then(()=>renderSquad());return}
  else if(act==='card'){openHeroCard(h.id);return}
- const y=window.scrollY;renderSquad();window.scrollTo(0,y)});
+ const y=appEl().scrollTop;renderSquad();appEl().scrollTop=y});

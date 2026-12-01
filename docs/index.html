@@ -695,6 +695,12 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 .clban{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:8px 12px;border-radius:14px;border:2px solid #4dff9a77;background:linear-gradient(90deg,#0f3a22ee,#0a1a12dd);color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:0 0 12px #2fae4f44}
 .clban>span:nth-child(2){flex:1;display:flex;flex-direction:column}.clban b{font:900 14px Cinzel,serif}.clban small{font-size:11.5px;color:#cfffe0cc}.clban i{font-style:normal;font-size:22px;color:#8dffb0}
 .cldot2{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:#ff3a5a;border:2px solid #fff}
+
+/* pagina che non scorre: scorre solo il contenitore dell'app, così su iPhone la barra in basso resta ferma (niente rimbalzo né spostamenti con la barra di Safari) */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.app{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;width:min(520px,100%);max-width:none;min-height:0!important;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.app>*{flex-shrink:0}
+.app{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -1177,13 +1183,13 @@ function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)],m=EVM[hev(h)]*VER[hv
  st.eq.forEach(u=>{const it=u&&invItem(u);if(!it)return;const m=it.cls===0||it.cls===h.cls?1:.5;ea+=Math.round(it.atk*m);eh+=Math.round(it.hp*m)});
  return{atk:atk+ea,hp:hp+eh,ea,eh,g:gearStats(h)}}
 function gainExp(h,x){const st=S.heroes[h.id],c=CURVES[hkey(h)];let up=0;st.exp+=x;while(st.lv<30&&st.exp>=c.exp[st.lv-1]){st.exp-=c.exp[st.lv-1];st.lv++;up++}if(st.lv>=30)st.exp=0;return up}
-const $=id=>document.getElementById(id);
+const appEl=()=>document.querySelector('.app')||document.scrollingElement;const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 function setGold(){$('goldv').textContent=S.gold.toLocaleString('it-IT');if($('diav'))$('diav').textContent=(S.dia==null?100:S.dia).toLocaleString('it-IT')}
 /* navigazione */
 function show(v){if(v!=='battle')$('over').classList.remove('on');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');document.body.classList.toggle('inbattle',v==='battle');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
- if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();window.scrollTo(0,0)}
+ if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();appEl().scrollTop=0}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
 const unlocked=i=>i===0||(STAGES[i].world?STAGES[i].wi===0:false)||(S.stars[STAGES[i-1].id]||0)>0;
@@ -1704,12 +1710,12 @@ $('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]')
  else if(act==='filt')gFilt=+b.dataset.k;
  else if(act==='slot'){const i=+b.dataset.i;sqSlot=sqSlot===i?null:i}
  else if(act==='cancel')sqSlot=null;
- else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;window.scrollTo({top:0,behavior:'smooth'})}}
+ else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;appEl().scrollTo({top:0,behavior:'smooth'})}}
  else if(act==='zoom'){const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on');return}
  else if(act==='train'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],cost=Math.round(need*.25)*3;if(S.gold<cost)return;S.gold-=cost;const up=gainExp(h,Math.round(need*.25));save();setGold();if(up)toast(h.name+' sale al livello '+st.lv+'!')}
  else if(act==='evolve'){const fr=cardHTML(h),nc=EVC[hev(h)];if(!doEvolve(h))return;evoAnim(cardHTML(h),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»',{from:fr,n:nc,grade:hev(h),cl:CLP_H[hev(h)]}).then(()=>renderSquad());return}
  else if(act==='card'){openHeroCard(h.id);return}
- const y=window.scrollY;renderSquad();window.scrollTo(0,y)});
+ const y=appEl().scrollTop;renderSquad();appEl().scrollTop=y});
 
 /* ---- effetti grafici: apertura buste in stile GCC Pocket, scoperta del bottino, fusione delle carte ----
    Apertura busta: 1) carosello 3D di buste che ruota, scegli quella che vuoi; 2) la busta scelta viene al centro;
