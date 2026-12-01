@@ -426,6 +426,38 @@ body.inbattle .app{min-height:100dvh}
 body.inbattle #v-battle{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;justify-content:center;align-items:flex-start;min-height:100dvh;box-sizing:border-box}
 body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 480 / 860));border:0;border-radius:0;box-shadow:none}
 @supports not (height:100dvh){body.inbattle #stage{width:min(100%,calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 480 / 860))}}
+
+/* ===== oggetti: riquadri quadrati colorati per rarità (stile inventario dei giochi d'azione mobile) ===== */
+.itl{--gc:#8d96a8;position:relative;display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;
+ background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--gc) 70%,#fff) 0%,var(--gc) 45%,color-mix(in srgb,var(--gc) 55%,#000) 100%);
+ border:3px solid color-mix(in srgb,var(--gc) 60%,#fff);box-shadow:inset 0 -6px 0 #0003,inset 0 2px 0 #fff5,0 3px 6px #0008}
+.itl.g1{--gc:#8d96a8}.itl.g2{--gc:#3fbf5c}.itl.g3{--gc:#2f8fff}.itl.g4{--gc:#9b55ff}.itl.g5{--gc:#ffb423}
+.itl.g5::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff0 35%,#fff8 50%,#fff0 65%);background-size:250% 100%;animation:shine 2.6s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.itl-in{position:absolute;inset:9%;display:grid;place-items:center}
+.itl-in svg{width:88%;height:88%;filter:drop-shadow(0 3px 2px #0009)}
+.itl-in img{width:100%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 2px 6px #0008}
+.itl-st{position:absolute;left:4px;top:2px;font:900 11px Nunito;color:#ffe37a;text-shadow:0 1px 0 #000,0 0 3px #000;letter-spacing:-1px}
+.itl-who{position:absolute;left:0;right:0;bottom:0;font:900 9px Nunito;color:#fff;background:#0009;text-align:center;line-height:13px}
+.itl.miss{background:#241a3a;border:2px dashed #ffffff22;box-shadow:none}.itl.miss .itl-in{opacity:.18;filter:brightness(0) invert(1)}
+.itl-q{position:absolute;inset:0;display:grid;place-items:center;font:900 22px Cinzel;color:#ffffff33}
+.itl.is1{border-color:#4fd16a}.itl.is2{border-color:#b06aff;box-shadow:0 0 10px #b06aff88,inset 0 -6px 0 #0003}.itl.is3{border-color:#ffd36a;box-shadow:0 0 14px #ffd36aaa,inset 0 -6px 0 #0003}
+.itl .ccount{right:2px;bottom:2px}
+.igrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 7px}.icell .itl{width:100%}
+.icell{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.icell small{font-size:9.5px;line-height:1.1;text-align:center;color:#e9e3ff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:21px}
+.icell em{font-style:normal;font:900 9.5px Nunito;color:#8dffb0}.icell.half em{color:#ffb07a}
+.icell.cur .itl{outline:3px solid #8dffb0;outline-offset:1px}.icell[disabled]{opacity:.65}
+.item .ico .itl{width:46px;flex:none}.slot .itl{width:44px;flex:none}
+/* dettaglio oggetto */
+.idet{margin:-4px}.idh{margin:0 -14px 12px;padding:14px 40px 10px;text-align:center;background:linear-gradient(var(--q),color-mix(in srgb,var(--q) 40%,#1a1130));border-radius:16px 16px 0 0;box-shadow:inset 0 -3px 0 #0004}
+.idh b{display:block;font:900 20px Cinzel,serif;color:#fff;text-shadow:0 2px 0 #0007}.idh span{font-weight:800;color:#fff;opacity:.9;font-size:13px}
+.idb{display:grid;grid-template-columns:38% 1fr;gap:12px;align-items:center}.idb .itl{width:100%;border-width:4px}
+.ids{display:flex;flex-direction:column;gap:6px}.ist{display:flex;justify-content:space-between;gap:6px;background:#0006;border-radius:8px;padding:5px 9px;font-size:13px}.ist b{color:#ffe08a}
+.iabl{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.iabl li{display:flex;gap:8px;align-items:center;padding:6px 9px;border-radius:8px;background:#ffffff0d;color:#ffffff66;font-size:13px}.iabl li span{color:#ffffff44;font-weight:900;min-width:34px}
+.iabl li.on{background:color-mix(in srgb,var(--q) 25%,#0000);color:#fff}.iabl li.on span{color:#ffe37a}.iabl em{font-style:normal;font-size:11px}
+.evov .evcard .itl{width:100%}
 </style>
 </head>
 <body>
@@ -947,7 +979,7 @@ function heroArt(h){return h.card?A[h.card]:A[h.chibi]}
 function renderTeam(){if(albCat!=='hero'){$('team').innerHTML=renderAlbumTabs()+renderAlbumCards(albCat);bindAlb();return}$('team').innerHTML=renderAlbumTabs()+`<p class="note">Tocca una carta per vederla ed evolverla fondendo le copie. Il numero nell'angolo indica quante copie possiedi.</p>`+ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),own=hs.filter(owned).length;
   return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${own} / ${hs.length}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return owned(h)?`<button type="button" class="fig r${hr(h)}${evCls(hev(h))}${canEvolve(h)?' canev':''}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})"></span><span class="ccount">${ensureC().cards[hver(h)+':'+h.id]||0}</span>${canEvolve(h)?'<span class="evready">Evolvi!</span>':''}<b>${h.name}</b><small>Liv. ${st.lv} · ${'★'.repeat(hr(h)+1)}</small></button>`:`<div class="fig empty"><span class="fimg lockimg" style="background-image:url(${A[h.chibi]})"></span><b>Da reclutare</b><small>Cap. ${h.ch} · ${h.need}★</small></div>`}).join('')}</div></div>`}).join('');
  $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHeroCard(b.dataset.h));bindAlb()}
-function bindAlb(){$('team').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{albCat=b.dataset.a;renderTeam()});$('team').querySelectorAll('.cfig[data-c]').forEach(b=>b.onclick=()=>openCard(b.dataset.c))}
+function bindAlb(){$('team').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{albCat=b.dataset.a;renderTeam()});$('team').querySelectorAll('.cfig[data-c],.icell[data-c]').forEach(b=>b.onclick=()=>openCard(b.dataset.c))}
 /* ===== SQUADRA: formazione, livello, evoluzione, equipaggiamento (tutto in una pagina, senza finestre sovrapposte) ===== */
 let sqHero='brace',sqSlot=null,sqEq=null;
 /* inventario raggruppato: esemplari uguali e liberi in una riga con il numero di copie */
@@ -959,8 +991,8 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
  const els=S.team.map(id=>HERO[id].el),miss=ELS.filter(e=>!els.includes(e));
  const trainCost=Math.round(need*.25)*3,canTrain=st.lv<30;
  const eqList=sqEq===null?'':`<div class="eqpick"><div class="eqh"><b>Slot ${sqEq+1}: scegli un oggetto</b><button type="button" class="btn2 sm" data-act="eqclose">Chiudi</button></div>${st.eq[sqEq]?`<button type="button" class="btn2 wide" data-act="unequip">Togli l'oggetto dallo slot</button>`:''}
-  ${S.inv.length?S.inv.map(x=>invItem(x.u)).sort((p,q)=>(q.cls===h.cls)-(p.cls===h.cls)||q.atk+q.hp/30-(p.atk+p.hp/30)).map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5,cur=st.eq[sqEq]===it.u;
-  return`<button type="button" class="eqrow${cur?' cur':''}${it.s?' is'+it.s:''}" data-act="equip" data-u="${it.u}"${cur?' disabled':''}><span class="eqi">${itemArt(it)}</span><span class="eqt"><b>${esc(it.n)}${it.s?' '+'✦'.repeat(it.s):''}</b><small>${CLS[it.cls]}${by?' · su '+esc(by.name):''}</small></span><span class="eqv">${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?'<small>50%</small>':''}</span></button>`}).join(''):'<p class="note">Inventario vuoto: compra qualcosa in Negozio o vinci un livello.</p>'}</div>`;
+  ${S.inv.length?`<div class="igrid">${S.inv.map(x=>invItem(x.u)).sort((p,q)=>(q.cls===h.cls||q.cls===0)-(p.cls===h.cls||p.cls===0)||q.g-p.g||(q.s||0)-(p.s||0)||q.atk+q.hp/30-(p.atk+p.hp/30)).map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5,cur=st.eq[sqEq]===it.u;
+  return`<button type="button" class="icell${cur?' cur':''}${m<1?' half':''}" data-act="equip" data-u="${it.u}"${cur?' disabled':''}>${itemTile(it.id,{u:it.u,who:by?by.name.split(' ').pop():''})}<small>${esc(it.n)}</small><em>${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?' ½':''}</em></button>`}).join('')}</div>`:'<p class="note">Inventario vuoto: compra qualcosa in Negozio o vinci un livello.</p>'}</div>`;
  $('squad').innerHTML=`<h3 class="sub">Formazione</h3><p class="note">Tocca una posizione, poi un personaggio per metterlo lì. Retro e fronte cambiano solo il punto in cui compaiono in battaglia. Puoi ripetere lo stesso colore: ogni gemma di quel colore fa attaccare tutti i personaggi di quel colore.</p>
  <div class="form">${[0,1,2,3].map(slot).join('')}</div>
  ${miss.length?`<p class="note warn">Nessun personaggio di ${miss.map(e=>EL[e].n).join(', ')}: le gemme di quel colore attaccano a metà potenza.</p>`:''}
@@ -973,7 +1005,7 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
  <div class="evo2"><div class="evh"><b>Evoluzione: ${EVN[ev]}</b><span>${'◆'.repeat(ev)}${'◇'.repeat(6-ev)}</span></div>
   ${ev<6?`<div class="evbar"><i style="width:${Math.min(100,heroSpare(h)/EVC[ev]*100)}%"></i><span>Copie da fondere ${heroSpare(h)} / ${EVC[ev]}</span></div><button type="button" class="btn wide evbtn" data-act="evolve"${canEvolve(h)?'':' disabled'}>Evolvi a ${EVN[ev+1]} · ${EVC[ev]} copie + ${EVG[ev].toLocaleString('it-IT')} oro</button><p class="note">Prossimo effetto: «${EVFX[ev+1]}». Le copie arrivano dalle buste, dallo scambio punti e rigiocando il boss del capitolo in cui il personaggio si è unito a voi.</p>`:'<p class="note">Grado massimo raggiunto.</p>'}<p class="note">In campo: versione ${VER[hver(h)].n}${VER[hver(h)].b>1?' (+'+Math.round((VER[hver(h)].b-1)*100)+'% statistiche)':''} · <button type="button" class="linkb" data-act="card">vedi carta e versioni</button></p></div>
  <div class="skill"><b>${esc(h.sk.n)}</b> · ${esc(h.sk.d)} Ricarica ${h.sk.cd} turni.</div>${h.ps?`<div class="skill">${esc(h.ps.d)}</div>`:''}<p class="note">${esc(h.bio||'')}</p>
- <h3 class="sub">Equipaggiamento</h3><div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}${it&&it.s?' is'+it.s:''}${sqEq===k?' on':''}" data-act="eq" data-k="${k}">${it?itemArt(it)+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div>${eqList}
+ <h3 class="sub">Equipaggiamento</h3><div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}${sqEq===k?' on':''}" data-act="eq" data-k="${k}">${it?itemTile(it.id,{u:it.u})+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div>${eqList}
  <p class="note" style="margin:10px 0 0">Oggetti della propria classe al 100%, di un'altra classe al 50%; "Tutte le classi" sempre al 100%.</p>`;
  tilt($('squad'))}
 $('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const act=b.dataset.act,h=HERO[sqHero],st=S.heroes[sqHero];
@@ -1016,8 +1048,8 @@ $('modal').onclick=ev=>{if(ev.target.id==='modal')closeModal()};
 let shopTab='buy';
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderShop()});
 function renderShop(){
- if(shopTab==='buy')$('shop').innerHTML=shopList().map(id=>{const it=ITEM[id];return`<div class="item"><div class="ico">${icon(it.k)}<b>${esc(it.n)}</b></div><span class="cls">${CLS[it.cls]}</span><span class="val">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}</span><button type="button" class="btn2" data-id="${id}"${S.gold<it.price?' disabled':''}>${it.price.toLocaleString('it-IT')} oro</button></div>`}).join('');
- else $('shop').innerHTML=S.inv.length?S.inv.map(x=>{const it=invItem(x.u),by=equippedBy(x.u);return`<div class="item${it.s?' is'+it.s:''}"><div class="ico">${itemArt(it)}<b>${esc(it.n)}${it.s?' '+'✦'.repeat(it.s):''}</b></div><span class="cls">${CLS[it.cls]}${by?' · su '+by.name:''}</span><span class="val">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}</span><button type="button" class="btn2" data-sell="${x.u}">Vendi ${Math.round(it.price/4).toLocaleString('it-IT')}</button></div>`}).join(''):'<p class="note">Ancora nessun oggetto.</p>';
+ if(shopTab==='buy')$('shop').innerHTML=shopList().map(id=>{const it=ITEM[id];return`<div class="item"><div class="ico">${itemTile(id,{miss:0,u:-1})}<b>${esc(it.n)}</b></div><span class="cls">${CLS[it.cls]}</span><span class="val">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}</span><button type="button" class="btn2" data-id="${id}"${S.gold<it.price?' disabled':''}>${it.price.toLocaleString('it-IT')} oro</button></div>`}).join('');
+ else $('shop').innerHTML=S.inv.length?S.inv.map(x=>{const it=invItem(x.u),by=equippedBy(x.u);return`<div class="item"><div class="ico">${itemTile(it.id,{u:x.u})}<b>${esc(it.n)}${it.s?' '+'✦'.repeat(it.s):''}</b></div><span class="cls">${CLS[it.cls]}${by?' · su '+by.name:''}</span><span class="val">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}</span><button type="button" class="btn2" data-sell="${x.u}">Vendi ${Math.round(it.price/4).toLocaleString('it-IT')}</button></div>`}).join(''):'<p class="note">Ancora nessun oggetto.</p>';
  $('shop').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const it=ITEM[+b.dataset.id];if(S.gold<it.price)return;S.gold-=it.price;S.inv.push({u:S.uid++,id:it.id});save();setGold();renderShop();toast(it.n+' acquistato')});
  $('shop').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const u=+b.dataset.sell,x=S.inv.find(i=>i.u===u),it=ITEM[x.id];HEROES.forEach(o=>{const q=S.heroes[o.id].eq;q.forEach((y,i)=>{if(y===u)q[i]=null})});S.inv=S.inv.filter(i=>i.u!==u);S.gold+=Math.round(it.price/4);save();setGold();renderShop();toast('Venduto')})}
 $('wipe').onclick=()=>{if($('wipe').dataset.sure){S=fresh();save();delete $('wipe').dataset.sure;$('wipe').textContent='Azzera progressi';renderTeam();setGold();toast('Progressi azzerati')}else{$('wipe').dataset.sure=1;$('wipe').textContent='Tocca di nuovo per confermare'}};
@@ -1153,7 +1185,7 @@ const hasCard=x=>(ensureC().cards[x.id]||0)>0||(x.t==='item'&&itemCopies(x.item)
 function renderAlbumTabs(){const c=ensureC();return`<div class="tabs atabs">${ACAT.map(([k,n])=>{const all=CARDS.filter(x=>x.cat===k),own=all.filter(hasCard).length;return`<button type="button" data-a="${k}" aria-pressed="${albCat===k}">${n} <small>${k==='hero'?'':own+'/'+all.length}</small></button>`}).join('')}</div>`}
 function renderAlbumCards(cat){const c=ensureC(),list=CARDS.filter(x=>x.cat===cat);
  const groups=cat==='best'?Object.keys(CHAPTERS).map(Number).map(ch=>[CHAPTERS[ch].n,list.filter(x=>x.ch===ch)]):cat==='item'?[[1,'Grado 1'],[2,'Grado 2'],[3,'Grado 3'],[4,'Grado 4'],[5,'Grado 5']].map(([g,n])=>[n,list.filter(x=>ITEM[x.item].g===g)]):[['Carte speciali',list]];
- return groups.filter(g=>g[1].length).map(([n,l])=>`<div class="alb"><h3><i style="background:#e8b85a"></i>${esc(n)}<span>${l.filter(hasCard).length} / ${l.length}</span></h3><div class="albgrid cgrid">${l.map(x=>hasCard(x)?`<button type="button" class="cfig" data-c="${x.id}">${cardFace(x,{small:1,count:1})}</button>`:`<div class="cfig miss"><div class="cc sm miss"><span class="ci-img">?</span><span class="cr">${RAR[x.r].s}</span></div></div>`).join('')}</div></div>`).join('')}
+ return groups.filter(g=>g[1].length).map(([n,l],gi)=>`<div class="alb"><h3><i style="background:${cat==='item'?GQ[gi+1].c:'#e8b85a'}"></i>${esc(cat==='item'?GQ[gi+1].n:n)}<span>${l.filter(hasCard).length} / ${l.length}</span></h3>${cat==='item'?itemAlbum(l):`<div class="albgrid cgrid">${l.map(x=>hasCard(x)?`<button type="button" class="cfig" data-c="${x.id}">${cardFace(x,{small:1,count:1})}</button>`:`<div class="cfig miss"><div class="cc sm miss"><span class="ci-img">?</span><span class="cr">${RAR[x.r].s}</span></div></div>`).join('')}</div>`}</div>`).join('')}
 function openCard(id){const x=CARD[id],c=ensureC();if(x.t==='hero'&&owned(HERO[x.hero]))return openHeroCard(x.hero,id[0]);if(x.t==='item')return openItemCard(id);
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${cardFace(x)}</div><h2 style="margin:10px 0 0">${esc(x.n)}</h2><p class="note">${RAR[x.r].s} ${RAR[x.r].n} · possedute: ${c.cards[id]||0}${x.t==='item'?` · ${CLS[ITEM[x.item].cls]} · ${ITEM[x.item].atk?'ATK +'+ITEM[x.item].atk:'HP +'+ITEM[x.item].hp}`:''}</p><p class="note">Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;
@@ -1220,18 +1252,31 @@ function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id
  $('tosq').onclick=()=>{closeModal();openHero(id)};
  $('czoom').onclick=()=>{const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on')};
  if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»');openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
-/* ---- dettaglio carta oggetto ---- */
-function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(id),k=itemEvoCost(id),offers=itemOffers(id);
- const best=k.b?invItem(k.b.u):null;
- $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${cardFace(x,{count:1})}</div>
- <h2 style="margin:10px 0 0">${esc(it.n)}${k.b&&k.s?' '+'✦'.repeat(k.s):''}</h2><p class="note">${RAR[x.r].s} ${RAR[x.r].n} · ${CLS[it.cls]} · nell'inventario: ${n}</p>
- ${best?`<p class="note">Esemplare migliore: ${best.atk?'ATK +'+best.atk:'HP +'+best.hp}${equippedBy(k.b.u)?' · su '+esc(equippedBy(k.b.u).name):''}</p>`:''}
- ${k.b&&k.s<3?`<div class="evo2"><div class="evh"><b>Evoluzione oggetto</b><span>${'✦'.repeat(k.s)}${'✧'.repeat(3-k.s)}</span></div><div class="evbar"><i style="width:${Math.min(100,(n-1)/k.n*100)}%"></i><span>Copie da fondere ${n-1} / ${k.n}</span></div>
- <button type="button" class="btn wide evbtn" id="evgo"${canEvolveItem(id)?'':' disabled'}>Evolvi · ${k.n} copie + ${k.g.toLocaleString('it-IT')} oro</button><p class="note">Con una stella in più l'oggetto ha statistiche ×${ISTAR[k.s+1]} rispetto alla base.</p></div>`:k.b?'<p class="note">Stelle massime raggiunte.</p>':'<p class="note">Non ne hai copie nell\'inventario.</p>'}
- ${offersHTML(offers,'i')}<p class="note">Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p>`;
+/* ---- oggetti in stile «inventario» dei giochi d'azione mobile: riquadri quadrati colorati per rarità ----
+   sfondo = grado dell'oggetto (Comune grigio, Non comune verde, Raro blu, Epico viola, Leggendario oro),
+   bordo e stelline = evoluzione per fusione; il numero nell'angolo resta quello della collezione */
+const GQ=[null,{n:'Comune',c:'#8d96a8'},{n:'Non comune',c:'#3fbf5c'},{n:'Raro',c:'#2f8fff'},{n:'Epico',c:'#9b55ff'},{n:'Leggendario',c:'#ffb423'}];
+function itemTile(id,o={}){const it=ITEM[id],b=o.u?S.inv.find(x=>x.u===o.u):itemBase(id),s=b?b.s||0:0,art=ITEM_ART.has(id)&&!o.miss;
+ return`<span class="itl g${it.g}${s&&!o.miss?' is'+s:''}${o.miss?' miss':''}${o.big?' big':''}"><span class="itl-in">${art?`<img src="img/item_${id}.jpg" alt="">`:icon(it.k)}</span>${s&&!o.miss?`<span class="itl-st">${'★'.repeat(s)}</span>`:''}${o.count&&!o.miss&&itemCopies(id)>0?`<span class="ccount">${itemCopies(id)}</span>`:''}${o.miss?'<span class="itl-q">?</span>':''}${o.who?`<span class="itl-who">${esc(o.who)}</span>`:''}</span>`}
+function itemAlbum(l){return`<div class="igrid">${l.map(x=>{const id=x.item,it=ITEM[id],own=hasCard(x);return own?`<button type="button" class="icell" data-c="${x.id}">${itemTile(id,{count:1})}<small>${esc(it.n)}</small></button>`:`<div class="icell">${itemTile(id,{miss:1})}<small>???</small></div>`}).join('')}</div>`}
+/* ---- dettaglio oggetto ---- */
+function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(id),k=itemEvoCost(id),offers=itemOffers(id),q=GQ[it.g];
+ const best=k.b?invItem(k.b.u):null,by=k.b&&equippedBy(k.b.u),cur=best||it;
+ const lines=[1,2,3].map(i=>`<li class="${k.b&&k.s>=i?'on':''}"><span>${'★'.repeat(i)}</span>Statistiche ×${ISTAR[i]}${k.b&&k.s>=i?'':' <em>· si sblocca fondendo copie</em>'}</li>`).join('');
+ $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button>
+ <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}</b><span>${q.n} · ${RAR[x.r].s}</span></div>
+ <div class="idb"><div id="czoom">${itemTile(id,{big:1})}</div><div class="ids">
+  <div class="ist"><span>${it.atk?'Attacco':'Salute'}</span><b>+${it.atk?cur.atk:cur.hp}</b></div>
+  <div class="ist"><span>Classe</span><b>${CLS[it.cls]}</b></div>
+  <div class="ist"><span>Possedute</span><b>${n}</b></div>
+  ${by?`<div class="ist"><span>Equipaggiato su</span><b>${esc(by.name)}</b></div>`:''}</div></div>
+ <ul class="iabl">${lines}</ul>
+ ${k.b&&k.s<3?`<div class="evbar"><i style="width:${Math.min(100,(n-1)/k.n*100)}%"></i><span>Copie da fondere ${Math.max(0,n-1)} / ${k.n}</span></div>
+ <button type="button" class="btn wide evbtn" id="evgo"${canEvolveItem(id)?'':' disabled'}>Fondi · ${k.n} copie + ${k.g.toLocaleString('it-IT')} oro</button>`:k.b?'<p class="note">Stelle massime raggiunte.</p>':'<p class="note">Non ne hai copie: compralo nel Negozio, trovalo in battaglia o nelle buste.</p>'}
+ ${offersHTML(offers,'i')}<p class="note">Oggetti della propria classe al 100%, di un'altra al 50%. Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p></div>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;bindOffers($('modalBox'),offers,'i',()=>setTimeout(()=>openItemCard(cid),500));
- $('czoom').onclick=()=>{if(!x.img)return;const f=$('fs');f.innerHTML=`<img src="${x.img}" alt="${esc(it.n)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(cardFace(x),it.n+' '+'✦'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
+ $('czoom').onclick=()=>{if(!ITEM_ART.has(id))return;const f=$('fs');f.innerHTML=`<img src="img/item_${id}.jpg" alt="${esc(it.n)}">`;f.classList.add('on')};
+ if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
 
 /* disegno delle gemme esagonali */
 function gem(el,R){const c=document.createElement('canvas'),s=R*2+16;c.width=c.height=s;const g=c.getContext('2d'),e=EL[el],cx=s/2,cy=s/2;

@@ -59,15 +59,28 @@ function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id
  $('tosq').onclick=()=>{closeModal();openHero(id)};
  $('czoom').onclick=()=>{const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on')};
  if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»');openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
-/* ---- dettaglio carta oggetto ---- */
-function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(id),k=itemEvoCost(id),offers=itemOffers(id);
- const best=k.b?invItem(k.b.u):null;
- $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${cardFace(x,{count:1})}</div>
- <h2 style="margin:10px 0 0">${esc(it.n)}${k.b&&k.s?' '+'✦'.repeat(k.s):''}</h2><p class="note">${RAR[x.r].s} ${RAR[x.r].n} · ${CLS[it.cls]} · nell'inventario: ${n}</p>
- ${best?`<p class="note">Esemplare migliore: ${best.atk?'ATK +'+best.atk:'HP +'+best.hp}${equippedBy(k.b.u)?' · su '+esc(equippedBy(k.b.u).name):''}</p>`:''}
- ${k.b&&k.s<3?`<div class="evo2"><div class="evh"><b>Evoluzione oggetto</b><span>${'✦'.repeat(k.s)}${'✧'.repeat(3-k.s)}</span></div><div class="evbar"><i style="width:${Math.min(100,(n-1)/k.n*100)}%"></i><span>Copie da fondere ${n-1} / ${k.n}</span></div>
- <button type="button" class="btn wide evbtn" id="evgo"${canEvolveItem(id)?'':' disabled'}>Evolvi · ${k.n} copie + ${k.g.toLocaleString('it-IT')} oro</button><p class="note">Con una stella in più l'oggetto ha statistiche ×${ISTAR[k.s+1]} rispetto alla base.</p></div>`:k.b?'<p class="note">Stelle massime raggiunte.</p>':'<p class="note">Non ne hai copie nell\'inventario.</p>'}
- ${offersHTML(offers,'i')}<p class="note">Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p>`;
+/* ---- oggetti in stile «inventario» dei giochi d'azione mobile: riquadri quadrati colorati per rarità ----
+   sfondo = grado dell'oggetto (Comune grigio, Non comune verde, Raro blu, Epico viola, Leggendario oro),
+   bordo e stelline = evoluzione per fusione; il numero nell'angolo resta quello della collezione */
+const GQ=[null,{n:'Comune',c:'#8d96a8'},{n:'Non comune',c:'#3fbf5c'},{n:'Raro',c:'#2f8fff'},{n:'Epico',c:'#9b55ff'},{n:'Leggendario',c:'#ffb423'}];
+function itemTile(id,o={}){const it=ITEM[id],b=o.u?S.inv.find(x=>x.u===o.u):itemBase(id),s=b?b.s||0:0,art=ITEM_ART.has(id)&&!o.miss;
+ return`<span class="itl g${it.g}${s&&!o.miss?' is'+s:''}${o.miss?' miss':''}${o.big?' big':''}"><span class="itl-in">${art?`<img src="img/item_${id}.jpg" alt="">`:icon(it.k)}</span>${s&&!o.miss?`<span class="itl-st">${'★'.repeat(s)}</span>`:''}${o.count&&!o.miss&&itemCopies(id)>0?`<span class="ccount">${itemCopies(id)}</span>`:''}${o.miss?'<span class="itl-q">?</span>':''}${o.who?`<span class="itl-who">${esc(o.who)}</span>`:''}</span>`}
+function itemAlbum(l){return`<div class="igrid">${l.map(x=>{const id=x.item,it=ITEM[id],own=hasCard(x);return own?`<button type="button" class="icell" data-c="${x.id}">${itemTile(id,{count:1})}<small>${esc(it.n)}</small></button>`:`<div class="icell">${itemTile(id,{miss:1})}<small>???</small></div>`}).join('')}</div>`}
+/* ---- dettaglio oggetto ---- */
+function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(id),k=itemEvoCost(id),offers=itemOffers(id),q=GQ[it.g];
+ const best=k.b?invItem(k.b.u):null,by=k.b&&equippedBy(k.b.u),cur=best||it;
+ const lines=[1,2,3].map(i=>`<li class="${k.b&&k.s>=i?'on':''}"><span>${'★'.repeat(i)}</span>Statistiche ×${ISTAR[i]}${k.b&&k.s>=i?'':' <em>· si sblocca fondendo copie</em>'}</li>`).join('');
+ $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button>
+ <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}</b><span>${q.n} · ${RAR[x.r].s}</span></div>
+ <div class="idb"><div id="czoom">${itemTile(id,{big:1})}</div><div class="ids">
+  <div class="ist"><span>${it.atk?'Attacco':'Salute'}</span><b>+${it.atk?cur.atk:cur.hp}</b></div>
+  <div class="ist"><span>Classe</span><b>${CLS[it.cls]}</b></div>
+  <div class="ist"><span>Possedute</span><b>${n}</b></div>
+  ${by?`<div class="ist"><span>Equipaggiato su</span><b>${esc(by.name)}</b></div>`:''}</div></div>
+ <ul class="iabl">${lines}</ul>
+ ${k.b&&k.s<3?`<div class="evbar"><i style="width:${Math.min(100,(n-1)/k.n*100)}%"></i><span>Copie da fondere ${Math.max(0,n-1)} / ${k.n}</span></div>
+ <button type="button" class="btn wide evbtn" id="evgo"${canEvolveItem(id)?'':' disabled'}>Fondi · ${k.n} copie + ${k.g.toLocaleString('it-IT')} oro</button>`:k.b?'<p class="note">Stelle massime raggiunte.</p>':'<p class="note">Non ne hai copie: compralo nel Negozio, trovalo in battaglia o nelle buste.</p>'}
+ ${offersHTML(offers,'i')}<p class="note">Oggetti della propria classe al 100%, di un'altra al 50%. Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p></div>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;bindOffers($('modalBox'),offers,'i',()=>setTimeout(()=>openItemCard(cid),500));
- $('czoom').onclick=()=>{if(!x.img)return;const f=$('fs');f.innerHTML=`<img src="${x.img}" alt="${esc(it.n)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(cardFace(x),it.n+' '+'✦'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
+ $('czoom').onclick=()=>{if(!ITEM_ART.has(id))return;const f=$('fs');f.innerHTML=`<img src="img/item_${id}.jpg" alt="${esc(it.n)}">`;f.classList.add('on')};
+ if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
