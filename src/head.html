@@ -429,19 +429,19 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 
 /* ===== oggetti: riquadri quadrati colorati per rarità (stile inventario dei giochi d'azione mobile) ===== */
 .itl{--gc:#8d96a8;position:relative;display:block;aspect-ratio:5/7;border-radius:9px;overflow:hidden;
- background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--gc) 70%,#fff) 0%,var(--gc) 45%,color-mix(in srgb,var(--gc) 55%,#000) 100%);
- border:1.5px solid color-mix(in srgb,var(--gc) 60%,#fff);box-shadow:inset 0 -4px 0 #0003,inset 0 1px 0 #fff5,0 2px 5px #0008}
+ background:linear-gradient(160deg,color-mix(in srgb,var(--gc) 80%,#fff),var(--gc) 60%,color-mix(in srgb,var(--gc) 85%,#000));
+ border:1.5px solid color-mix(in srgb,var(--gc) 60%,#fff);box-shadow:0 1px 3px #0006}
 .itl.g1{--gc:#8d96a8}.itl.g2{--gc:#3fbf5c}.itl.g3{--gc:#2f8fff}.itl.g4{--gc:#9b55ff}.itl.g5{--gc:#ffb423}
 .itl.g5::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff0 35%,#fff8 50%,#fff0 65%);background-size:250% 100%;animation:shine 2.6s linear infinite;pointer-events:none}
 @keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
 .itl-in{position:absolute;inset:4px;display:flex;align-items:center;justify-content:center}
-.itl-in svg{width:88%;height:88%;filter:drop-shadow(0 3px 2px #0009)}
-.itl-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:6px;box-shadow:0 2px 6px #0008}
+.itl-in svg{width:88%;height:88%;filter:drop-shadow(0 1px 1px #0006)}
+.itl-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:6px;box-shadow:0 0 0 1px #0003}
 .itl-st{position:absolute;left:4px;top:2px;font:900 11px Nunito;color:#ffe37a;text-shadow:0 1px 0 #000,0 0 3px #000;letter-spacing:-1px}
 .itl-who{position:absolute;left:0;right:0;bottom:0;font:900 9px Nunito;color:#fff;background:#0009;text-align:center;line-height:13px}
 .itl.miss{background:#241a3a;border:2px dashed #ffffff22;box-shadow:none}.itl.miss .itl-in{opacity:.18;filter:brightness(0) invert(1)}
 .itl-q{position:absolute;inset:0;display:grid;place-items:center;font:900 22px Cinzel;color:#ffffff33}
-.itl.is1,.itl.is2,.itl.is3{border-width:2px}.itl.is1{border-color:#4fd16a}.itl.is2{border-color:#b06aff;box-shadow:0 0 10px #b06aff88,inset 0 -6px 0 #0003}.itl.is3{border-color:#ffd36a;box-shadow:0 0 14px #ffd36aaa,inset 0 -6px 0 #0003}
+.itl.is1,.itl.is2,.itl.is3{border-width:2px}.itl.is1{border-color:#4fd16a}.itl.is2{border-color:#b06aff;box-shadow:0 0 5px #b06aff66}.itl.is3{border-color:#ffd36a;box-shadow:0 0 6px #ffd36a88}
 .itl .ccount{right:2px;bottom:2px}
 .igrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 7px}.icell .itl{width:100%}
 .icell{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
