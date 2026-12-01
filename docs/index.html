@@ -677,13 +677,13 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 .clh{display:flex;align-items:center;justify-content:center;position:relative;padding:12px;background:linear-gradient(#0a2a1a,#0000)}.clh b{font:italic 900 22px Cinzel,serif;color:#fff;text-shadow:0 0 10px #4dff9a}
 .clx{position:absolute;right:10px;top:8px;width:36px;height:36px;border-radius:50%;border:2px solid #ff8a8a;background:linear-gradient(#e83a3a,#9a1010);color:#fff;font:900 16px Nunito;cursor:pointer}
 .clpath{position:relative;flex:1;overflow-y:auto;padding:10px 0 20px;touch-action:pan-y}
-.clline{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#ffffff18;border-radius:3px}.clline i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#b8ffcf,#2fd16a);box-shadow:0 0 10px #4dff9a;border-radius:3px}
+.clin{position:relative}.clline{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#ffffff18;border-radius:3px}.clline i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#b8ffcf,#2fd16a);box-shadow:0 0 10px #4dff9a;border-radius:3px}
 .clrow{position:relative;display:flex;height:96px;align-items:center}
 .clrow.l{justify-content:flex-start;padding-left:12px}.clrow.r{justify-content:flex-end;padding-right:12px}
 .cldot{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#123;border:3px solid #ffffff44;z-index:1}
 .clrow.done .cldot,.clrow.ready .cldot{background:#4dff9a;border-color:#eafff0;box-shadow:0 0 10px #4dff9a}
-.clnode{width:calc(50% - 30px);display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:8px;border-radius:14px;border:2px solid #ffffff22;background:#0008;color:#fff;font:inherit;cursor:default}
-.clic{grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;font-size:26px;border-radius:12px;background:linear-gradient(#2a6aff,#1a2a7a);box-shadow:inset 0 0 0 2px #9fdcff55}
+.clnode{width:calc(50% - 30px);display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:8px;border-radius:14px;border:2px solid #ffffff22;background:#0008;color:#fff;font:inherit;cursor:default}
+.clic{grid-row:1/3;width:48px;height:48px;border-radius:12px;background:#0b1430 center/cover no-repeat;box-shadow:0 0 0 2px #9fdcff66,0 3px 8px #0008}.clrow.ready .clic{box-shadow:0 0 0 2px #4dff9a,0 0 12px #4dff9a}
 .clnode b{font:800 12px/1.15 Nunito}.clnode small{font-size:10.5px;color:#ffffffaa}
 .clrow.lock .clnode{filter:grayscale(.6) brightness(.7)}.clrow.done .clnode{opacity:.55}
 .clrow.ready .clnode{cursor:pointer;border-color:#4dff9a;box-shadow:0 0 14px #4dff9a88;animation:evp 1s ease-in-out infinite alternate}.clrow.ready small{color:#8dffb0;font-weight:800}
@@ -1796,8 +1796,8 @@ const CLP_H=[0,1,2,4,6,8,10],CLP_I=[0,1,2,4],CL_STEP=5;
 const clS=()=>{if(!S.cl)S.cl={xp:0,got:0};return S.cl};
 function clPts(n){clS().xp+=n}
 function clReward(m){const r=m%8,t=Math.floor((m-1)/8);
- return r===1?{k:'gold',v:1000+500*t,t:`${(1000+500*t).toLocaleString('it-IT')} oro`,ic:'🪙'}:r===2?{k:'hg',v:2,t:'2 Clessidre busta',ic:'⏳'}:r===3?{k:'card',v:[3,4],t:'Carta misteriosa',ic:'🂠'}:r===4?{k:'dia',v:15+5*t,t:`${15+5*t} Diamanti`,ic:'💎'}
- :r===5?{k:'gold',v:1500+700*t,t:`${(1500+700*t).toLocaleString('it-IT')} oro`,ic:'🪙'}:r===6?{k:'whg',v:3,t:'3 Clessidre Scelta',ic:'⌛'}:r===7?{k:'card',v:[5,6],t:'Carta misteriosa rara',ic:'🂠'}:{k:'item',v:Math.min(5,3+t),t:`Equipaggiamento ${GQ[Math.min(5,3+t)].n.toLowerCase()}`,ic:'🎁'}}
+ return r===1?{k:'gold',v:1000+500*t,t:`${(1000+500*t).toLocaleString('it-IT')} oro`,ic:'gold'}:r===2?{k:'hg',v:2,t:'2 Clessidre busta',ic:'hg'}:r===3?{k:'card',v:[3,4],t:'Carta misteriosa',ic:'card'}:r===4?{k:'dia',v:15+5*t,t:`${15+5*t} Diamanti`,ic:'dia'}
+ :r===5?{k:'gold',v:1500+700*t,t:`${(1500+700*t).toLocaleString('it-IT')} oro`,ic:'gold'}:r===6?{k:'whg',v:3,t:'3 Clessidre Scelta',ic:'whg'}:r===7?{k:'card',v:[5,6],t:'Carta misteriosa rara',ic:'card2'}:{k:'item',v:Math.min(5,3+t),t:`Equipaggiamento ${GQ[Math.min(5,3+t)].n.toLowerCase()}`,ic:'item'}}
 async function clClaim(m){const c=clS(),rw=clReward(m),cs=ensureC();if(c.got>=m)return;c.got=m;
  if(rw.k==='gold'){S.gold+=rw.v;setGold();toast('+'+rw.t)}else if(rw.k==='hg'){cs.hg+=rw.v;toast('+'+rw.t)}else if(rw.k==='whg'){cs.whg+=rw.v;toast('+'+rw.t)}else if(rw.k==='dia'){addDia(rw.v);setGold();toast('+'+rw.t)}
  else if(rw.k==='card'){let pool=CARDS.filter(x=>x.r>=rw.v[0]&&x.r<=rw.v[1]&&cardOk(x)&&x.t!=='item');const nw=pool.filter(x=>!cs.cards[x.id]);if(nw.length)pool=nw;const card=pool[Math.random()*pool.length|0];save();if(card){const gr=grant(card);save();await cardReveal([{card,isNew:gr.isNew,note:gr.note}],{title:'Carta misteriosa',chest:1})}}
@@ -1806,8 +1806,8 @@ async function clClaim(m){const c=clS(),rw=clReward(m),cs=ensureC();if(c.got>=m)
 const clLevel=()=>clS().xp,clReady=()=>Math.max(0,Math.floor(clLevel()/CL_STEP)-clS().got);
 function clTrack(anim=0){const lv=clLevel(),got=clS().got,cur=Math.floor(lv/CL_STEP),from=Math.max(1,got-1),to=Math.max(cur+6,from+8),ms=[];for(let m=from;m<=to;m++)ms.push(m);
  return`<div class="clw"><div class="clh"><b>Livello Collezione</b><button type="button" class="clx" id="clx" aria-label="Chiudi">✕</button></div>
- <div class="clpath" id="clpath"><div class="clline"><i style="height:${Math.min(100,Math.max(0,(lv/CL_STEP-from+.5)/(to-from+1)*100))}%"></i></div>
- ${ms.slice().reverse().map(m=>{const rw=clReward(m),st=m<=got?'done':m*CL_STEP<=lv?'ready':'lock';return`<div class="clrow ${m%2?'l':'r'} ${st}"><span class="cldot"></span><button type="button" class="clnode" data-m="${m}"${st!=='ready'?' disabled':''}><span class="clic">${rw.ic}</span><b>${esc(rw.t)}</b><small>Liv. ${m*CL_STEP}${st==='done'?' · ✔':st==='lock'?' · 🔒':' · riscatta!'}</small></button></div>`}).join('')}</div>
+ <div class="clpath" id="clpath"><div class="clin"><div class="clline"><i style="height:${Math.min(100,Math.max(0,(lv/CL_STEP-from+.5)/(to-from+1)*100))}%"></i></div>
+ ${ms.slice().reverse().map(m=>{const rw=clReward(m),st=m<=got?'done':m*CL_STEP<=lv?'ready':'lock';return`<div class="clrow ${m%2?'l':'r'} ${st}"><span class="cldot"></span><button type="button" class="clnode" data-m="${m}"${st!=='ready'?' disabled':''}><span class="clic" style="background-image:url(img/rw_${rw.ic}.jpg)"></span><b>${esc(rw.t)}</b><small>Liv. ${m*CL_STEP}${st==='done'?' · ✔':st==='lock'?' · 🔒':' · riscatta!'}</small></button></div>`}).join('')}</div></div>
  <div class="clfoot"><div class="clhex"><span id="cllv">${lv-anim}</span></div>${clReady()?`<button type="button" class="btn" id="clall">Riscatta tutto (${clReady()})</button>`:'<p class="note">Evolvi carte e oggetti o trova carte nuove per salire di livello.</p>'}</div></div>`}
 function openCL(anim=0){return new Promise(res=>{const ov=$('pkov');ov.innerHTML=clTrack(anim);ov.classList.add('on');ov.onclick=ov.onpointerdown=ov.onpointerup=null;
  const p=$('clpath');const rs=[...ov.querySelectorAll('.clrow.ready')],ls=[...ov.querySelectorAll('.clrow.lock')],rd=rs.length?rs[rs.length-1]:ls[ls.length-1];if(rd)p.scrollTop=Math.max(0,rd.offsetTop-p.clientHeight*.55);
