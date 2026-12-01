@@ -26,19 +26,15 @@ function doEvolveItem(id){if(!canEvolveItem(id))return false;const k=itemEvoCost
 function itemVal(it,h){const m=it.cls===0||it.cls===h.cls?1:.5,g=itemSec(it),ab=ABIL[it.id]?400*it.g:0;return(it.atk*3+it.hp/10)*m+(g.crit+g.def*2+g.cure+g.dodge*2)*6*it.g+g.rapid*80+ab}
 function itemOffers(id){const out=[];const best=S.inv.filter(x=>x.id===id&&!equippedBy(x.u)).sort((a,b)=>(b.s||0)-(a.s||0))[0];if(!best)return out;const it=invItem(best.u),k=slotOf(it);if(k<0)return out;
  [...new Set(S.team)].forEach(hid=>{const h=HERO[hid],st=S.heroes[hid];if(it.cls&&it.cls!==h.cls)return;const cu=st.eq[k]&&invItem(st.eq[k]);
-  if(!cu||itemVal(it,h)>itemVal(cu,h))out.push({t:`Equipaggia su ${h.name}${cu?' al posto di '+cu.n:' ('+GSLOT[k].n.toLowerCase()+')'}`,f:()=>{equipOn(h,best.u);save();toast(it.n+' su '+h.name)}})});return out}
+  if(!cu||itemVal(it,h)>itemVal(cu,h))out.push({h:hid,k,v:itemVal(it,h),t:`Equipaggia su ${h.name}${cu?' al posto di '+cu.n:' ('+GSLOT[k].n.toLowerCase()+')'}`,f:()=>{equipOn(h,best.u);save();toast(it.n+' su '+h.name)}})});return out}
 function verOffer(card){if(card.t!=='hero')return null;const h=HERO[card.hero],v=card.id[0];if(!owned(h)||VORD.indexOf(v)<=VORD.indexOf(hver(h)))return null;
  return{t:`Metti in campo ${h.name} ${VER[v].n} (+${Math.round((VER[v].b-1)*100)}% statistiche)`,f:()=>{S.heroes[h.id].ver=v;save();toast(h.name+': versione '+VER[v].n+' in campo')}}}
-function offersFor(cards){const seen=new Set(),out=[];cards.forEach(card=>{if(seen.has(card.id))return;seen.add(card.id);const o=verOffer(card);if(o)out.push(o);if(card.t==='item')out.push(...itemOffers(card.item))});return out}
+function offersFor(cards){const seen=new Set(),out=[],best={};cards.forEach(card=>{if(seen.has(card.id))return;seen.add(card.id);const o=verOffer(card);if(o)out.push(o);if(card.t==='item')itemOffers(card.item).forEach(x=>{const key=x.h+'.'+x.k;if(!best[key]||x.v>best[key].v)best[key]=x})});return out.concat(Object.values(best).sort((a,b)=>b.v-a.v).slice(0,4))}
 function offersHTML(list,pre){return list.length?`<div class="offers"><b>Puoi migliorare la squadra</b>${list.map((o,i)=>`<button type="button" class="btn2 wide" data-offer="${pre}${i}">${esc(o.t)}</button>`).join('')}</div>`:''}
 function bindOffers(root,list,pre,after){root.querySelectorAll('[data-offer^="'+pre+'"]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const o=list[+b.dataset.offer.slice(pre.length)];o.f();b.disabled=true;b.textContent='✓ '+o.t;if(after)after()})}
 /* vecchi salvataggi: le copie accumulate diventano carte nell'album; ogni personaggio posseduto ha almeno la sua carta */
 HEROES.forEach(h=>{const st=S.heroes[h.id],c=ensureC();if(st.dup){c.cards['h:'+h.id]=(c.cards['h:'+h.id]||0)+st.dup;st.dup=0}if(owned(h)&&!c.cards['h:'+h.id])c.cards['h:'+h.id]=1});save();
 /* ---- animazione di evoluzione ---- */
-function evoAnim(html,title,sub){return new Promise(res=>{const o=document.createElement('div');o.className='evov';
- o.innerHTML=`<div class="evrays"></div><div class="evcard">${html}</div><div class="evtxt"><b>${esc(title)}</b><span>${esc(sub)}</span></div>${Array.from({length:26},(_,i)=>`<i class="spk" style="--a:${i*360/26}deg;--d:${110+Math.random()*90}px;--t:${.5+Math.random()*.5}s"></i>`).join('')}`;
- document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('go'));setTimeout(()=>o.classList.add('done'),1300);
- const end=()=>{o.remove();res()};setTimeout(()=>o.onclick=end,1500);setTimeout(()=>{if(o.isConnected)end()},4200)})}
 /* ---- dettaglio carta personaggio, con il tasto Evolvi ---- */
 function heroCardFace(h,v){return cardFace(CARD[(v||hver(h))+':'+h.id],{count:1})}
 function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id];v=v||hver(h);const sp=heroSpare(h);
@@ -57,7 +53,7 @@ function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id
  if($('setver'))$('setver').onclick=()=>{st.ver=v;save();toast(h.name+': versione '+VER[v].n+' in campo');openHeroCard(id,v)};
  $('tosq').onclick=()=>{closeModal();openHero(id)};
  $('czoom').onclick=()=>{const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»');openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
+ if($('evgo'))$('evgo').onclick=async()=>{const fr=cardFace(CARD[v+':'+h.id]),nc=EVC[hev(h)];if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»',{from:fr,n:nc,grade:hev(h)});openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
 /* ---- oggetti in stile «inventario» dei giochi d'azione mobile: riquadri quadrati colorati per rarità ----
    sfondo = grado dell'oggetto (Comune grigio, Non comune verde, Raro blu, Epico viola, Leggendario oro),
    bordo e stelline = evoluzione per fusione; il numero nell'angolo resta quello della collezione */
@@ -82,4 +78,4 @@ function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(
  <p class="note inote">Propria classe 100%, altre 50% · Buste: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n.replace('Busta ','')).join(', ')} · ◈ ${PTS_COST[x.r]}</p></div>`;
  $('modal').classList.add('on','big','itemd');$('cls').onclick=closeModal;bindOffers($('modalBox'),offers,'i',()=>setTimeout(()=>openItemCard(cid),500));
  $('czoom').onclick=()=>{if(!ITEM_ART.has(id))return;const f=$('fs');f.innerHTML=`<img src="img/item_${id}.jpg" alt="${esc(it.n)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
+ if($('evgo'))$('evgo').onclick=async()=>{const fr=itemTile(id,{big:1}),nc=itemEvoCost(id).n;if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s],{from:fr,n:nc,item:1,grade:itemBase(id).s});openItemCard(cid)}}

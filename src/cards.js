@@ -82,19 +82,6 @@ function useHourglass(kind){const c=ensureC(),isP=kind==='pack',have=isP?c.hg:c.
  $('modalBox').innerHTML=`<h2>Usa clessidre</h2><p>Ogni clessidra toglie 1 ora all'attesa. Mancano circa ${need} ore: puoi usarne fino a ${use}.</p><div class="qty"><button type="button" class="btn2" id="qm">−</button><b id="qv">${use}</b><button type="button" class="btn2" id="qp">+</button></div><div class="row2"><button type="button" class="btn2" id="cls">Annulla</button><button type="button" class="btn" id="qok"${use<1?' disabled':''}>Usa</button></div>`;
  $('modal').classList.add('on');let q=use;const upd=()=>$('qv').textContent=q;$('qm').onclick=()=>{q=Math.max(1,q-1);upd()};$('qp').onclick=()=>{q=Math.min(use,q+1);upd()};$('cls').onclick=closeModal;
  $('qok').onclick=()=>{if(isP){c.hg-=q;c.pst=Math.min(2*H12,c.pst+q*H1)}else{c.whg-=q;c.wst=Math.min(5*H12,c.wst+q*H1)}save();closeModal();renderBuste()}}
-/* ---- apertura busta: strappo, carte una per volta, riepilogo ---- */
-function openPack(i){const c=ensureC();if(c.pst<H12)return;c.pst-=H12;c.pts+=5;c.opened++;const res=rollPack(PACKS[i].id);
- if(c.firstFree){c.firstFree=0;res.cards[4]=CARDS.find(x=>x.id==='p:lumen')}
- const got=res.cards.map(card=>({card,...grant(card)}));c.dm.opened=(c.dm.opened||0)+1;mission('open1');if(c.dm.opened>=2)mission('open2');save();
- const P=PACKS[i],ov=$('pkov');ov.innerHTML=`<div class="tear"><div class="pkbig" style="--c1:${P.c1};--c2:${P.c2};--img:url(img/${P.img})"><div class="pktop"></div><span class="pkart"></span><b>${esc(P.n)}</b>${res.rare?'<em>✦ busta rara ✦</em>':''}</div><p class="hint">Scorri sul bordo della busta o tocca per aprirla</p></div>`;ov.classList.add('on');
- let sx=null;const pk=ov.querySelector('.pkbig'),tear=()=>{if(pk.classList.contains('open'))return;pk.classList.add('open');setTimeout(()=>reveal(got),650)};
- pk.addEventListener('pointerdown',e=>{sx=e.clientX});pk.addEventListener('pointermove',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>60)tear()});pk.addEventListener('click',tear)}
-function reveal(got){const ov=$('pkov');let k=0;
- const step=()=>{if(k>=got.length){summary(got);return}const g=got[k],last=got.length-k;ov.innerHTML=`<div class="rev"><div class="stack">${Array.from({length:last-1},(_,j)=>`<div class="back" style="--j:${j}"></div>`).join('')}<div class="flip r${g.card.r}">${cardFace(g.card,{isNew:g.isNew})}</div></div><p class="hint">${RAR[g.card.r].n}${g.note?' · '+esc(g.note):''}<br>Tocca per la carta successiva (${k+1}/5)</p></div>`;
-  if(g.card.r>=5)ov.querySelector('.flip').classList.add('shine');k++};
- ov.onclick=step;step()}
-function summary(got){const ov=$('pkov');ov.onclick=null;const offs=offersFor(got.map(g=>g.card)),evs=[...new Set(got.filter(g=>g.card.t==='hero').map(g=>g.card.hero))].filter(id=>canEvolve(HERO[id]));ov.innerHTML=`<div class="sum"><h2>Hai ottenuto</h2><div class="sumg">${got.map(g=>cardFace(g.card,{isNew:g.isNew})).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}</p>${offersHTML(offs,'p')}${evs.length?`<p class="note evnote">Puoi evolvere: ${evs.map(id=>esc(HERO[id].name)).join(', ')} (Carte → tocca la carta → Evolvi)</p>`:''}<button type="button" class="btn" id="pkok">OK</button></div>`;bindOffers(ov,offs,'p');
- $('pkok').onclick=()=>{ov.classList.remove('on');ov.innerHTML='';renderBuste()}}
 /* ---- Scelta del Destino: buste simulate di altri collezionisti, nuove ogni 3 ore, valide 24 ore ---- */
 const WHO=['Marta_PD','Lucciola88','Giulio.Spadone','NonnaRuna','Ciro_il_Mago','Elfa_di_Vigonza','Pietrolino','Saetta_92','Bea_Cristallo','Il_Gatto_Arciere','Tobia_Neon','Sofi.Portali'];
 function seeded(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}

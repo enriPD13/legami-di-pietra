@@ -547,6 +547,90 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 .gro-t{position:absolute;right:5px;top:5px;font:900 10px Nunito;font-style:normal;background:#e8b85a;color:#2a1a05;padding:1px 5px;border-radius:7px}
 .gro.lock{filter:grayscale(1) brightness(.6);cursor:default}
 .ist em.up{color:#4dff7a;font-style:normal;font-size:11px}.ist em.dn{color:#ff7a7a;font-style:normal;font-size:11px}
+
+/* ---- buste in stile GCC Pocket ---- */
+.bpk{--c1:#2a8a4a;--c2:#ffd36a;position:absolute;left:50%;top:50%;width:150px;height:222px;margin:-111px 0 0 -75px;display:flex;flex-direction:column;filter:drop-shadow(0 10px 14px #000a);cursor:pointer;user-select:none;-webkit-user-select:none}
+.bpk-top,.bpk-bot{height:18px;flex:none;background:linear-gradient(90deg,var(--c2),#fff,var(--c2) 40%,var(--c1),var(--c2));-webkit-mask:linear-gradient(#000 0 0) top/100% 60% no-repeat,conic-gradient(from -45deg at 50% 60%,#000 90deg,#0000 0) 0 100%/8px 40% repeat-x;mask:linear-gradient(#000 0 0) top/100% 60% no-repeat,conic-gradient(from -45deg at 50% 60%,#000 90deg,#0000 0) 0 100%/8px 40% repeat-x}
+.bpk-bot{transform:scaleY(-1)}
+.bpk-top{position:relative;z-index:2;transition:transform .55s cubic-bezier(.3,.1,.3,1),opacity .55s}
+.bpk-top span{position:absolute;left:0;right:0;bottom:-6px;height:4px;--p:0;background:linear-gradient(90deg,#fff 0 calc(var(--p)*100%),#9af0ff99 calc(var(--p)*100%));box-shadow:0 0 10px #9af0ff,0 0 3px #fff;border-radius:2px;opacity:0}
+.bpk-body{position:relative;flex:1;overflow:hidden;border-left:3px solid var(--c2);border-right:3px solid var(--c2);background:linear-gradient(160deg,var(--c1),#160d2c 62%,var(--c1));display:flex;flex-direction:column;align-items:center}
+.bpk-logo{margin-top:6px;font:900 10px Cinzel,serif;letter-spacing:1px;color:#fff;text-shadow:0 0 6px var(--c2),0 1px 0 #000;background:#0006;padding:2px 8px;border-radius:8px;border:1px solid var(--c2)}
+.bpk-art{flex:1;width:100%;margin:6px 0 0;background:center 18%/cover no-repeat;-webkit-mask:linear-gradient(#0000,#000 12%,#000 80%,#0000);mask:linear-gradient(#0000,#000 12%,#000 80%,#0000)}
+.bpk-n{position:absolute;left:6px;right:6px;bottom:10px;font:900 16px/1.05 Cinzel,serif;text-align:center;color:#fff;text-shadow:0 2px 0 #000,0 0 10px var(--c1);-webkit-text-stroke:.5px #0008}
+.bpk-sheen{position:absolute;inset:0;background:linear-gradient(110deg,#fff0 30%,#ffffff55 45%,#c8f0ff33 50%,#ffd0f633 55%,#fff0 70%);background-size:300% 100%;animation:sheen 3.5s linear infinite;mix-blend-mode:screen;pointer-events:none}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.carw{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.carh{font:900 18px Cinzel,serif;color:#fff;background:#ffffff18;border:1px solid #ffffff33;padding:8px 18px;border-radius:14px;margin:0}
+.car3d{position:relative;width:100%;height:330px;perspective:900px;touch-action:none;overflow:visible}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring .bpk{backface-visibility:hidden}
+.pkx{margin-top:4px}
+.cutw{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.bpk.big{position:relative;left:auto;top:auto;margin:0;width:min(230px,58vw);height:auto;aspect-ratio:150/222;touch-action:none}
+.bpk.big .bpk-n{font-size:21px}.bpk.big .bpk-logo{font-size:12px}
+.bpk.in{animation:pkin .55s cubic-bezier(.2,1.4,.4,1)}@keyframes pkin{from{transform:scale(.5) rotateY(90deg);opacity:0}}
+.bpk.big .bpk-top span{opacity:1;animation:cutglow 1.2s ease-in-out infinite alternate}@keyframes cutglow{to{box-shadow:0 0 18px #9af0ff,0 0 6px #fff}}
+.bpk.nudge{animation:nudge .45s}@keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.bpk.cut .bpk-top{transform:translate(70%,-140%) rotate(28deg);opacity:0}.bpk.cut .bpk-top span{animation:none}
+.bpk.cut{animation:cutpop .3s}@keyframes cutpop{50%{transform:scale(1.05)}}
+.bpk.drop{transition:transform .8s cubic-bezier(.5,0,.8,.4),opacity .8s;transform:translateY(70vh);opacity:0}
+.rise{position:absolute;left:50%;top:50%;width:min(200px,52vw);aspect-ratio:5/7;transform:translate(-50%,-30%);animation:rise .9s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes rise{from{transform:translate(-50%,10%);opacity:0}to{transform:translate(-50%,-55%);opacity:1}}
+.cback{position:absolute;inset:0;border-radius:12px;border:4px solid #e8b85a;background:radial-gradient(circle at 50% 50%,#ffe08a 0 9%,#7a4a12 9.5% 11%,#0000 11.5%),conic-gradient(from 45deg,#3a2a6b,#5a3f9a,#2a1d4f,#5a3f9a,#3a2a6b);box-shadow:0 6px 14px #0009,inset 0 0 0 3px #2a1a05,inset 0 0 0 6px #e8b85a55}
+.cback::after{content:'';position:absolute;inset:14%;border-radius:50%;border:2px solid #e8b85a66}
+.rise .cback{transform:translate(calc(var(--j)*-2px),calc(var(--j)*3px))}
+.bfx{position:fixed;width:7px;height:7px;border-radius:50%;z-index:70;pointer-events:none;box-shadow:0 0 8px currentColor;animation:bfx .8s ease-out forwards}
+@keyframes bfx{from{transform:rotate(var(--a)) translateX(0);opacity:1}to{transform:rotate(var(--a)) translateX(var(--d));opacity:0}}
+/* rivelazione carte */
+.crv{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.crt{margin:0;font:900 24px Cinzel,serif;color:#ffe08a;text-shadow:0 2px 0 #000}.crt2{margin:0 0 14px;font-size:12px;color:#e9e3ffaa}
+.crs{position:relative;width:min(240px,62vw);aspect-ratio:5/7;perspective:1000px}
+.crs .ghost{transform:translate(calc(var(--j)*5px),calc(var(--j)*-4px));opacity:.8}
+.crc{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform:rotateY(180deg)}
+.crv.hi .crc{transition-duration:1s}
+.crc.flip{transform:rotateY(0)}
+.crc.away{transition:transform .26s ease-in,opacity .26s;transform:translate(-120%,-20%) rotate(-25deg);opacity:0}
+.crc.fall{animation:cfall .7s cubic-bezier(.2,1.4,.4,1)}@keyframes cfall{from{translate:0 -70vh;rotate:-20deg}}
+.crf,.crb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.crb{transform:rotateY(180deg)}
+.crf .cc{height:100%;border-width:4px}.crf .cn{font-size:16px}.crf .cr{font-size:14px}.crf .cnew{font-size:12px;padding:2px 8px}
+.crv.hi .crf{filter:drop-shadow(0 0 16px #c89bff)}.crv.top .crf{filter:drop-shadow(0 0 22px #ffd36a)}
+.crv.top .crf .cc::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff0 30%,#ff8af8 40%,#8af0ff 50%,#ffe08a 60%,#fff0 70%);background-size:300% 100%;mix-blend-mode:color-dodge;opacity:.55;animation:sheen 2.4s linear infinite;pointer-events:none}
+.crays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,#fff3 0 8deg,#0000 8deg 20deg);-webkit-mask:radial-gradient(#000 20%,#0000 65%);mask:radial-gradient(#000 20%,#0000 65%);animation:spin2 12s linear infinite;opacity:0;transition:opacity .6s .5s}
+.crv.top .crays{background:repeating-conic-gradient(from 0deg,#ffe27a55 0 8deg,#0000 8deg 20deg)}
+.crv.hi .crays{opacity:1}
+.crr{display:flex;flex-direction:column;align-items:center;gap:0;animation:pop .4s .4s both}.crr span{font-size:26px;letter-spacing:2px;color:#cfe3ff;text-shadow:0 0 8px #9af0ff}.crr b{font:800 12px Nunito;color:#e9e3ffcc}
+.crr.r5 span,.crr.r6 span,.crr.r7 span,.crr.r8 span{color:#ffe08a;text-shadow:0 0 10px #ffd36a}
+.crskip{color:#e9e3ffaa;font-size:13px}
+.deal{animation:deal .45s calc(var(--k)*.12s) cubic-bezier(.2,1.3,.4,1) both}@keyframes deal{from{transform:translateY(60px) scale(.6) rotate(-8deg);opacity:0}}
+.pkov{overflow-y:auto;overscroll-behavior:contain}.pkov .sum{touch-action:pan-y;margin:auto 0;padding:10px 0 calc(env(safe-area-inset-bottom) + 10px)}.sumg{grid-template-columns:repeat(6,1fr)}.sumg .deal{grid-column:span 2}.sumg .deal:nth-child(4){grid-column:2/span 2}
+/* fusione */
+.evov2{--gc:#ffe08a;position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.evbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--gc) 25%,#2a1a50) 0,#0a0516f5 65%);opacity:0;transition:opacity .4s}.evov2.s1 .evbg{opacity:1}
+.evc{position:relative;width:min(220px,58vw);aspect-ratio:5/7;z-index:3;transform:scale(.5);opacity:0;transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.evov2.s1 .evc{transform:none;opacity:1}
+.evc>div{position:absolute;inset:0;display:grid}.evc .cc,.evc .card,.evc .itl{width:100%;height:100%}.evc .cc{border-width:4px}.evc .cn{font-size:15px}
+.evnew{opacity:0}.evov2:not(:has(.evold)) .evnew{opacity:1}
+.evov2.s3 .evc{animation:evcharge 1s ease-in infinite}@keyframes evcharge{0%,100%{rotate:0deg;scale:1}25%{rotate:-3deg;scale:1.03}75%{rotate:3deg;scale:1.05}}
+.evov2.s4 .evold{opacity:0}.evov2.s4 .evnew{opacity:1;animation:evpop2 .7s cubic-bezier(.2,1.6,.4,1)}.evov2.s4 .evc{animation:none;filter:drop-shadow(0 0 26px var(--gc))}
+@keyframes evpop2{from{transform:scale(1.35)}}
+.evcp{position:absolute;left:50%;top:45%;width:64px;aspect-ratio:5/7;margin:-45px 0 0 -32px;z-index:2;opacity:0;transform:rotate(var(--a)) translateY(-150px) rotate(calc(var(--a)*-1))}
+.evcp .cback{border-width:2px;border-radius:7px}.evcp .cback::after{border-width:1px}
+.evov2.s1 .evcp{opacity:1;transition:opacity .3s calc(var(--k)*.05s)}
+.evov2.s2 .evcp{animation:evabs .45s calc(var(--k)*.11s) cubic-bezier(.6,0,.9,.6) forwards}
+@keyframes evabs{to{transform:rotate(var(--a)) translateY(0) rotate(calc(var(--a)*-1)) scale(.3);opacity:0}}
+.evring{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px;border-radius:50%;background:conic-gradient(from 0deg,#0000,var(--gc),#0000 30%,var(--gc) 50%,#0000 60%,var(--gc) 80%,#0000);-webkit-mask:radial-gradient(#0000 58%,#000 60% 63%,#0000 66%);mask:radial-gradient(#0000 58%,#000 60% 63%,#0000 66%);opacity:0;z-index:1}
+.evov2.s3 .evring{opacity:1;animation:spin2 .8s linear infinite;transition:opacity .3s}.evov2.s4 .evring{opacity:0}
+.evwave{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid var(--gc);opacity:0;z-index:4}
+.evov2.s4 .evwave{animation:evwave .9s ease-out}@keyframes evwave{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(14);border-width:1px}}
+.evov2::after{content:'';position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}.evov2.s4::after{animation:flash .6s ease-out}
+.evov2 .evrays{position:absolute;inset:-50%;background:repeating-conic-gradient(color-mix(in srgb,var(--gc) 35%,#0000) 0 9deg,#0000 9deg 20deg);-webkit-mask:radial-gradient(#000 10%,#0000 55%);mask:radial-gradient(#000 10%,#0000 55%);opacity:0;animation:spin2 14s linear infinite;z-index:1}
+.evov2.s4 .evrays{opacity:1;transition:opacity .5s}
+.evov2 .spk{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--gc);opacity:0;z-index:4}
+.evov2.s4 .spk{animation:spk var(--t) ease-out forwards}
+.evov2 .evtxt{position:absolute;bottom:9%;left:0;right:0;z-index:6;text-align:center;opacity:0;transform:translateY(20px);transition:all .5s .2s;display:flex;flex-direction:column;gap:2px}
+.evov2.s4 .evtxt{opacity:1;transform:none}.evov2 .evtxt b{font:900 26px Cinzel,serif;color:var(--gc);text-shadow:0 2px 0 #000,0 0 14px var(--gc)}.evov2 .evtxt span{color:#fff}.evov2 .evtxt em{font-style:normal;font-size:12px;color:#ffffff99}
 </style>
 </head>
 <body>
@@ -1207,19 +1291,6 @@ function useHourglass(kind){const c=ensureC(),isP=kind==='pack',have=isP?c.hg:c.
  $('modalBox').innerHTML=`<h2>Usa clessidre</h2><p>Ogni clessidra toglie 1 ora all'attesa. Mancano circa ${need} ore: puoi usarne fino a ${use}.</p><div class="qty"><button type="button" class="btn2" id="qm">−</button><b id="qv">${use}</b><button type="button" class="btn2" id="qp">+</button></div><div class="row2"><button type="button" class="btn2" id="cls">Annulla</button><button type="button" class="btn" id="qok"${use<1?' disabled':''}>Usa</button></div>`;
  $('modal').classList.add('on');let q=use;const upd=()=>$('qv').textContent=q;$('qm').onclick=()=>{q=Math.max(1,q-1);upd()};$('qp').onclick=()=>{q=Math.min(use,q+1);upd()};$('cls').onclick=closeModal;
  $('qok').onclick=()=>{if(isP){c.hg-=q;c.pst=Math.min(2*H12,c.pst+q*H1)}else{c.whg-=q;c.wst=Math.min(5*H12,c.wst+q*H1)}save();closeModal();renderBuste()}}
-/* ---- apertura busta: strappo, carte una per volta, riepilogo ---- */
-function openPack(i){const c=ensureC();if(c.pst<H12)return;c.pst-=H12;c.pts+=5;c.opened++;const res=rollPack(PACKS[i].id);
- if(c.firstFree){c.firstFree=0;res.cards[4]=CARDS.find(x=>x.id==='p:lumen')}
- const got=res.cards.map(card=>({card,...grant(card)}));c.dm.opened=(c.dm.opened||0)+1;mission('open1');if(c.dm.opened>=2)mission('open2');save();
- const P=PACKS[i],ov=$('pkov');ov.innerHTML=`<div class="tear"><div class="pkbig" style="--c1:${P.c1};--c2:${P.c2};--img:url(img/${P.img})"><div class="pktop"></div><span class="pkart"></span><b>${esc(P.n)}</b>${res.rare?'<em>✦ busta rara ✦</em>':''}</div><p class="hint">Scorri sul bordo della busta o tocca per aprirla</p></div>`;ov.classList.add('on');
- let sx=null;const pk=ov.querySelector('.pkbig'),tear=()=>{if(pk.classList.contains('open'))return;pk.classList.add('open');setTimeout(()=>reveal(got),650)};
- pk.addEventListener('pointerdown',e=>{sx=e.clientX});pk.addEventListener('pointermove',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>60)tear()});pk.addEventListener('click',tear)}
-function reveal(got){const ov=$('pkov');let k=0;
- const step=()=>{if(k>=got.length){summary(got);return}const g=got[k],last=got.length-k;ov.innerHTML=`<div class="rev"><div class="stack">${Array.from({length:last-1},(_,j)=>`<div class="back" style="--j:${j}"></div>`).join('')}<div class="flip r${g.card.r}">${cardFace(g.card,{isNew:g.isNew})}</div></div><p class="hint">${RAR[g.card.r].n}${g.note?' · '+esc(g.note):''}<br>Tocca per la carta successiva (${k+1}/5)</p></div>`;
-  if(g.card.r>=5)ov.querySelector('.flip').classList.add('shine');k++};
- ov.onclick=step;step()}
-function summary(got){const ov=$('pkov');ov.onclick=null;const offs=offersFor(got.map(g=>g.card)),evs=[...new Set(got.filter(g=>g.card.t==='hero').map(g=>g.card.hero))].filter(id=>canEvolve(HERO[id]));ov.innerHTML=`<div class="sum"><h2>Hai ottenuto</h2><div class="sumg">${got.map(g=>cardFace(g.card,{isNew:g.isNew})).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}</p>${offersHTML(offs,'p')}${evs.length?`<p class="note evnote">Puoi evolvere: ${evs.map(id=>esc(HERO[id].name)).join(', ')} (Carte → tocca la carta → Evolvi)</p>`:''}<button type="button" class="btn" id="pkok">OK</button></div>`;bindOffers(ov,offs,'p');
- $('pkok').onclick=()=>{ov.classList.remove('on');ov.innerHTML='';renderBuste()}}
 /* ---- Scelta del Destino: buste simulate di altri collezionisti, nuove ogni 3 ore, valide 24 ore ---- */
 const WHO=['Marta_PD','Lucciola88','Giulio.Spadone','NonnaRuna','Ciro_il_Mago','Elfa_di_Vigonza','Pietrolino','Saetta_92','Bea_Cristallo','Il_Gatto_Arciere','Tobia_Neon','Sofi.Portali'];
 function seeded(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -1287,19 +1358,15 @@ function doEvolveItem(id){if(!canEvolveItem(id))return false;const k=itemEvoCost
 function itemVal(it,h){const m=it.cls===0||it.cls===h.cls?1:.5,g=itemSec(it),ab=ABIL[it.id]?400*it.g:0;return(it.atk*3+it.hp/10)*m+(g.crit+g.def*2+g.cure+g.dodge*2)*6*it.g+g.rapid*80+ab}
 function itemOffers(id){const out=[];const best=S.inv.filter(x=>x.id===id&&!equippedBy(x.u)).sort((a,b)=>(b.s||0)-(a.s||0))[0];if(!best)return out;const it=invItem(best.u),k=slotOf(it);if(k<0)return out;
  [...new Set(S.team)].forEach(hid=>{const h=HERO[hid],st=S.heroes[hid];if(it.cls&&it.cls!==h.cls)return;const cu=st.eq[k]&&invItem(st.eq[k]);
-  if(!cu||itemVal(it,h)>itemVal(cu,h))out.push({t:`Equipaggia su ${h.name}${cu?' al posto di '+cu.n:' ('+GSLOT[k].n.toLowerCase()+')'}`,f:()=>{equipOn(h,best.u);save();toast(it.n+' su '+h.name)}})});return out}
+  if(!cu||itemVal(it,h)>itemVal(cu,h))out.push({h:hid,k,v:itemVal(it,h),t:`Equipaggia su ${h.name}${cu?' al posto di '+cu.n:' ('+GSLOT[k].n.toLowerCase()+')'}`,f:()=>{equipOn(h,best.u);save();toast(it.n+' su '+h.name)}})});return out}
 function verOffer(card){if(card.t!=='hero')return null;const h=HERO[card.hero],v=card.id[0];if(!owned(h)||VORD.indexOf(v)<=VORD.indexOf(hver(h)))return null;
  return{t:`Metti in campo ${h.name} ${VER[v].n} (+${Math.round((VER[v].b-1)*100)}% statistiche)`,f:()=>{S.heroes[h.id].ver=v;save();toast(h.name+': versione '+VER[v].n+' in campo')}}}
-function offersFor(cards){const seen=new Set(),out=[];cards.forEach(card=>{if(seen.has(card.id))return;seen.add(card.id);const o=verOffer(card);if(o)out.push(o);if(card.t==='item')out.push(...itemOffers(card.item))});return out}
+function offersFor(cards){const seen=new Set(),out=[],best={};cards.forEach(card=>{if(seen.has(card.id))return;seen.add(card.id);const o=verOffer(card);if(o)out.push(o);if(card.t==='item')itemOffers(card.item).forEach(x=>{const key=x.h+'.'+x.k;if(!best[key]||x.v>best[key].v)best[key]=x})});return out.concat(Object.values(best).sort((a,b)=>b.v-a.v).slice(0,4))}
 function offersHTML(list,pre){return list.length?`<div class="offers"><b>Puoi migliorare la squadra</b>${list.map((o,i)=>`<button type="button" class="btn2 wide" data-offer="${pre}${i}">${esc(o.t)}</button>`).join('')}</div>`:''}
 function bindOffers(root,list,pre,after){root.querySelectorAll('[data-offer^="'+pre+'"]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const o=list[+b.dataset.offer.slice(pre.length)];o.f();b.disabled=true;b.textContent='✓ '+o.t;if(after)after()})}
 /* vecchi salvataggi: le copie accumulate diventano carte nell'album; ogni personaggio posseduto ha almeno la sua carta */
 HEROES.forEach(h=>{const st=S.heroes[h.id],c=ensureC();if(st.dup){c.cards['h:'+h.id]=(c.cards['h:'+h.id]||0)+st.dup;st.dup=0}if(owned(h)&&!c.cards['h:'+h.id])c.cards['h:'+h.id]=1});save();
 /* ---- animazione di evoluzione ---- */
-function evoAnim(html,title,sub){return new Promise(res=>{const o=document.createElement('div');o.className='evov';
- o.innerHTML=`<div class="evrays"></div><div class="evcard">${html}</div><div class="evtxt"><b>${esc(title)}</b><span>${esc(sub)}</span></div>${Array.from({length:26},(_,i)=>`<i class="spk" style="--a:${i*360/26}deg;--d:${110+Math.random()*90}px;--t:${.5+Math.random()*.5}s"></i>`).join('')}`;
- document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('go'));setTimeout(()=>o.classList.add('done'),1300);
- const end=()=>{o.remove();res()};setTimeout(()=>o.onclick=end,1500);setTimeout(()=>{if(o.isConnected)end()},4200)})}
 /* ---- dettaglio carta personaggio, con il tasto Evolvi ---- */
 function heroCardFace(h,v){return cardFace(CARD[(v||hver(h))+':'+h.id],{count:1})}
 function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id];v=v||hver(h);const sp=heroSpare(h);
@@ -1318,7 +1385,7 @@ function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id
  if($('setver'))$('setver').onclick=()=>{st.ver=v;save();toast(h.name+': versione '+VER[v].n+' in campo');openHeroCard(id,v)};
  $('tosq').onclick=()=>{closeModal();openHero(id)};
  $('czoom').onclick=()=>{const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»');openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
+ if($('evgo'))$('evgo').onclick=async()=>{const fr=cardFace(CARD[v+':'+h.id]),nc=EVC[hev(h)];if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»',{from:fr,n:nc,grade:hev(h)});openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
 /* ---- oggetti in stile «inventario» dei giochi d'azione mobile: riquadri quadrati colorati per rarità ----
    sfondo = grado dell'oggetto (Comune grigio, Non comune verde, Raro blu, Epico viola, Leggendario oro),
    bordo e stelline = evoluzione per fusione; il numero nell'angolo resta quello della collezione */
@@ -1343,7 +1410,7 @@ function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(
  <p class="note inote">Propria classe 100%, altre 50% · Buste: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n.replace('Busta ','')).join(', ')} · ◈ ${PTS_COST[x.r]}</p></div>`;
  $('modal').classList.add('on','big','itemd');$('cls').onclick=closeModal;bindOffers($('modalBox'),offers,'i',()=>setTimeout(()=>openItemCard(cid),500));
  $('czoom').onclick=()=>{if(!ITEM_ART.has(id))return;const f=$('fs');f.innerHTML=`<img src="img/item_${id}.jpg" alt="${esc(it.n)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
+ if($('evgo'))$('evgo').onclick=async()=>{const fr=itemTile(id,{big:1}),nc=itemEvoCost(id).n;if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s],{from:fr,n:nc,item:1,grade:itemBase(id).s});openItemCard(cid)}}
 
 /* ================= DIAMANTI: la valuta rara =================
    Come nei giochi d'azione e di carte per smartphone ci sono due valute:
@@ -1573,9 +1640,89 @@ $('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]')
  else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;window.scrollTo({top:0,behavior:'smooth'})}}
  else if(act==='zoom'){const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on');return}
  else if(act==='train'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],cost=Math.round(need*.25)*3;if(S.gold<cost)return;S.gold-=cost;const up=gainExp(h,Math.round(need*.25));save();setGold();if(up)toast(h.name+' sale al livello '+st.lv+'!')}
- else if(act==='evolve'){if(!doEvolve(h))return;evoAnim(cardHTML(h),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»').then(()=>renderSquad());return}
+ else if(act==='evolve'){const fr=cardHTML(h),nc=EVC[hev(h)];if(!doEvolve(h))return;evoAnim(cardHTML(h),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»',{from:fr,n:nc,grade:hev(h)}).then(()=>renderSquad());return}
  else if(act==='card'){openHeroCard(h.id);return}
  const y=window.scrollY;renderSquad();window.scrollTo(0,y)});
+
+/* ---- effetti grafici: apertura buste in stile GCC Pocket, scoperta del bottino, fusione delle carte ----
+   Apertura busta: 1) carosello 3D di buste che ruota, scegli quella che vuoi; 2) la busta scelta viene al centro;
+   3) scorri il dito lungo la linea luminosa per tagliarla; 4) le carte escono dalla busta e si girano una alla volta
+   (rarità sotto la carta, effetti più ricchi per le rare); 5) «Risultati apertura» con le 5 carte distribuite. */
+const PKN=10;
+function packArts(P){const l=CARDS.filter(c=>c.pack.includes(P.id)&&c.img&&(c.t==='hero'||c.t==='boss'||c.r>=4)&&cardOk(c)).sort((a,b)=>b.r-a.r);
+ const out=[];l.forEach(c=>{if(out.length<3&&!out.includes(c.img))out.push(c.img)});if(!out.length)out.push('img/'+P.img);return out}
+function bpk(P,art,o={}){return`<div class="bpk${o.cls?' '+o.cls:''}" style="--c1:${P.c1};--c2:${P.c2}"${o.attr||''}><div class="bpk-top"><span></span></div><div class="bpk-body"><span class="bpk-logo">Legami di Pietra</span><span class="bpk-art" style="background-image:url(${art})"></span><b class="bpk-n">${esc(P.n.replace(/^Busta (della |dei |degli |delle )?/,''))}</b><span class="bpk-sheen"></span></div><div class="bpk-bot"></div></div>`}
+let carRAF=0;
+function openPack(i){const c=ensureC();if(c.pst<H12)return;const P=PACKS[i],arts=packArts(P),ov=$('pkov');
+ ov.innerHTML=`<div class="carw"><p class="carh">Scegli una di queste buste</p><div class="car3d"><div class="ring">${Array.from({length:PKN},(_,k)=>bpk(P,arts[k%arts.length],{attr:` data-k="${k}"`})).join('')}</div></div><p class="hint">Trascina per far girare le buste · tocca quella che vuoi</p><button type="button" class="btn2 pkx" id="pkx">Annulla</button></div>`;
+ ov.classList.add('on');ov.onclick=null;
+ const ring=ov.querySelector('.ring'),items=[...ring.children],step=360/PKN,R=Math.round(150/(2*Math.tan(Math.PI/PKN))+46);
+ let ang=0,vel=.35,drag=null,moved=0,target=null,t0=performance.now();
+ const draw=()=>{if(!ring.isConnected){cancelAnimationFrame(carRAF);return}
+  if(target!==null){const d=target-ang;ang+=d*.12;if(Math.abs(d)<.3){ang=target;choose()}}else if(!drag){ang+=vel;vel+=(.35-vel)*.02}
+  ring.style.transform=`translateZ(${-R}px) rotateY(${-ang}deg)`;
+  items.forEach((el,k)=>{let a=((k*step-ang)%360+540)%360-180;const f=Math.cos(a*Math.PI/180);el.style.transform=`rotateY(${k*step}deg) translateZ(${R}px)`;el.style.filter=`brightness(${.45+.55*Math.max(0,f)})`;el.style.zIndex=Math.round(f*100)+100});
+  carRAF=requestAnimationFrame(draw)};
+ cancelAnimationFrame(carRAF);draw();
+ const w=ov.querySelector('.car3d');
+ w.addEventListener('pointerdown',e=>{if(target!==null)return;drag={x:e.clientX,a:ang,t:performance.now()};moved=0;w.setPointerCapture(e.pointerId)});
+ w.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));const na=drag.a-dx*.45;vel=(na-ang)*.6;ang=na});
+ w.addEventListener('pointerup',e=>{if(!drag)return;const was=drag;drag=null;if(moved>8)return;
+  const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest&&x.closest('.bpk[data-k]'));const pk=el&&el.closest('.bpk[data-k]');if(!pk)return;
+  const k=+pk.dataset.k;let d=((k*step-ang)%360+540)%360-180;target=ang+d;sel=k});
+ let sel=0;
+ const choose=()=>{if(target===null)return;target=null;cancelAnimationFrame(carRAF);pickPack(i,arts[sel%arts.length])};
+ $('pkx').onclick=e=>{e.stopPropagation();cancelAnimationFrame(carRAF);ov.classList.remove('on');ov.innerHTML=''}}
+function pickPack(i,art){const P=PACKS[i],ov=$('pkov');
+ ov.innerHTML=`<div class="cutw">${bpk(P,art,{cls:'big in'})}<p class="hint cuth">Scorri lungo la linea luminosa per aprire la busta</p><div class="row2"><button type="button" class="btn2" id="pkback">↩ Cambia busta</button></div></div>`;
+ const pk=ov.querySelector('.bpk'),top=pk.querySelector('.bpk-top'),line=top.querySelector('span');
+ $('pkback').onclick=()=>openPack(i);
+ let st=null,done=false;
+ const cut=()=>{if(done)return;done=true;line.style.setProperty('--p',1);
+  /* solo ora la busta viene consumata e le carte estratte */
+  const c=ensureC();if(c.pst<H12){ov.classList.remove('on');return}c.pst-=H12;c.pts+=5;c.opened++;const res=rollPack(P.id);
+  if(c.firstFree){c.firstFree=0;res.cards[4]=CARDS.find(x=>x.id==='p:lumen')}
+  const got=res.cards.map(card=>({card,...grant(card)}));c.dm.opened=(c.dm.opened||0)+1;mission('open1');if(c.dm.opened>=2)mission('open2');save();
+  pk.classList.add('cut');ov.querySelector('.cuth').textContent=res.rare?'✦ Busta rara! ✦':'';ov.querySelector('.row2').remove();
+  burstFx(ov,pk.getBoundingClientRect(),res.rare?'#ffe27a':'#ffffff',26,.15);
+  setTimeout(()=>{pk.classList.add('drop');const stack=document.createElement('div');stack.className='rise';stack.innerHTML=Array.from({length:5},(_,j)=>`<div class="cback" style="--j:${j}"></div>`).join('');ov.querySelector('.cutw').appendChild(stack)},550);
+  setTimeout(()=>cardReveal(got,{pack:1}).then(()=>packResults(got)),1500)};
+ pk.addEventListener('pointerdown',e=>{const r=pk.getBoundingClientRect();st={x0:r.left,w:r.width,max:0};pk.setPointerCapture(e.pointerId)});
+ pk.addEventListener('pointermove',e=>{if(!st||done)return;const p=Math.max(0,Math.min(1,(e.clientX-st.x0)/st.w));st.max=Math.max(st.max,p);line.style.setProperty('--p',st.max);if(st.max>.8)cut()});
+ pk.addEventListener('pointerup',()=>{if(!done&&st&&st.max<.8){line.style.setProperty('--p',0);pk.classList.add('nudge');setTimeout(()=>pk.classList.remove('nudge'),500)}st=null})}
+function burstFx(root,r,col,n=20,dur=.1){for(let k=0;k<n;k++){const s=document.createElement('i');s.className='bfx';s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height*dur}px;--a:${Math.random()*360}deg;--d:${60+Math.random()*120}px;background:${col}`;root.appendChild(s);setTimeout(()=>s.remove(),900)}}
+/* rivelazione carta per carta: dorso → giro 3D → rarità sotto la carta; tocca o scorri per la successiva */
+function cardReveal(list,o={}){return new Promise(res=>{const ov=$('pkov');let k=0,busy=false;ov.classList.add('on');ov.onclick=null;
+ const show=()=>{if(k>=list.length){ov.onclick=null;if(!o.pack){ov.classList.remove('on');ov.innerHTML=''}res();return}
+  const g=list[k],r=g.card.r,left=list.length-k-1,hi=r>=4,top=r>=5;busy=true;
+  ov.innerHTML=`<div class="crv${hi?' hi':''}${top?' top':''}">${o.title?`<h2 class="crt">${esc(o.title)}</h2>`:''}${o.pack?`<p class="crt2">Tocca la carta per passare alla successiva</p>`:''}
+   <div class="crs">${hi?'<div class="crays"></div>':''}${Array.from({length:Math.min(left,4)},(_,j)=>`<div class="cback ghost" style="--j:${j+1}"></div>`).join('')}
+    <div class="crc${o.chest&&k===0?' fall':''}"><div class="crf">${cardFace(g.card,{isNew:g.isNew})}</div><div class="cback crb"></div></div></div>
+   <div class="crr r${r}"><span>${RAR[r].s}</span><b>${esc(RAR[r].n)}</b></div>
+   <p class="hint">${esc(g.card.n)}${g.note?' · '+esc(g.note):''}${list.length>1?`<br>${k+1} / ${list.length}`:'<br><small>Tocca per continuare</small>'}</p>${list.length>1?'<button type="button" class="linkb crskip" id="crskip">Salta ›</button>':''}</div>`;
+  const cc=ov.querySelector('.crc');setTimeout(()=>{cc.classList.add('flip');if(hi)burstFx(ov,cc.getBoundingClientRect(),top?'#ffe27a':'#c89bff',top?34:18,.5)},o.chest&&k===0?700:hi?650:250);
+  setTimeout(()=>busy=false,hi?1300:700);
+  if($('crskip'))$('crskip').onclick=e=>{e.stopPropagation();k=list.length;show()};k++};
+ const next=()=>{if(busy)return;const cc=ov.querySelector('.crc');if(cc){cc.classList.add('away');busy=true;setTimeout(show,260)}else show()};
+ let sx=null;ov.onpointerdown=e=>{sx=e.clientX};ov.onpointerup=e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)next();sx=null};
+ ov.onclick=e=>{if(e.target.closest('button'))return;next()};show()})}
+function packResults(got){const ov=$('pkov');ov.onpointerdown=ov.onpointerup=null;const offs=offersFor(got.map(g=>g.card)),evs=[...new Set(got.filter(g=>g.card.t==='hero').map(g=>g.card.hero))].filter(id=>canEvolve(HERO[id]));
+ ov.innerHTML=`<div class="sum"><h2>Risultati apertura</h2><div class="sumg">${got.map((g,k)=>`<div class="deal" style="--k:${k}">${cardFace(g.card,{isNew:g.isNew})}</div>`).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}</p>${offersHTML(offs,'p')}${evs.length?`<p class="note evnote">Puoi evolvere: ${evs.map(id=>esc(HERO[id].name)).join(', ')} (Carte → tocca la carta → Evolvi)</p>`:''}<button type="button" class="btn" id="pkok">OK</button></div>`;
+ ov.onclick=null;bindOffers(ov,offs,'p');$('pkok').onclick=()=>{ov.classList.remove('on');ov.innerHTML='';renderBuste()}}
+/* ---- fusione: le copie volano nella carta, carica di energia, lampo e nuova cornice ---- */
+const GRADEC=['#b9b9c8','#4fd16a','#4a9bff','#b06aff','#ff9a2a','#ff4a5a','#ffffff'];
+function evoAnim(html,title,sub,o={}){return new Promise(res=>{const el=document.createElement('div');el.className='evov2';const n=Math.min(8,o.n||0),col=GRADEC[Math.min(6,o.grade||0)];
+ el.style.setProperty('--gc',col);
+ el.innerHTML=`<div class="evbg"></div><div class="evring"></div><div class="evwave"></div><div class="evrays"></div>
+  <div class="evc">${o.from?`<div class="evold">${o.from}</div>`:''}<div class="evnew">${html}</div></div>
+  ${Array.from({length:n},(_,k)=>`<div class="evcp" style="--a:${k*360/n}deg;--k:${k}">${o.item?'<div class="cback sm"></div>':'<div class="cback sm"></div>'}</div>`).join('')}
+  <div class="evtxt"><b>${esc(title)}</b><span>${esc(sub)}</span>${o.from?`<em>${n} copie fuse</em>`:''}</div>
+  ${Array.from({length:30},(_,i)=>`<i class="spk" style="--a:${i*12}deg;--d:${120+Math.random()*110}px;--t:${.6+Math.random()*.5}s"></i>`).join('')}`;
+ document.body.appendChild(el);const T=o.from?1:0;
+ requestAnimationFrame(()=>el.classList.add('s1'));
+ if(T){setTimeout(()=>el.classList.add('s2'),450);setTimeout(()=>el.classList.add('s3'),450+n*110+500)}
+ const tb=T?450+n*110+1500:500;setTimeout(()=>el.classList.add('s4'),tb);
+ const end=()=>{el.remove();res()};setTimeout(()=>el.onclick=end,tb+600);setTimeout(()=>{if(el.isConnected)end()},tb+4500)})}
 
 
 /* meccaniche della board (lockTurn / Ignite / door_crash del motore originale) */
@@ -1757,15 +1904,17 @@ function recruitCheck(){const h=HEROES.find(x=>!x.start&&joinStage(x)===stage.id
 function finish(win,retired){busy=true;const st=STORY[stage.id];
  const after=()=>{const rc=win?recruitCheck():null;save();if(rc&&(rc.join||rc.wait))playDialog(rc.join?RSTORY[rc.h.id].join:RSTORY[rc.h.id].wait).then(()=>finishShow(win,retired,rc));else finishShow(win,retired,rc)};
  if(win&&st&&st.post&&!S.seen[stage.id+'o']){setTimeout(()=>playDialog(st.post).then(()=>{S.seen[stage.id+'o']=1;save();after()}),600);return}after()}
-function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[];
+function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[],drop=null,dropNew=false;
  if(!win){box.innerHTML=`<h2>${retired?'Ritirata':'Sconfitta'}</h2><p class="note">${retired?'La squadra torna alla mappa.':'La squadra è stata sopraffatta. Prova a equipaggiarla meglio o a livellare.'}</p><div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button><button class="btn" type="button" id="again">Riprova</button></div>`}
  else{const st=1+(team.hp/team.max>=.5?1:0)+(moves<=stage.par?1:0),prev=S.stars[stage.id]||0,first=!prev;mission('win');if(first)ensureC().hg+=1;S.stars[stage.id]=Math.max(prev,st);
   const gold=first?stage.gold:Math.round(stage.gold/2);S.gold+=gold;const dr=diaRewards(prev,st);if(rc&&rc.join){addDia(DIA_GAIN.recruit);dr.n+=DIA_GAIN.recruit;dr.why.push('nuova recluta')}const ups=[...new Set(S.team)].map(id=>[HERO[id],gainExp(HERO[id],stage.exp)]).filter(x=>x[1]);
-  let drop=null;if(Math.random()<(stage.boss?1:.6)){const g=stage.ch<=3?Math.min(3,stage.ch+(stage.boss?1:0)):Math.min(5,(stage.ch<=5?3:stage.ch<=8?4:5)+(stage.boss&&stage.ch!==5&&stage.ch!==8?1:0)),pool=ITEMS.filter(i=>i.g===g);drop=pool[Math.random()*pool.length|0];S.inv.push({u:S.uid++,id:drop.id})}
+  if(Math.random()<(stage.boss?1:.6)){const g=stage.ch<=3?Math.min(3,stage.ch+(stage.boss?1:0)):Math.min(5,(stage.ch<=5?3:stage.ch<=8?4:5)+(stage.boss&&stage.ch!==5&&stage.ch!==8?1:0)),pool=ITEMS.filter(i=>i.g===g);drop=pool[Math.random()*pool.length|0];dropNew=!S.inv.some(x=>x.id===drop.id);S.inv.push({u:S.uid++,id:drop.id})}
   save();setGold();const nx=STAGES[stageIdx+1],nextI=nx&&(stage.world?nx.ch===stage.ch:!nx.world)?stageIdx+1:-1;
   bOffs=drop?itemOffers(drop.id):[];
   box.innerHTML=`<h2>Vittoria</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><ul class="rew"><li>Mosse<b>${moves} (★ entro ${stage.par})</b></li><li>HP rimasti<b>${Math.round(team.hp/team.max*100)}%</b></li><li>Oro<b>+${gold}${first?'':' (ripetizione)'}</b></li>${first?'<li>Clessidra busta<b>+1 ⏳</b></li>':''}${dr.n?`<li>Diamanti<b>+${dr.n} 💎 (${dr.why.join(', ')})</b></li>`:''}<li>EXP alla squadra<b>+${stage.exp}</b></li>${rc&&rc.join?`<li>Nuova recluta<b>${esc(rc.h.name)}!</b></li>`:''}${rc&&rc.wait?`<li>${esc(rc.h.name)}<b>serve ${rc.h.need}★ in ${rc.h.ch}-1…${rc.h.ch}-5 (hai ${chStars(rc.h.ch)})</b></li>`:''}${rc&&rc.dup?`<li>Copia di ${esc(rc.h.name)}<b>+1</b></li>`:''}${ups.map(([h,n])=>`<li>${h.name}<b>Livello ${S.heroes[h.id].lv}!</b></li>`).join('')}${drop?`<li>Trovato<b>${esc(drop.n)}</b></li>`:''}${stage.boss&&first&&CHAPTERS[stage.ch+1]?`<li>Sbloccato<b>Capitolo ${stage.ch+1}: ${esc(CHAPTERS[stage.ch+1].n)}</b></li><li>Bottega<b>nuovi oggetti</b></li>`:''}${stage.boss&&first&&!CHAPTERS[stage.ch+1]?`<li>Pietre Spirituali<b>3 su 3</b></li>`:''}</ul>${offersHTML(bOffs,'b')}<div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button>${nextI>0?'<button class="btn" type="button" id="next">Livello successivo</button>':'<button class="btn" type="button" id="again">Rigioca</button>'}</div>`}
- bindOffers(box,bOffs,'b'); $('over').classList.add('on');$('toMap').onclick=()=>show('map');if($('again'))$('again').onclick=()=>startStage(stageIdx);if($('next'))$('next').onclick=()=>startStage(stageIdx+1)}
+ bindOffers(box,bOffs,'b');const loot=[];if(win&&drop&&CARD['i:'+drop.id])loot.push({card:CARD['i:'+drop.id],isNew:dropNew,note:(drop.atk?'Attacco +'+drop.atk:'Vita +'+drop.hp)+' · '+GSLOT[slotOf(drop)].n});
+ if(win&&rc&&(rc.dup||rc.join)&&CARD['h:'+rc.h.id])loot.push({card:CARD['h:'+rc.h.id],isNew:!!rc.join,note:rc.join?'Si unisce alla squadra!':'Copia per l\'evoluzione'});
+ if(loot.length)cardReveal(loot,{title:'Bottino del livello',chest:1}).then(()=>$('over').classList.add('on'));else $('over').classList.add('on');$('toMap').onclick=()=>show('map');if($('again'))$('again').onclick=()=>startStage(stageIdx);if($('next'))$('next').onclick=()=>startStage(stageIdx+1)}
 /* disegno */
 const WBG={};['roma','egitto','neon','heroes','orbit','anime','grecia','sengoku'].forEach(k=>{WBG[k]=new Image();WBG[k].src='img/bg_'+k+'.jpg'});
 function scene(){const wb=WBG[chInfo(stage.ch).bg];if(wb&&wb.complete&&wb.naturalWidth){ctx.drawImage(wb,0,430-W,W,W)}else if(BG.complete&&BG.naturalWidth){ctx.drawImage(BG,0,-96,W,W*BG.naturalHeight/BG.naturalWidth)}else{ctx.fillStyle='#1d2a3a';ctx.fillRect(0,0,W,430)}
