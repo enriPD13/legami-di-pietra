@@ -53,7 +53,7 @@ function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id
  if($('setver'))$('setver').onclick=()=>{st.ver=v;save();toast(h.name+': versione '+VER[v].n+' in campo');openHeroCard(id,v)};
  $('tosq').onclick=()=>{closeModal();openHero(id)};
  $('czoom').onclick=()=>{const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{const fr=cardFace(CARD[v+':'+h.id]),nc=EVC[hev(h)];if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»',{from:fr,n:nc,grade:hev(h)});openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
+ if($('evgo'))$('evgo').onclick=async()=>{const fr=cardFace(CARD[v+':'+h.id]),nc=EVC[hev(h)];if(!doEvolve(h))return;closeModal();await evoAnim(cardFace(CARD[v+':'+h.id]),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»',{from:fr,n:nc,grade:hev(h),cl:CLP_H[hev(h)]});openHeroCard(id,v);if(typeof renderTeam==='function'&&$('v-team').classList.contains('on'))renderTeam()}}
 /* ---- oggetti in stile «inventario» dei giochi d'azione mobile: riquadri quadrati colorati per rarità ----
    sfondo = grado dell'oggetto (Comune grigio, Non comune verde, Raro blu, Epico viola, Leggendario oro),
    bordo e stelline = evoluzione per fusione; il numero nell'angolo resta quello della collezione */
@@ -78,4 +78,4 @@ function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(
  <p class="note inote">Propria classe 100%, altre 50% · Buste: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n.replace('Busta ','')).join(', ')} · ◈ ${PTS_COST[x.r]}</p></div>`;
  $('modal').classList.add('on','big','itemd');$('cls').onclick=closeModal;bindOffers($('modalBox'),offers,'i',()=>setTimeout(()=>openItemCard(cid),500));
  $('czoom').onclick=()=>{if(!ITEM_ART.has(id))return;const f=$('fs');f.innerHTML=`<img src="img/item_${id}.jpg" alt="${esc(it.n)}">`;f.classList.add('on')};
- if($('evgo'))$('evgo').onclick=async()=>{const fr=itemTile(id,{big:1}),nc=itemEvoCost(id).n;if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s],{from:fr,n:nc,item:1,grade:itemBase(id).s});openItemCard(cid)}}
+ if($('evgo'))$('evgo').onclick=async()=>{const fr=itemTile(id,{big:1}),nc=itemEvoCost(id).n;if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s],{from:fr,n:nc,item:1,grade:itemBase(id).s,cl:CLP_I[itemBase(id).s]});openItemCard(cid)}}

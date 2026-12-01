@@ -48,7 +48,7 @@ function rollR(tab,rng=Math.random){const tot=Object.values(tab).reduce((a,b)=>a
 function pickCard(pack,r,rng=Math.random){let pool=CARDS.filter(c=>c.r===r&&c.pack.includes(pack)&&cardOk(c));if(!pool.length)pool=CARDS.filter(c=>c.r===r&&cardOk(c));return pool[Math.floor(rng()*pool.length)]}
 function rollPack(pack,rng=Math.random){if(rng()<.0005)return{rare:1,cards:[0,1,2,3,4].map(()=>pickCard(pack,rollR(RARE_P,rng),rng))};
  return{rare:0,cards:[pickCard(pack,1,rng),pickCard(pack,1,rng),pickCard(pack,1,rng),pickCard(pack,rollR(SLOT4,rng),rng),pickCard(pack,rollR(SLOT5,rng),rng)]}}
-function grant(card){const c=ensureC(),isNew=!c.cards[card.id];c.cards[card.id]=(c.cards[card.id]||0)+1;let note='';
+function grant(card){const c=ensureC(),isNew=!c.cards[card.id];if(isNew&&typeof clPts==='function')clPts(1);c.cards[card.id]=(c.cards[card.id]||0)+1;let note='';
  if(card.t==='item'){S.inv.push({u:S.uid++,id:card.item});note='nell\'inventario'}
  if(card.t==='hero'){const h=HEROES.find(x=>x.id===card.hero);if(h){note=`${h.name}: +1 copia (vale ${VER[card.id[0]].v} per l'evoluzione)`}}
  return{isNew,note}}

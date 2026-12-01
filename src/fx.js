@@ -61,19 +61,53 @@ function cardReveal(list,o={}){return new Promise(res=>{const ov=$('pkov');let k
  let sx=null;ov.onpointerdown=e=>{sx=e.clientX};ov.onpointerup=e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)next();sx=null};
  ov.onclick=e=>{if(e.target.closest('button'))return;next()};show()})}
 function packResults(got){const ov=$('pkov');ov.onpointerdown=ov.onpointerup=null;const offs=offersFor(got.map(g=>g.card)),evs=[...new Set(got.filter(g=>g.card.t==='hero').map(g=>g.card.hero))].filter(id=>canEvolve(HERO[id]));
- ov.innerHTML=`<div class="sum"><h2>Risultati apertura</h2><div class="sumg">${got.map((g,k)=>`<div class="deal" style="--k:${k}">${cardFace(g.card,{isNew:g.isNew})}</div>`).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}</p>${offersHTML(offs,'p')}${evs.length?`<p class="note evnote">Puoi evolvere: ${evs.map(id=>esc(HERO[id].name)).join(', ')} (Carte → tocca la carta → Evolvi)</p>`:''}<button type="button" class="btn" id="pkok">OK</button></div>`;
+ ov.innerHTML=`<div class="sum"><h2>Risultati apertura</h2><div class="sumg">${got.map((g,k)=>`<div class="deal" style="--k:${k}">${cardFace(g.card,{isNew:g.isNew})}</div>`).join('')}</div><p class="note">+5 Punti Busta · totale ${ensureC().pts}${got.filter(g=>g.isNew).length?` · +${got.filter(g=>g.isNew).length} Livello Collezione`:''}</p>${offersHTML(offs,'p')}${evs.length?`<p class="note evnote">Puoi evolvere: ${evs.map(id=>esc(HERO[id].name)).join(', ')} (Carte → tocca la carta → Evolvi)</p>`:''}<button type="button" class="btn" id="pkok">OK</button></div>`;
  ov.onclick=null;bindOffers(ov,offs,'p');$('pkok').onclick=()=>{ov.classList.remove('on');ov.innerHTML='';renderBuste()}}
-/* ---- fusione: le copie volano nella carta, carica di energia, lampo e nuova cornice ---- */
+/* ---- evoluzione in stile Marvel Snap: carta inclinata, fascia obliqua con il nome del grado, fulmini,
+   lampo bianco, carta nuova con bordo al neon, distintivo «Grado aumentato» e pulsante «Ottimo!» ---- */
 const GRADEC=['#b9b9c8','#4fd16a','#4a9bff','#b06aff','#ff9a2a','#ff4a5a','#ffffff'];
-function evoAnim(html,title,sub,o={}){return new Promise(res=>{const el=document.createElement('div');el.className='evov2';const n=Math.min(8,o.n||0),col=GRADEC[Math.min(6,o.grade||0)];
+function bolts(n=5){let out='';for(let b=0;b<n;b++){const sx=Math.random()<.5?-10:110,sy=10+Math.random()*80;let x=sx,y=sy,pts=`${x},${y}`;for(let k=0;k<7;k++){x+=(50-sx)/7+(Math.random()-.5)*14;y+=(Math.random()-.5)*16;pts+=` ${x.toFixed(1)},${y.toFixed(1)}`}
+ out+=`<polyline points="${pts}" style="--d:${(b*.13).toFixed(2)}s"/>`}return`<svg class="evbolt" viewBox="0 0 100 100" preserveAspectRatio="none">${out}</svg>`}
+function evoAnim(html,title,sub,o={}){return new Promise(res=>{const el=document.createElement('div');el.className='snp';const g=Math.min(6,o.grade||0),col=GRADEC[g];
+ const big=String(title).replace(/!$/,'').toUpperCase();
  el.style.setProperty('--gc',col);
- el.innerHTML=`<div class="evbg"></div><div class="evring"></div><div class="evwave"></div><div class="evrays"></div>
-  <div class="evc">${o.from?`<div class="evold">${o.from}</div>`:''}<div class="evnew">${html}</div></div>
-  ${Array.from({length:n},(_,k)=>`<div class="evcp" style="--a:${k*360/n}deg;--k:${k}">${o.item?'<div class="cback sm"></div>':'<div class="cback sm"></div>'}</div>`).join('')}
-  <div class="evtxt"><b>${esc(title)}</b><span>${esc(sub)}</span>${o.from?`<em>${n} copie fuse</em>`:''}</div>
-  ${Array.from({length:30},(_,i)=>`<i class="spk" style="--a:${i*12}deg;--d:${120+Math.random()*110}px;--t:${.6+Math.random()*.5}s"></i>`).join('')}`;
- document.body.appendChild(el);const T=o.from?1:0;
- requestAnimationFrame(()=>el.classList.add('s1'));
- if(T){setTimeout(()=>el.classList.add('s2'),450);setTimeout(()=>el.classList.add('s3'),450+n*110+500)}
- const tb=T?450+n*110+1500:500;setTimeout(()=>el.classList.add('s4'),tb);
- const end=()=>{el.remove();res()};setTimeout(()=>el.onclick=end,tb+600);setTimeout(()=>{if(el.isConnected)end()},tb+4500)})}
+ el.innerHTML=`<div class="snbg"></div><div class="snparts">${Array.from({length:26},(_,i)=>`<i style="--x:${(Math.random()*100).toFixed(1)}%;--y:${(Math.random()*100).toFixed(1)}%;--t:${(1+Math.random()*1.6).toFixed(2)}s;--dl:${(Math.random()*1.2).toFixed(2)}s"></i>`).join('')}</div>
+  <div class="snlab">${esc(big)}!</div>
+  <div class="snstage"><div class="sncard">${o.from?`<div class="snold">${o.from}</div>`:''}<div class="snnew">${html}</div><div class="snwhite"></div></div>${bolts(6)}</div>
+  <div class="snban"><span>${esc(big)}!</span></div>
+  <div class="snfoot"><div class="snhex"></div><div class="snbadge"><small>${o.item?'Stelle aumentate':o.from?'Grado aumentato':'Ottenuto'}</small><b>${esc(big)}!</b></div><p class="snsub">${esc(sub)}${o.n?` · ${o.n} copie fuse`:''}</p><button type="button" class="snok">Ottimo!</button></div>`;
+ document.body.appendChild(el);
+ const at=(ms,c)=>setTimeout(()=>el.classList.add(c),ms);
+ requestAnimationFrame(()=>el.classList.add('a1'));at(380,'a2');at(1350,'a3');at(1750,'a4');at(2300,'a5');
+ const end=()=>{if(!el.isConnected)return;el.classList.add('out');setTimeout(()=>{el.remove();if(o.cl)clGain(o.cl).then(res);else res()},250)};
+ el.querySelector('.snok').onclick=e=>{e.stopPropagation();end()};setTimeout(()=>{el.onclick=end},2400)})}
+/* ---- Livello Collezione: ogni evoluzione e ogni carta nuova fanno salire il livello; lungo il percorso ci sono premi ---- */
+const CLP_H=[0,1,2,4,6,8,10],CLP_I=[0,1,2,4],CL_STEP=5;
+const clS=()=>{if(!S.cl)S.cl={xp:0,got:0};return S.cl};
+function clPts(n){clS().xp+=n}
+function clReward(m){const r=m%8,t=Math.floor((m-1)/8);
+ return r===1?{k:'gold',v:1000+500*t,t:`${(1000+500*t).toLocaleString('it-IT')} oro`,ic:'🪙'}:r===2?{k:'hg',v:2,t:'2 Clessidre busta',ic:'⏳'}:r===3?{k:'card',v:[3,4],t:'Carta misteriosa',ic:'🂠'}:r===4?{k:'dia',v:15+5*t,t:`${15+5*t} Diamanti`,ic:'💎'}
+ :r===5?{k:'gold',v:1500+700*t,t:`${(1500+700*t).toLocaleString('it-IT')} oro`,ic:'🪙'}:r===6?{k:'whg',v:3,t:'3 Clessidre Scelta',ic:'⌛'}:r===7?{k:'card',v:[5,6],t:'Carta misteriosa rara',ic:'🂠'}:{k:'item',v:Math.min(5,3+t),t:`Equipaggiamento ${GQ[Math.min(5,3+t)].n.toLowerCase()}`,ic:'🎁'}}
+async function clClaim(m){const c=clS(),rw=clReward(m),cs=ensureC();if(c.got>=m)return;c.got=m;
+ if(rw.k==='gold'){S.gold+=rw.v;setGold();toast('+'+rw.t)}else if(rw.k==='hg'){cs.hg+=rw.v;toast('+'+rw.t)}else if(rw.k==='whg'){cs.whg+=rw.v;toast('+'+rw.t)}else if(rw.k==='dia'){addDia(rw.v);setGold();toast('+'+rw.t)}
+ else if(rw.k==='card'){let pool=CARDS.filter(x=>x.r>=rw.v[0]&&x.r<=rw.v[1]&&cardOk(x)&&x.t!=='item');const nw=pool.filter(x=>!cs.cards[x.id]);if(nw.length)pool=nw;const card=pool[Math.random()*pool.length|0];save();if(card){const gr=grant(card);save();await cardReveal([{card,isNew:gr.isNew,note:gr.note}],{title:'Carta misteriosa',chest:1})}}
+ else if(rw.k==='item'){const it=giveItem(rw.v);save();await cardReveal([{card:CARD['i:'+it.id],isNew:S.inv.filter(x=>x.id===it.id).length===1,note:GSLOT[slotOf(it)].n}],{title:'Equipaggiamento',chest:1})}
+ save()}
+const clLevel=()=>clS().xp,clReady=()=>Math.max(0,Math.floor(clLevel()/CL_STEP)-clS().got);
+function clTrack(anim=0){const lv=clLevel(),got=clS().got,cur=Math.floor(lv/CL_STEP),from=Math.max(1,got-1),to=Math.max(cur+6,from+8),ms=[];for(let m=from;m<=to;m++)ms.push(m);
+ return`<div class="clw"><div class="clh"><b>Livello Collezione</b><button type="button" class="clx" id="clx" aria-label="Chiudi">✕</button></div>
+ <div class="clpath" id="clpath"><div class="clline"><i style="height:${Math.min(100,Math.max(0,(lv/CL_STEP-from+.5)/(to-from+1)*100))}%"></i></div>
+ ${ms.slice().reverse().map(m=>{const rw=clReward(m),st=m<=got?'done':m*CL_STEP<=lv?'ready':'lock';return`<div class="clrow ${m%2?'l':'r'} ${st}"><span class="cldot"></span><button type="button" class="clnode" data-m="${m}"${st!=='ready'?' disabled':''}><span class="clic">${rw.ic}</span><b>${esc(rw.t)}</b><small>Liv. ${m*CL_STEP}${st==='done'?' · ✔':st==='lock'?' · 🔒':' · riscatta!'}</small></button></div>`}).join('')}</div>
+ <div class="clfoot"><div class="clhex"><span id="cllv">${lv-anim}</span></div>${clReady()?`<button type="button" class="btn" id="clall">Riscatta tutto (${clReady()})</button>`:'<p class="note">Evolvi carte e oggetti o trova carte nuove per salire di livello.</p>'}</div></div>`}
+function openCL(anim=0){return new Promise(res=>{const ov=$('pkov');ov.innerHTML=clTrack(anim);ov.classList.add('on');ov.onclick=ov.onpointerdown=ov.onpointerup=null;
+ const p=$('clpath');const rs=[...ov.querySelectorAll('.clrow.ready')],ls=[...ov.querySelectorAll('.clrow.lock')],rd=rs.length?rs[rs.length-1]:ls[ls.length-1];if(rd)p.scrollTop=Math.max(0,rd.offsetTop-p.clientHeight*.55);
+ const close=()=>{ov.classList.remove('on');ov.innerHTML='';if($('v-team').classList.contains('on'))renderTeam();res()};
+ $('clx').onclick=close;
+ ov.querySelectorAll('.clnode:not([disabled])').forEach(b=>b.onclick=async()=>{await clClaimUpTo(+b.dataset.m);openCL().then(res)});
+ if($('clall'))$('clall').onclick=async()=>{await clClaimUpTo(Math.floor(clLevel()/CL_STEP));openCL().then(res)};
+ if(anim){const orb=document.createElement('div');orb.className='clorb';orb.textContent='+'+anim;ov.appendChild(orb);
+  setTimeout(()=>{let v=clLevel()-anim;const t=setInterval(()=>{v++;if($('cllv'))$('cllv').textContent=v;if(v>=clLevel())clearInterval(t)},Math.max(40,500/anim))},900)}})}
+async function clClaimUpTo(m){for(let k=clS().got+1;k<=m;k++)await clClaim(k);$('pkov').classList.add('on')}
+function clGain(n){if(!n)return Promise.resolve();clPts(n);save();return openCL(n)}
+function clBanner(){const lv=clLevel(),nx=(Math.floor(lv/CL_STEP)+1)*CL_STEP,r=clReady();return`<button type="button" class="clban" id="clban"><span class="clhex sm"><span>${lv}</span></span><span><b>Livello Collezione</b><small>${r?`${r} premi da riscattare!`:`Prossimo premio al livello ${nx}: ${esc(clReward(Math.floor(lv/CL_STEP)+1).t)}`}</small></span><i>›</i>${r?'<em class="cldot2"></em>':''}</button>`}
+{const _rt=renderTeam;renderTeam=function(){_rt();$('team').insertAdjacentHTML('afterbegin',clBanner());$('clban').onclick=()=>openCL()}}
