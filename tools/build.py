@@ -3,11 +3,11 @@ Uso:  python tools/build.py          -> docs/index.html
       python tools/build.py --test   -> build/test.html con gli agganci per i test automatici"""
 import json,os,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));S=lambda f:open(os.path.join(ROOT,'src',f),encoding='utf-8').read()
-html=S('head.html')+S('game.js')+'\n'+S('cards.js')+'\n'+S('evo.js')+'\n'+S('gems.js')+S('icons.js')+'\n'+S('battle.js')+'\n</script>\n</body>\n</html>\n'
+html=S('head.html')+S('game.js')+'\n'+S('cards.js')+'\n'+S('evo.js')+'\n'+S('diamonds.js')+'\n'+S('gems.js')+S('icons.js')+'\n'+S('battle.js')+'\n</script>\n</body>\n</html>\n'
 html=html.replace('/*ASSETS*/{}',json.dumps(json.loads(S('assets.json')))).replace('/*CURVES*/{}',json.dumps(json.loads(S('curves.json'))))
 if '--test' in sys.argv:
     hooks="""show('home');
-window.__g=()=>({grid,foes,team,wave,busy,moves,stage,S});window.__start=startStage;window.__boss=()=>{wave=1;loadWave()};window.__finish=finish;window.__idx=id=>STAGES.findIndex(s=>s.id===id);window.__skill=i=>useSkill(TEAM[i]);window.__play=ch=>resolve(ch.map(p=>[p[0],p[1]]));
+window.__g=()=>({grid,foes,team,wave,busy,moves,stage,S});window.__start=startStage;window.__boss=()=>{wave=1;loadWave()};window.__finish=finish;window.__idx=id=>STAGES.findIndex(s=>s.id===id);window.__skill=i=>useSkill(TEAM[i]);window.__defeat=()=>defeat();window.__play=ch=>resolve(ch.map(p=>[p[0],p[1]]));
 window.__best=()=>{let best=[],bs=-1;const sc=c=>c.length+(c.some(p=>G(p).t==='s')?10:0)+(c.some(p=>G(p).t==='r')?3:0);
 const rec=()=>{if(validChain(chain)&&sc(chain)>bs){bs=sc(chain);best=chain.slice()}if(chain.length>=6)return;const L=chain[chain.length-1];for(const q of nb(...L)){if(canAdd(q)){chain.push(q);rec();chain.pop()}}};
 for(const[c,r]of CELLS){const g=grid[c][r];if(!g||g.t==='x'||g.lk>0)continue;chain=[[c,r]];rec()}chain=[];return best.map(p=>[p[0],p[1],G(p).t,G(p).k||G(p).el])};

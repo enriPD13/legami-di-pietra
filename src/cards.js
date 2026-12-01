@@ -70,12 +70,12 @@ function renderBuste(){const c=ensureC(),n=Date.now(),avail=Math.floor(c.pst/H12
  <div class="wplist">${wpOffers().map(o=>{const used=c.wpUsed[o.id],cost=WP_COST(Math.max(...o.cards.map(x=>x.r)));return`<button type="button" class="wp${used?' used':''}" data-w="${o.id}"${used?' disabled':''}><span class="wph"><b>${esc(o.who)}</b><span>${used?'scelta fatta':'♥'.repeat(cost)}</span></span><span class="wpc">${o.cards.map(x=>cardFace(x,{small:1})).join('')}</span></button>`}).join('')}</div>
  <h3 class="sub">Missioni giornaliere <span class="note">${done}/5</span></h3>
  <ul class="dm">${MISS.map(([k,t])=>`<li class="${c.dm.done[k]?'ok':''}">${c.dm.done[k]?'✔':'○'} ${t}</li>`).join('')}</ul>
- <button type="button" class="btn2" id="dmClaim"${done>=3&&!c.dm.claimed?'':' disabled'}>${c.dm.claimed?'Ricompensa ritirata · torna domani':'Completane 3: ricevi 4 ⏳ Clessidre'}</button>`;
+ <button type="button" class="btn2" id="dmClaim"${done>=3&&!c.dm.claimed?'':' disabled'}>${c.dm.claimed?'Ricompensa ritirata · torna domani':'Completane 3: ricevi 4 ⏳ Clessidre e '+DIA_GAIN.daily+' 💎'}</button>`;
  $('buste').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{packSel=+b.dataset.i;renderBuste()});
  $('openPk').onclick=()=>openPack(packSel);if($('useHg'))$('useHg').onclick=()=>useHourglass('pack');
  $('ptsX').onclick=ptsExchange;$('rates').onclick=showRates;
  $('buste').querySelectorAll('.wp:not(.used)').forEach(b=>b.onclick=()=>wonderPick(b.dataset.w));
- $('dmClaim').onclick=()=>{c.dm.claimed=1;c.hg+=4;save();toast('+4 Clessidre busta');renderBuste()};
+ $('dmClaim').onclick=()=>{c.dm.claimed=1;c.hg+=4;addDia(DIA_GAIN.daily);save();toast('+4 Clessidre busta · +'+DIA_GAIN.daily+' 💎');renderBuste()};
  clearInterval(bTimer);bTimer=setInterval(()=>{if(!$('v-summon').classList.contains('on')){clearInterval(bTimer);return}const c2=ensureC();if(Math.floor(c2.pst/H12)!==avail||Math.floor(c2.wst/H12)!==wh){renderBuste();return}
   if($('bt1'))$('bt1').textContent=fmtT(H12-(c2.pst%H12));if($('bt2'))$('bt2').textContent=fmtT(H12-(c2.wst%H12))},1000)}
 function useHourglass(kind){const c=ensureC(),isP=kind==='pack',have=isP?c.hg:c.whg,need=Math.ceil((H12-((isP?c.pst:c.wst)%H12))/H1),use=Math.min(have,need);

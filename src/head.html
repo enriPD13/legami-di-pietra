@@ -478,11 +478,27 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 .tsum-sk,.tsum-bn{margin-top:8px}.tsum-sk>b,.tsum-bn>b{display:block;font-size:13px;color:#ffe08a;margin-bottom:4px}
 .tsk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px solid #ffffff10}.tsk .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--c);color:#1a1030;font:900 12px/20px Nunito;text-align:center}.tsk b{display:block;font-size:12.5px}.tsk small{display:block;font-size:11.5px;color:var(--mute);line-height:1.3}
 .tsum-bn ul{margin:0;padding-left:18px;font-size:12px;line-height:1.45}
+
+/* ===== diamanti ===== */
+.cur{display:flex;gap:6px}.dgem{color:#bfe9ff;border-color:#6ad0ff66}
+.dia{display:inline-block;width:15px;height:15px;background:linear-gradient(135deg,#e8fbff,#6ad0ff 45%,#2a6bd8);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);filter:drop-shadow(0 0 2px #6ad0ff)}
+.dshop{grid-column:1/-1;width:100%}.dshop .dhead{display:flex;gap:12px;align-items:center;background:#0a1a3a99;border:1px solid #6ad0ff55;border-radius:14px;padding:10px}
+.dbig{flex:none;display:flex;align-items:center;gap:6px;font:900 26px Cinzel,serif;color:#bfe9ff}.dbig .dia{width:24px;height:24px}.dshop .dhead .note{margin:0;font-size:11.5px}
+.chests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chest,.off,.dl{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:14px;border:1px solid #e8b85a55;background:#1a1130;color:#fff;font:inherit;cursor:pointer;text-align:center}
+.chest[disabled],.off[disabled],.dl[disabled]{opacity:.5}
+.chest .cimg{width:72px;height:58px;border-radius:10px;margin-bottom:4px;background:linear-gradient(#0000 40%,#0004),linear-gradient(90deg,#0000 46%,#ffd36a 46% 54%,#0000 54%),linear-gradient(#cfd6e4,#7d8799);box-shadow:inset 0 -6px 0 #0003,0 0 0 2px #fff4}
+.chest.obs .cimg{background:linear-gradient(#0000 40%,#0006),linear-gradient(90deg,#0000 46%,#c08aff 46% 54%,#0000 54%),linear-gradient(#5a3a8a,#1a0f30);box-shadow:0 0 14px #b06aff88,0 0 0 2px #b06aff88}
+.chest b,.off b,.dl b{font-size:13px;line-height:1.2}.chest small,.off small,.dl small{font-size:11px;color:var(--mute);line-height:1.25}
+.chest em,.off em,.dl em{font-style:normal;font-weight:900;color:#bfe9ff;margin-top:4px;background:#0006;border-radius:10px;padding:2px 10px;font-size:12px}
+.chest.silver em{color:#ffe08a}
+.offs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.off .itl{width:70%;margin:0 auto 4px}
+.dlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dl.info{cursor:default;border-style:dashed}
 </style>
 </head>
 <body>
 <div class="app">
-<header><h1 id="ttl">Valle delle Lucciole</h1><span class="gold"><span class="coin"></span><span id="goldv">0</span></span></header>
+<header><h1 id="ttl">Valle delle Lucciole</h1><span class="cur"><span class="gold"><span class="coin"></span><span id="goldv">0</span></span><span class="gold dgem"><i class="dia"></i><span id="diav">0</span></span></span></header>
 
 <section id="v-home" class="on"><h2 class="logo">Legami di Pietra</h2><p>Le Pietre Spirituali sono andate in frantumi. Quattro eroine partono dalla Valle delle Lucciole per riunirle.</p><button class="btn" id="play" type="button">Gioca</button><p class="note" style="margin-top:14px">titolo provvisorio</p></section>
 
@@ -514,7 +530,7 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 <section id="v-squad"><div id="squad"></div></section>
 <section id="v-summon"><div id="buste"></div></section>
 
-<section id="v-shop"><div class="banner"><h2>Bottega</h2></div><div class="tabs"><button type="button" data-t="buy" aria-pressed="true">Negozio</button><button type="button" data-t="inv" aria-pressed="false">Inventario</button></div><div class="items" id="shop"></div></section>
+<section id="v-shop"><div class="banner"><h2>Bottega</h2></div><div class="tabs"><button type="button" data-t="buy" aria-pressed="true">Negozio</button><button type="button" data-t="inv" aria-pressed="false">Inventario</button><button type="button" data-t="dia" aria-pressed="false">💎 Diamanti</button></div><div class="items" id="shop"></div></section>
 
 <nav id="nav" class="hide"><button data-v="lobby" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Principale</span></button><button data-v="map" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v16M15 5v16" stroke="currentColor" stroke-width="2"/></svg><span>Mappa</span></button><button data-v="squad" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><circle cx="16" cy="8" r="3.2" fill="currentColor" opacity=".7"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6zM12 20c0-3 2-6 6-6s4 2 4 6z" fill="currentColor"/></svg><span>Squadra</span></button><button data-v="team" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" fill="currentColor" opacity=".6"/></svg><span>Carte</span></button><button data-v="summon" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l2.5 8L12 20l-2.5-8z" fill="currentColor"/></svg><span>Buste</span></button><button data-v="shop" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="currentColor"/><path d="M8 8a4 4 0 018 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Negozio</span></button></nav>
 </div>
