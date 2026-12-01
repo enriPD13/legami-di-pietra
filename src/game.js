@@ -447,10 +447,11 @@ const unlocked=i=>i===0||(STAGES[i].world?STAGES[i].wi===0:false)||(S.stars[STAG
 let selStage=0,selCh=1;
 function renderMap(){
  const chs=Object.keys(CHAPTERS).map(Number),open=c=>unlocked(STAGES.findIndex(s=>s.ch===c));
- $('maptabs').innerHTML=chs.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===selCh}"${open(c)?'':' disabled'}>Cap. ${c}${open(c)?'':' · chiuso'}</button>`).join('');
- $('maptabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.c==='P'){selCh='P';renderMap();return}selCh=+b.dataset.c;const f=STAGES.findIndex((s,i)=>s.ch===selCh&&unlocked(i)&&!S.stars[s.id]);selStage=f>=0?f:STAGES.findIndex(s=>s.ch===selCh);renderMap()});
+ {const i=chs.indexOf(selCh),pv=chs[i-1],nx=chs[i+1],nxo=nx!==undefined&&open(nx),lastOpen=chs.filter(open).length;
+  $('maptabs').innerHTML=`<button type="button" class="chn" data-c="${pv}"${pv===undefined?' disabled':''} aria-label="Capitolo precedente">‹</button><span class="chl"><b>Capitolo ${selCh}</b><small>${lastOpen} su ${chs.length} aperti</small></span><button type="button" class="chn" data-c="${nx}"${nxo?'':' disabled'} aria-label="Capitolo successivo">${nx!==undefined&&!nxo?'🔒':'›'}</button>`}
+ $('maptabs').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{selCh=+b.dataset.c;const f=STAGES.findIndex((s,i)=>s.ch===selCh&&unlocked(i)&&!S.stars[s.id]);selStage=f>=0?f:STAGES.findIndex(s=>s.ch===selCh);renderMap()});
  if(selCh==='P')selCh=1;
- $('ttl').textContent=CHAPTERS[selCh].n;{const tb=$('maptabs').querySelector('[aria-pressed=true]');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
+ $('ttl').textContent=CHAPTERS[selCh].n;
  $('map').innerHTML='<div class="mapin" id="mapin" style="background-image:url(img/'+(CHAPTERS[selCh].map||'bg_map')+'.jpg)">'+STAGES.map((s,i)=>{if(s.ch!==selCh)return'';const st=S.stars[s.id]||0,lk=!unlocked(i),nx=!lk&&!st;return`<button type="button" class="node${s.boss?' boss':''}${lk?' lock':''}${nx?' next':''}${i===selStage?' sel':''}" style="left:${s.at[0]}%;top:${s.at[1]}%" data-i="${i}" aria-label="Livello ${s.id} ${esc(s.n)}${lk?' bloccato':''}">${s.boss?'♛':s.id}<span class="nstars">${st?'★'.repeat(st)+'☆'.repeat(3-st):''}</span></button>`}).join('')+'</div>';
  $('map').querySelectorAll('.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlocked(i)){toast('Completa prima il livello precedente');return}selStage=i;renderMap();openSheet()});
  renderSheet();requestAnimationFrame(()=>{const m=$('map'),n=m.querySelector('.node.sel')||m.querySelector('.node.next');if(n)m.scrollLeft=n.offsetLeft-m.clientWidth/2})}
