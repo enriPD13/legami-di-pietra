@@ -467,6 +467,9 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 .modal.itemd .iabl span small{display:block;font-size:10px;font-weight:800}.modal.itemd .iabl span.on{background:color-mix(in srgb,var(--q) 30%,#0000);color:#ffe37a}
 .modal.itemd .evbar{margin:10px 0 4px}.modal.itemd .wide{margin:4px 0}.btn2.sm2{min-height:38px;font-size:13px;padding:4px 10px}
 .modal.itemd .inote{margin:6px 0 0;font-size:11.5px}.modal.itemd .note{margin:6px 0 0}
+
+/* personaggi scontornati nei dialoghi: nessun riquadro, si vede lo sfondo */
+.pt.cut{background-color:transparent!important;background-position:center bottom!important;background-size:contain!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0;width:130px;height:150px;margin-top:-70px;filter:drop-shadow(0 4px 6px #000a)}
 </style>
 </head>
 <body>
@@ -680,7 +683,7 @@ Object.entries(EN).forEach(([k,f])=>{if(!IMG[f.img]){IMG[f.img]=new Image();IMG[
 function spriteOf(f){const b=IMG[f.img];return b&&b.complete&&b.naturalWidth?b:null}
 /* storia: dialoghi prima e dopo ogni livello (mostrati la prima volta, rivedibili dalla scheda del livello) */
 const SPK={brace:{n:'Brace',img:'pt_brace',side:'l'},aurea:{n:'Aurea',img:'pt_aurea',side:'l'},silvana:{n:'Silvana',img:'pt_silvana',side:'l'},nerea:{n:'Nerea',img:'pt_nerea',side:'l'},
- lumen:{n:'Gufo Lumen',img:'pt_lumen',side:'r'},coll:{n:'???',img:'pt_collezionista',side:'r'},coll2:{n:'Il Collezionista',img:'pt_collezionista',side:'r'},gnocco:{n:'Gnocco',img:'pt_gnocco',side:'r'},
+ lumen:{n:'Gufo Lumen',img:'pt_lumen',cut:1,side:'r'},coll:{n:'???',img:'pt_collezionista',cut:1,side:'r'},coll2:{n:'Il Collezionista',img:'pt_collezionista',cut:1,side:'r'},gnocco:{n:'Gnocco',img:'pt_gnocco',cut:1,side:'r'},
  treant:{n:'Treant antico',ill:'treant',side:'r'},drago:{n:'Drago elementale',ill:'dragon',side:'r'},treantC:{n:'Treant di cristallo',ill:'treant',hue:150,sat:1.6,side:'r'},
  goblin:{n:'Goblin silvano',ill:'goblin',side:'r'},goblinF:{n:'Goblin delle ceneri',ill:'goblin',hue:-95,sat:1.1,side:'r'},goblinS:{n:'Goblin del cielo',ill:'goblin',hue:110,sat:1.2,side:'r'},
  orc:{n:'Orco guerriero',ill:'orc',side:'r'},orc2:{n:'Orco berserker',ill:'orc2',side:'r'},orcS:{n:'Orco delle tempeste',ill:'orc2',hue:120,sat:1.2,side:'r'}};
@@ -827,7 +830,7 @@ const WSTORY={
 const chInfo=ch=>CHAPTERS[ch]||WCH[ch];
 Object.keys(WCH).forEach(k=>{const w=WCH[k];w.mob.forEach((n,i)=>EN[k+'_'+i]={n,img:k+'_'+i,col:'#ffd27a',elite:i>=2?1:0});EN[k+'_b']={n:w.boss,img:k+'_b',col:'#ff8a5a',boss:1};[0,1,2,3,'b'].forEach(j=>{const key=k+'_'+j;if(!IMG[key]){IMG[key]=new Image();IMG[key].src='img/spr_'+key+'.webp'}})});
 /* i mondi diventano i capitoli 4-11, in ordine di difficoltà crescente */
-Object.assign(SPK,{eco:{n:'Eco del Collezionista',img:'pt_collezionista',side:'r'}});
+Object.assign(SPK,{eco:{n:'Eco del Collezionista',img:'pt_collezionista',cut:1,side:'r'}});
 const CH_ORDER=['roma','egitto','grecia','sengoku','anime','heroes','neon','orbit'];
 const CH_STAGES={
  roma:[['Via Appia','La strada lastricata entra in città tra cipressi e tombe di marmo. Qualcuno ha spostato le pietre miliari.'],['Acquedotto','Gli archi portano acqua a tutta Roma. Oggi portano anche fango e strani rumori.'],['Foro','Il cuore della città: mercanti, senatori e un gladiatore che chiede ai passanti di sfidarlo.'],['Terme di Caracalla','Vapore ovunque. Le vasche bollono più del solito e il fango cammina da solo.'],['Sotterranei','Sotto l\'arena ci sono gabbie, montacarichi e cancelli che si chiudono alle spalle.'],['Colosseo','Cinquantamila spettatori e un solo duello che conta. Il Centurione d\'Ombra aspetta al centro.']],
@@ -1035,7 +1038,7 @@ $('play').onclick=()=>show('lobby');
 /* dialoghi */
 const OWL='<svg viewBox="0 0 80 80"><ellipse cx="40" cy="48" rx="24" ry="26" fill="#8a6a4a"/><ellipse cx="40" cy="54" rx="15" ry="17" fill="#e8d3a0"/><path d="M18 30l6-14 10 10M62 30l-6-14-10 10" fill="#8a6a4a"/><circle cx="30" cy="36" r="10" fill="#fff"/><circle cx="50" cy="36" r="10" fill="#fff"/><circle cx="30" cy="37" r="5" fill="#1a1030"/><circle cx="50" cy="37" r="5" fill="#1a1030"/><path d="M24 27h12M44 27h12" stroke="#4a3a2a" stroke-width="3"/><path d="M37 44l3 6 3-6z" fill="#e8a03a"/><path d="M28 60q-4 6 0 10M52 60q4 6 0 10" stroke="#6a4a2a" stroke-width="2" fill="none"/><circle cx="54" cy="37" r="11" fill="none" stroke="#e8b85a" stroke-width="2"/></svg>';
 const HOOD='<svg viewBox="0 0 80 80"><path d="M40 6C22 6 12 24 12 44v30h56V44C68 24 58 6 40 6z" fill="#2a1a3a"/><path d="M40 14c-11 0-18 12-18 26 0 10 6 16 18 16s18-6 18-16c0-14-7-26-18-26z" fill="#0a0612"/><ellipse cx="33" cy="38" rx="4" ry="2" fill="#c86bff"/><ellipse cx="47" cy="38" rx="4" ry="2" fill="#c86bff"/><path d="M26 66l14-8 14 8" stroke="#e8b85a" stroke-width="2" fill="none"/><circle cx="40" cy="62" r="4" fill="#7de3ff"/></svg>';
-function portrait(k){const s=SPK[k];if(s.img)return`<div class="pt ill" style="background-image:url(img/${s.img}.jpg)"></div>`;if(s.hero)return`<div class="pt" style="background-image:url(${A[s.hero]})"></div>`;if(s.ill)return`<div class="pt ill" style="background-image:url(img/ill_${s.ill}.jpg)${s.hue!=null?`;filter:hue-rotate(${s.hue}deg) saturate(${s.sat})`:''}"></div>`;return`<div class="pt svg">${s.svg==='owl'?OWL:HOOD}</div>`}
+function portrait(k){const s=SPK[k];if(s.cut)return`<div class="pt cut" style="background-image:url(img/${s.img}.png)"></div>`;if(s.img)return`<div class="pt ill" style="background-image:url(img/${s.img}.jpg)"></div>`;if(s.hero)return`<div class="pt" style="background-image:url(${A[s.hero]})"></div>`;if(s.ill)return`<div class="pt ill" style="background-image:url(img/ill_${s.ill}.jpg)${s.hue!=null?`;filter:hue-rotate(${s.hue}deg) saturate(${s.sat})`:''}"></div>`;return`<div class="pt svg">${s.svg==='owl'?OWL:HOOD}</div>`}
 function playDialog(lines){return new Promise(res=>{let i=0;const d=$('dlg');
  const step=()=>{if(i>=lines.length){d.classList.remove('on');d.innerHTML='';res();return}const[k,tx]=lines[i++],s=SPK[k];
   d.innerHTML=`<div class="box ${s.side}">${portrait(k)}<div class="tx"><b>${esc(s.n)}</b><p>${esc(tx).replace(/«([^»]+)»/g,'<q class="cit">$1</q>')}</p><span class="nx">${i<lines.length?'Tocca per continuare ▸':'Tocca per chiudere'}</span></div><button type="button" class="skip">Salta</button></div>`;

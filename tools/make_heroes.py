@@ -27,7 +27,8 @@ def cut(im):
         s=ndimage.sum(al,lab2,range(1,n2+1));al=np.isin(lab2,[i+1 for i,v in enumerate(s) if v>max(s)*.01])
     A=Image.fromarray((al*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.7))
     r=im.convert('RGBA');r.putalpha(A);return r.crop(r.getbbox())
-for f in sorted(os.listdir(RAW)):
+if __name__!="__main__":RAW=None
+for f in (sorted(os.listdir(RAW)) if RAW else []):
     k,_,hid=f[:-4].partition('_')
     if len(sys.argv)>1 and hid not in sys.argv[1:]:continue
     im=Image.open(os.path.join(RAW,f))
