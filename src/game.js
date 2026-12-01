@@ -491,7 +491,7 @@ function teamSummary(){const us=S.team.map(id=>{const h=HERO[id];return{h,s:stat
  <div class="tsum-sk"><b>Abilità attive</b>${us.map((u,i)=>`<div class="tsk" style="--c:${EL[u.h.el].c}"><span class="n">${i+1}</span><span><b>${esc(u.h.name)} · ${esc(u.h.sk.n)}</b><small>${esc(u.h.sk.d)} Ricarica ${u.h.sk.cd} turni.</small></span></div>`).join('')}</div>
  <div class="tsum-bn"><b>Poteri e bonus</b>${bon.length?`<ul>${bon.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="note">Nessun bonus passivo: recluta personaggi con abilità passive o evolvi le carte.</p>'}</div></div>`}
 /* inventario raggruppato: esemplari uguali e liberi in una riga con il numero di copie */
-function invGroups(){const out=[],seen={};S.inv.forEach(x=>{const it=invItem(x.u),by=equippedBy(x.u);if(by){out.push({...it,k:1});return}const key=x.id+'.'+(x.s||0);if(seen[key]){seen[key].k++;return}seen[key]={...it,k:1};out.push(seen[key])});return out}
+function invGroups(){const out=[],seen={};S.inv.forEach(x=>{const it=invItem(x.u),by=equippedBy(x.u);if(by){out.push({...it,cnt:1});return}const key=x.id+'.'+(x.s||0);if(seen[key]){seen[key].cnt++;return}seen[key]={...it,cnt:1};out.push(seen[key])});return out}
 const itemArt=it=>ITEM_ART.has(it.id)?`<img class="iart" src="img/item_${it.id}.jpg" alt="">`:icon(it.k);
 $('play').onclick=()=>show('lobby');
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
