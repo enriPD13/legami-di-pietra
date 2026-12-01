@@ -164,7 +164,7 @@ const STAGES=[
 Object.entries(EN).forEach(([k,f])=>{if(!IMG[f.img]){IMG[f.img]=new Image();IMG[f.img].src='img/spr_'+f.img+'.webp'}});
 function spriteOf(f){const b=IMG[f.img];return b&&b.complete&&b.naturalWidth?b:null}
 /* storia: dialoghi prima e dopo ogni livello (mostrati la prima volta, rivedibili dalla scheda del livello) */
-const SPK={brace:{n:'Brace',img:'pt_brace',side:'l'},aurea:{n:'Aurea',img:'pt_aurea',side:'l'},silvana:{n:'Silvana',img:'pt_silvana',side:'l'},nerea:{n:'Nerea',img:'pt_nerea',side:'l'},
+const SPK={brace:{n:'Brace',img:'dlg_brace',cut:1,side:'l'},aurea:{n:'Aurea',img:'dlg_aurea',cut:1,side:'l'},silvana:{n:'Silvana',img:'dlg_silvana',cut:1,side:'l'},nerea:{n:'Nerea',img:'dlg_nerea',cut:1,side:'l'},
  lumen:{n:'Gufo Lumen',img:'pt_lumen',cut:1,side:'r'},coll:{n:'???',img:'pt_collezionista',cut:1,side:'r'},coll2:{n:'Il Collezionista',img:'pt_collezionista',cut:1,side:'r'},gnocco:{n:'Gnocco',img:'pt_gnocco',cut:1,side:'r'},
  treant:{n:'Treant antico',ill:'treant',side:'r'},drago:{n:'Drago elementale',ill:'dragon',side:'r'},treantC:{n:'Treant di cristallo',ill:'treant',hue:150,sat:1.6,side:'r'},
  goblin:{n:'Goblin silvano',ill:'goblin',side:'r'},goblinF:{n:'Goblin delle ceneri',ill:'goblin',hue:-95,sat:1.1,side:'r'},goblinS:{n:'Goblin del cielo',ill:'goblin',hue:110,sat:1.2,side:'r'},
@@ -407,7 +407,7 @@ const RSTORY={
  ix9:{meet:['11-3',[['ix9','Unità IX-9. Missione: proteggere il reattore. Stato: missione fallita al 63%.'],['brace','Ti aiutiamo noi.'],['ix9','Analisi: offerta accettata. Nota: Brace ha un tasso di collisioni sopra la media.']]],
   join:[['ix9','Reattore ripristinato. Missione completata. Nuova missione: nessuna.'],['nerea','Vieni con noi. Te ne diamo una.'],['ix9','Elaboro... Missione accettata: «accompagnare la squadra». Sottomissione: «capire le battute di Brace».'],['brace','Le mie battute sono facilissime!'],['ix9','Errore. Riprovo più tardi.']],
   wait:[['ix9','Calcolo compatibilità: insufficiente. Raccogliete più stelle e ricalcolerò.']]}};
-Object.assign(SPK,Object.fromEntries(HEROES.filter(h=>!h.start).map(h=>[h.id,{n:h.name,img:'pt_'+h.id,side:'r'}])));
+Object.assign(SPK,Object.fromEntries(HEROES.filter(h=>!h.start).map(h=>[h.id,{n:h.name,img:'dlg_'+h.id,cut:1,side:'r'}])));
 Object.entries(RSTORY).forEach(([id,r])=>{const st=STORY[r.meet[0]]=STORY[r.meet[0]]||{};st.pre=[...(st.pre||[]),...r.meet[1]]});
 const joinStage=h=>h.ch+'-6',chStars=ch=>[1,2,3,4,5].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
 
