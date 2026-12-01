@@ -17,7 +17,7 @@ const HEROES=[
    join = livello boss del capitolo; need = stelle minime nei livelli 1-5 del capitolo (più alta per i più rari) */
 HEROES.forEach(h=>{h.start=1});
 /* correzione di scala delle chibi in battaglia, perché abbiano tutte un'altezza simile */
-const HSZ={aurea:1.1,silvana:1.18,nerea:1.05,cesare:1.02,cleopatra:1.22,elena:1.12,tomoe:1.18,kaori:1.1,rancore:1.02,ix9:1.08};
+const HSZ={aurea:1.05,silvana:1.05,nerea:1.12,cesare:1.02,cleopatra:1.22,elena:1.12,tomoe:1.18,kaori:1.1,rancore:1.02,ix9:1.08};
 HEROES.push(
  {id:'bramante',name:'Sir Bramante',el:'light',cls:1,key:1,r:1,chibi:'bramanteChibi',card:'bramanteCard',ch:1,need:8,
   sk:{id:'guard',n:'Scudo d\'onore',d:'Per i prossimi 2 attacchi nemici la squadra subisce metà danni.',cd:4},
