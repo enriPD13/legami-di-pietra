@@ -7,6 +7,7 @@ from scipy import ndimage
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW=os.path.join(ROOT,'art-raw','heroes');OUT=os.path.join(ROOT,'docs','img')
 # riquadro del viso per il ritratto: (cx,cy,larghezza) in frazioni della carta
+HFLIP={'bramante','rancore'}
 FACE={'bramante':(.50,.24,.62),'cesare':(.48,.22,.62),'cleopatra':(.50,.15,.48),'elena':(.52,.15,.5),
 'tomoe':(.46,.17,.46),'kaori':(.55,.15,.46),'rancore':(.50,.12,.45),'vipra':(.50,.15,.48),'ix9':(.46,.12,.44)}
 def cut(im):
@@ -38,6 +39,8 @@ for f in (sorted(os.listdir(RAW)) if RAW else []):
         x0=max(0,min(400-W,cx*400-W/2));y0=max(0,min(600-H,cy*600-H/2))
         c.crop((int(x0),int(y0),int(x0+W),int(y0+H))).resize((240,300),Image.LANCZOS).save(os.path.join(OUT,f'pt_{hid}.jpg'),quality=86)
     elif k=='chibi':
-        r=cut(im);s=240/max(r.size);r=r.resize((int(r.width*s),int(r.height*s)),Image.LANCZOS)
+        r=cut(im)
+        if hid in HFLIP:r=r.transpose(Image.FLIP_LEFT_RIGHT)  # in battaglia gli eroi guardano verso destra
+        s=240/max(r.size);r=r.resize((int(r.width*s),int(r.height*s)),Image.LANCZOS)
         r.save(os.path.join(OUT,f'hero_{hid}Chibi.png'),optimize=True)
     print(f)
