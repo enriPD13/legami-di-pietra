@@ -57,3 +57,7 @@
 101 mcp-claude-in-chrome-blob-1796124022515-gknrf5-f43c124c.png
 41 mcp-claude-in-chrome-blob-1796124154466-1hl9n5-f3beb7fb.png
 42 mcp-claude-in-chrome-blob-1796124154466-y0fjag-1adc97dd.png
+44 mcp-claude-in-chrome-blob-1796136497102-ocq78y-1d15d31f.png
+57 mcp-claude-in-chrome-blob-1796136497103-2w0jbo-2fbd3521.png
+58 mcp-claude-in-chrome-blob-1796136630186-o492yf-5665c38f.png
+84 x84.png
