@@ -434,9 +434,9 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 .itl.g1{--gc:#8d96a8}.itl.g2{--gc:#3fbf5c}.itl.g3{--gc:#2f8fff}.itl.g4{--gc:#9b55ff}.itl.g5{--gc:#ffb423}
 .itl.g5::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff0 35%,#fff8 50%,#fff0 65%);background-size:250% 100%;animation:shine 2.6s linear infinite;pointer-events:none}
 @keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
-.itl-in{position:absolute;inset:5%;display:grid;place-items:center}
+.itl-in{position:absolute;inset:4px;display:flex;align-items:center;justify-content:center}
 .itl-in svg{width:88%;height:88%;filter:drop-shadow(0 3px 2px #0009)}
-.itl-in img{width:100%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 2px 6px #0008}
+.itl-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:6px;box-shadow:0 2px 6px #0008}
 .itl-st{position:absolute;left:4px;top:2px;font:900 11px Nunito;color:#ffe37a;text-shadow:0 1px 0 #000,0 0 3px #000;letter-spacing:-1px}
 .itl-who{position:absolute;left:0;right:0;bottom:0;font:900 9px Nunito;color:#fff;background:#0009;text-align:center;line-height:13px}
 .itl.miss{background:#241a3a;border:2px dashed #ffffff22;box-shadow:none}.itl.miss .itl-in{opacity:.18;filter:brightness(0) invert(1)}
