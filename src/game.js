@@ -79,7 +79,7 @@ const VER={h:{r:5,n:'Illustrazione',b:1,v:1,fx:''},x:{r:7,n:'Immersiva',b:1.1,v:
 const hver=h=>(S.heroes[h.id]&&S.heroes[h.id].ver)||'h';
 const evCls=n=>Array.from({length:n},(_,i)=>' e'+(i+1)).join('')+(n?' ev'+n:'');
 const ISTAR=[1,1.3,1.7,2.2];
-const TEAM_POS=['Retro sinistra','Retro destra','Fronte sinistra','Fronte destra'];
+const TEAM_POS=['1° · in alto a sinistra','2° · in alto a destra','3° · in basso a sinistra','4° · in basso a destra'];
 /* evoluzione: ogni grado usa la fascia di curve originale successiva (card_atk/card_hp) */
 const KEYS={1:1,2:51,3:101,4:201,5:301,6:401},EVO_COST={1:3000,2:8000,3:20000,4:60000,5:150000},RNAME={1:'Bronzo',2:'Argento',3:'Oro',4:'Prismatica',5:'Mitica',6:'Leggendaria'},RMAX=6;
 [[301,1.45,1.3],[401,2.1,1.6]].forEach(([k,f,fe])=>{const b=CURVES[201];CURVES[k]={atk:b.atk.map(v=>Math.round(v*f)),hp:b.hp.map(v=>Math.round(v*f)),exp:b.exp.map(v=>Math.round(v*fe))}});
@@ -487,7 +487,7 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
  const eqList=sqEq===null?'':`<div class="eqpick"><div class="eqh"><b>Slot ${sqEq+1}: scegli un oggetto</b><button type="button" class="btn2 sm" data-act="eqclose">Chiudi</button></div>${st.eq[sqEq]?`<button type="button" class="btn2 wide" data-act="unequip">Togli l'oggetto dallo slot</button>`:''}
   ${S.inv.length?`<div class="igrid">${S.inv.map(x=>invItem(x.u)).sort((p,q)=>(q.cls===h.cls||q.cls===0)-(p.cls===h.cls||p.cls===0)||q.g-p.g||(q.s||0)-(p.s||0)||q.atk+q.hp/30-(p.atk+p.hp/30)).map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5,cur=st.eq[sqEq]===it.u;
   return`<button type="button" class="icell${cur?' cur':''}${m<1?' half':''}" data-act="equip" data-u="${it.u}"${cur?' disabled':''}>${itemTile(it.id,{u:it.u,who:by?by.name.split(' ').pop():''})}<small>${esc(it.n)}</small><em>${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?' ½':''}</em></button>`}).join('')}</div>`:'<p class="note">Inventario vuoto: compra qualcosa in Negozio o vinci un livello.</p>'}</div>`;
- $('squad').innerHTML=`<h3 class="sub">Formazione</h3><p class="note">Tocca una posizione, poi un personaggio per metterlo lì. Retro e fronte cambiano solo il punto in cui compaiono in battaglia. Puoi ripetere lo stesso colore: ogni gemma di quel colore fa attaccare tutti i personaggi di quel colore.</p>
+ $('squad').innerHTML=`<h3 class="sub">Formazione</h3><p class="note">Tocca una posizione, poi un personaggio per metterlo lì. L'ordine conta: attacca per primo chi è in alto a sinistra, poi in alto a destra, in basso a sinistra e infine in basso a destra. Puoi ripetere lo stesso colore: ogni gemma di quel colore fa attaccare tutti i personaggi di quel colore.</p>
  <div class="form">${[0,1,2,3].map(slot).join('')}</div>
  ${miss.length?`<p class="note warn">Nessun personaggio di ${miss.map(e=>EL[e].n).join(', ')}: le gemme di quel colore attaccano a metà potenza.</p>`:''}
  ${sqSlot!==null?`<p class="note hint2">Scegli chi mettere in <b>${TEAM_POS[sqSlot]}</b> <button type="button" class="btn2 sm" data-act="cancel">Annulla</button></p>`:''}

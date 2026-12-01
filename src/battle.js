@@ -139,9 +139,10 @@ async function resolveMove(ch){busy=true;moves++;const counts={};let heal=0,maxC
  const supers=(maxCombo>=3?1:0)+(maxCombo>=5?1:0);
  for(let i=0;i<supers;i++){await sleep(200);const cands=CELLS.filter(([c,r])=>grid[c][r].t!=='s'),q=cands[Math.random()*cands.length|0];Object.assign(G(q),{t:'s',k:SKS[Math.random()*4|0],sup:1});G(q).y=cy(...q);burst(cx(q[0]),cy(...q),'#ffe27a',30,6);float(cx(q[0]),cy(...q)-20,'Blocco Super!','#ffe27a',1)}
  const bonus=maxCombo>0?COMBO_BONUS[Math.min(maxCombo,10)-1]:0;
- for(const el of ELS){const n=counts[el];if(!n)continue;if(!curTarget())break;
-  let us=TEAM.filter(u=>u.el===el);if(!us.length)us=[{atk:Math.round(TEAM.reduce((a,u)=>a+u.atk,0)/TEAM.length*.5),pos:[150,330]}];
-  for(const u of us){const f=curTarget();if(!f)break;u.lunge=1;await sleep(200);
+ /* ordine d'attacco = formazione: retro sinistra, retro destra, fronte sinistra, fronte destra;
+    poi i colori senza personaggi in squadra attaccano a metà potenza */
+ const avg=Math.round(TEAM.reduce((a,u)=>a+u.atk,0)/TEAM.length*.5),order=[...TEAM.filter(u=>counts[u.el]),...ELS.filter(el=>counts[el]&&!TEAM.some(u=>u.el===el)).map(el=>({el,atk:avg,pos:[150,330]}))];
+ {for(const u of order){const el=u.el,n=counts[el];const f=curTarget();if(!f)break;u.lunge=1;await sleep(200);
    let a=u.atk;if(u.ps==='lowhp'&&team.hp<team.max*.3)a*=1.5;if(u.ps==='firstcrit'&&!u.fc){a*=2;u.fc=1;float(f.x,f.y-f.h-40,'Colpo critico!','#ffe27a')}
    const d=dmgVs(f,a*n*(1+bonus),el);hitFoe(f,d,el,n>=6||f.weak===el);if(f.weak===el)float(f.x,f.y-f.h-20,'Debolezza!','#fff');
    if(u.ps==='multi'&&!f.dead){await sleep(140);hitFoe(f,dmgVs(f,a*n*(1+bonus)*.4,el),el)}
