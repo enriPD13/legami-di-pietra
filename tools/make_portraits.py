@@ -3,7 +3,7 @@ P: id -> (file carta, centro x, alto, larghezza) in frazioni della carta."""
 import os
 from PIL import Image,ImageFilter
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));IMG=os.path.join(ROOT,'docs','img')
-P={'brace':('warrior',.5,.09,.46),'aurea':('rogue',.56,.11,.46),'silvana':('archer',.5,.1,.46),'nerea':('mage',.53,.03,.5),
+P={'brace':('warrior',.47,.07,.38),'aurea':('rogue',.6,.06,.55),'silvana':('archer',.53,.05,.55),'nerea':('mage',.53,.03,.5),
 'bramante':('bramante',.5,.07,.58),'cesare':('cesare',.55,.03,.58),'cleopatra':('cleopatra',.4,.02,.55),'elena':('elena',.47,.1,.55),
 'tomoe':('tomoe',.43,.06,.55),'kaori':('kaori',.4,.04,.55),'rancore':('rancore',.45,.04,.55),'vipra':('vipra',.38,.1,.55),'ix9':('ix9',.42,.01,.55)}
 for k,(f,cx,top,w) in P.items():

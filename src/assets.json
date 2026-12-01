@@ -3,8 +3,8 @@
  "archerChibi": "img/hero_archerChibi.png",
  "mageChibi": "img/hero_mageChibi.png",
  "warriorChibi": "img/hero_warriorChibi.png",
- "warriorCard": "img/hero_warriorCard.jpg",
- "rogueCard": "img/hero_rogueCard.jpg",
- "archerCard": "img/hero_archerCard.jpg",
+ "warriorCard": "img/hero_warriorCard.jpg?v=2",
+ "rogueCard": "img/hero_rogueCard.jpg?v=2",
+ "archerCard": "img/hero_archerCard.jpg?v=2",
  "mageCard": "img/hero_mageCard.jpg"
 }
