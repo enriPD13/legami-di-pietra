@@ -80,7 +80,7 @@ section{display:none;padding:0 12px 16px}section.on{display:block}
 #stage{position:relative;width:100%;aspect-ratio:480/860;border-radius:18px;overflow:hidden;border:2px solid #e8b85a88;box-shadow:0 0 0 4px #00000066,0 12px 40px #000a;touch-action:none}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #retire{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffffff55;background:#0008;color:#fff;font:800 13px Nunito;cursor:pointer;z-index:2}
-.over{position:fixed;inset:0;display:none;place-items:center;background:#0a0614e8;text-align:center;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.over{position:fixed;inset:0;display:none;place-items:center;background:#0a0614e8;text-align:center;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);z-index:35;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 #overIn{width:100%;max-width:420px;margin:auto}
 .over .rew li{padding-top:6px;padding-bottom:6px}
 .over .row2{position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(#0a061400,#0a0614 40%)}
@@ -497,6 +497,56 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 .chest.silver em{color:#ffe08a}
 .offs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.off .itl{width:70%;margin:0 auto 4px}
 .dlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dl.info{cursor:default;border-style:dashed}
+
+/* ---- pagina Squadra: vetrina dell'eroe con 8 slot (ispirata agli inventari dei giochi d'azione mobile) ---- */
+.gstage{--c:#e8b85a;position:relative;margin:-4px -2px 10px;padding:10px 8px 12px;border-radius:20px;overflow:hidden;
+ background:radial-gradient(120% 70% at 50% 42%,color-mix(in srgb,var(--c) 30%,#3a2a5c) 0%,#2a1d4f 45%,#160e2c 100%);border:1.5px solid #e8b85a88;box-shadow:inset 0 0 0 3px #0003,0 6px 18px #0007}
+.ghead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ghead>div{flex:1;min-width:0;text-align:center}.ghead b{display:block;font:900 20px Cinzel,serif;color:#fff;text-shadow:0 2px 0 #000a}.ghead small{color:#e9e3ffcc;font-size:11.5px}
+.glv{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#6fb6ff,#1f4fa8);border:2px solid #cfe6ff;font:900 16px Nunito;color:#fff;text-shadow:0 1px 0 #0008;box-shadow:0 2px 6px #0008}
+.gpos{flex:none;max-width:84px;font:800 10px/1.2 Nunito;color:#2a1a05;background:linear-gradient(#ffe7a8,#d99c32);padding:4px 7px;border-radius:10px;text-align:center}
+.gmain{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:6px;align-items:center}
+.gcol{display:flex;flex-direction:column;gap:7px}
+.gsl{position:relative;width:64px;padding:0;border:0;background:none;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:1px}
+.gsl .itl{width:60px;aspect-ratio:1;border-width:2px}.gsl small{font:800 9px Nunito;color:#e9e3ffcc;white-space:nowrap}
+.gsl-e{position:relative;width:60px;height:60px;display:grid;place-items:center;border-radius:11px;background:#0005;border:2px dashed #ffffff33}.gsl-e svg{width:40px;height:40px;opacity:.28;filter:grayscale(1)}
+.gsl-e em{position:absolute;right:4px;bottom:1px;font:900 18px Nunito;color:#8dffb0;font-style:normal}
+.gab{position:absolute;top:-3px;right:0;z-index:3;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;font:900 10px Nunito;font-style:normal;color:#2a1a05;background:#ffe27a;box-shadow:0 0 6px #ffe27a}.gab.p{background:#c89bff;box-shadow:0 0 6px #c89bff;color:#1a0e30}
+.gcen{position:relative;height:280px;display:flex;align-items:flex-end;justify-content:center}
+.gring{position:absolute;left:50%;bottom:10px;width:150px;height:46px;transform:translateX(-50%);border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 80%,#fff);box-shadow:0 0 18px var(--c),inset 0 0 14px var(--c);background:radial-gradient(color-mix(in srgb,var(--c) 45%,#0000),#0000 70%);animation:gring 3s ease-in-out infinite alternate}
+@keyframes gring{to{box-shadow:0 0 28px var(--c),inset 0 0 20px var(--c)}}
+.gchibi{position:relative;z-index:1;max-width:100%;max-height:235px;object-fit:contain;margin-bottom:22px;filter:drop-shadow(0 6px 6px #0009);cursor:pointer;animation:gbob 2.6s ease-in-out infinite}
+@keyframes gbob{50%{transform:translateY(-5px)}}
+.garr{position:absolute;top:44%;z-index:2;width:30px;height:46px;border-radius:12px;border:1.5px solid #e8b85a;background:linear-gradient(#5a3f9a,#2a1d4f);color:#ffe08a;font:900 26px/1 Nunito;cursor:pointer;box-shadow:0 3px 0 #0008}.garr.l{left:-2px}.garr.r{right:-2px}.garr:active{transform:translateY(2px)}
+.gdots{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px}.gdots i{width:8px;height:8px;border-radius:50%;background:#ffffff33;border:1px solid var(--c)}.gdots i.on{background:var(--c);box-shadow:0 0 6px var(--c)}
+.gstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gs{position:relative;display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:6px;padding:6px 10px;border-radius:12px;background:#0007;border:1px solid #ffffff22}
+.gs i{grid-row:1/3;font-style:normal;font-size:22px;text-align:center}.gs span{font:800 10px Nunito;color:#e9e3ffaa;text-transform:uppercase;letter-spacing:.5px}.gs b{font:900 19px Nunito;color:#fff}
+.gs em{position:absolute;right:8px;top:6px;font:800 10px Nunito;font-style:normal;color:#8dffb0}.gs.atk i{color:#ffcf7a}.gs.hp i{color:#ff6a7a}
+.gchips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:7px}.gchip{font:700 11px Nunito;color:#e9e3ff;background:#ffffff14;border:1px solid #ffffff22;border-radius:10px;padding:2px 8px}.gchip b{color:#ffe08a}
+.gabl{margin-top:8px}.gabl>div{margin-top:5px}.gabl summary{list-style:none;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;cursor:pointer}.gabl summary::-webkit-details-marker{display:none}
+.gab2{font:800 11px Nunito;padding:3px 8px;border-radius:10px;background:#ffe27a22;border:1px solid #ffe27a88;color:#ffe9a8}.gab2.p{background:#c89bff22;border-color:#c89bff88;color:#e2d0ff}.gab2.sk{background:#6fb6ff22;border-color:#6fb6ff88;color:#cfe6ff}.gabl summary em{font:700 10.5px Nunito;color:#ffffff88;font-style:normal}.gabl[open] summary em{display:none}
+.gak{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:6px 8px;border-radius:10px;background:#0006;border-left:3px solid #ffe27a}.gak.p,.gak.ps{border-left-color:#c89bff}.gak.sk{border-left-color:#6fb6ff}
+.gak>i{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;font-style:normal;font:900 12px Nunito;background:#ffe27a;color:#2a1a05}.gak.p>i,.gak.ps>i{background:#c89bff;color:#1a0e30}.gak.sk>i{background:#6fb6ff;color:#061a3a}
+.gak b{display:block;font:900 12.5px Nunito;color:#fff}.gak span{font-size:11.5px;line-height:1.3;color:#e9e3ffcc}.gak em{color:#ffffff88}
+.gtabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;margin:0 -2px 10px;border-radius:16px;background:linear-gradient(#3a2a6a,#1e1440);border:1.5px solid #e8b85a77;box-shadow:0 4px 10px #0007}
+.gtabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:12px;border:0;background:none;color:#e9e3ffaa;font:800 11px Nunito;cursor:pointer}.gtabs button i{font-style:normal;font-size:20px;filter:grayscale(.5)}
+.gtabs button[aria-pressed=true]{background:linear-gradient(#ffe7a8,#d99c32);color:#2a1a05;box-shadow:0 2px 0 #7a4a12}.gtabs button[aria-pressed=true] i{filter:none}
+.gtool{display:flex;align-items:center;gap:8px;margin-bottom:6px}.gtool b{flex:1;font:900 16px Cinzel,serif;text-align:center}.gtool span{font-size:11px;color:#e9e3ffaa}
+.gsort{border:0;border-radius:10px;padding:6px 10px;background:linear-gradient(#4a8aff,#2450b8);color:#fff;font:800 12px Nunito;cursor:pointer;box-shadow:0 2px 0 #0c2a6a}
+.gfil{display:flex;gap:4px;margin-bottom:8px;overflow-x:auto}.gfil button{flex:none;height:34px;min-width:34px;padding:0 6px;border-radius:9px;border:1px solid #ffffff22;background:#0005;color:#e9e3ff;font:800 11px Nunito;cursor:pointer}.gfil button svg{width:24px;height:24px}
+.gfil button[aria-pressed=true]{background:#e8b85a;border-color:#fff;color:#2a1a05}
+.ginv{background:linear-gradient(#2e5fb8,#1e3f86);padding:8px;border-radius:14px;border:2px solid #6fa0ff55}.ginv .icell small{color:#fff}
+.ginv .gab{top:-4px;right:-3px}.gup{position:absolute;left:-2px;bottom:22px;z-index:3;font:900 13px Nunito;font-style:normal;color:#4dff7a;text-shadow:0 0 3px #000,0 1px 0 #000}
+.ginv .icell .ccount{right:2px;top:auto;bottom:24px}
+.groster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.gro{position:relative;display:flex;flex-direction:column;padding:3px;border-radius:12px;border:2px solid var(--c);background:linear-gradient(color-mix(in srgb,var(--c) 40%,#2a1d4f),#1a1130);color:#fff;cursor:pointer;font:inherit;overflow:hidden;box-shadow:0 3px 0 #0008}
+.gro.sel{outline:3px solid #8dffb0;outline-offset:1px}
+.gro-i{display:block;aspect-ratio:1;border-radius:9px;background-size:cover;background-position:50% 12%}
+.gro b{font:900 11.5px Nunito;margin:3px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.gro-l{position:relative;display:block;height:15px;border-radius:8px;background:#0008;overflow:hidden}.gro-l em{position:absolute;inset:0 auto 0 0;background:linear-gradient(#7dff9a,#2fae4f)}.gro-l small{position:relative;display:block;font:900 9.5px/15px Nunito;text-align:center;text-shadow:0 1px 0 #000}
+.gro-t{position:absolute;right:5px;top:5px;font:900 10px Nunito;font-style:normal;background:#e8b85a;color:#2a1a05;padding:1px 5px;border-radius:7px}
+.gro.lock{filter:grayscale(1) brightness(.6);cursor:default}
+.ist em.up{color:#4dff7a;font-style:normal;font-size:11px}.ist em.dn{color:#ff7a7a;font-style:normal;font-size:11px}
 </style>
 </head>
 <body>
@@ -643,19 +693,21 @@ const ITEMS=[
  [41,1,0,0,280,2000,'Guanti di cuoio','gloves'],[42,1,0,0,320,2000,'Guanti di metallo','gloves'],[43,2,0,0,500,2000,"Collana dell'eroe",'necklace'],[44,3,0,0,700,2000,"Anello dell'eroe",'ring'],
  [45,3,3,18,0,10000,'Arco del guardiaboschi','bow'],[46,3,2,18,0,10000,'Bastone della tempesta','staff'],[47,3,1,18,0,10000,'Spada infernale','blade'],[48,3,4,18,0,10000,"Pugnale dell'agguato",'dagger'],
  [49,3,3,20,0,10000,'Arco del guardiano','bow'],[50,3,2,20,0,10000,'Cuore tribale','orb'],[51,3,1,20,0,10000,'Spada incantata','blade'],[52,3,4,20,0,10000,'Pugnale infinito','dagger'],
- [57,3,0,0,600,10000,'Calice demoniaco','necklace'],[58,2,0,0,450,10000,'Anello demoniaco','ring'],[59,3,0,0,700,10000,'Scudo demoniaco','shield'],[60,3,0,0,750,10000,'Corazza demoniaca','shield'],
+ [57,3,0,0,600,10000,'Calice demoniaco','necklace'],[58,2,0,0,450,10000,'Anello demoniaco','ring'],[59,3,0,0,700,10000,'Scudo demoniaco','shield'],[60,3,0,0,750,10000,'Corazza demoniaca','armor'],
  [61,3,1,25,0,10000,'Lancia demoniaca','blade'],[62,3,3,25,0,10000,'Arco demoniaco','bow'],[63,3,2,25,0,10000,'Sfera demoniaca','orb'],[64,3,4,25,0,10000,'Zanna demoniaca','dagger'],
  [80,3,3,32,0,12000,'Arco di ghiaccio','bow'],[81,3,4,32,0,12000,'Tirapugni di ghiaccio','gloves'],[82,3,2,32,0,12000,'Bastone di ghiaccio','staff'],[83,3,1,32,0,12000,'Spada di ghiaccio','blade'],
  [84,3,0,0,800,12000,'Collana di ghiaccio','necklace'],[85,3,0,0,950,12000,'Diadema di ghiaccio','helm'],
  [90,4,3,55,0,22000,'Arco del centurione','bow'],[91,4,4,55,0,22000,'Pugnale del faraone','dagger'],[92,4,2,55,0,22000,"Bastone dell'oracolo",'staff'],[93,4,1,55,0,22000,'Katana del ronin','blade'],
  [94,4,0,0,1500,22000,'Amuleto dello scarabeo','necklace'],[95,4,0,0,1700,22000,'Elmo oplitico','helm'],
  [96,5,3,90,0,40000,'Arco al plasma','bow'],[97,5,4,90,0,40000,'Lama monofilo','dagger'],[98,5,2,90,0,40000,'Sfera quantica','orb'],[99,5,1,90,0,40000,'Spada a energia','blade'],
- [100,5,0,0,2500,40000,'Nucleo di scudo','necklace'],[101,5,0,0,2900,40000,'Casco orbitale','helm']
+ [100,5,0,0,2500,40000,'Nucleo di scudo','necklace'],[101,5,0,0,2900,40000,'Casco orbitale','helm'],
+ [110,1,0,0,200,800,'Giubba imbottita','armor'],[111,1,0,0,320,1600,'Cotta di maglia','armor'],[112,2,0,0,480,4000,'Corazza di bronzo','armor'],[113,3,0,0,760,10000,'Armatura incantata','armor'],[114,4,0,0,1600,22000,'Lorica della legione','armor'],[115,5,0,0,2700,40000,'Esoscheletro','armor'],
+ [120,1,0,0,120,600,'Sandali di cuoio','boots'],[121,1,0,0,200,1400,'Stivali da viaggio','boots'],[122,2,0,0,380,3500,'Stivali rinforzati','boots'],[123,3,0,0,620,10000,'Stivali di vento','boots'],[124,4,0,0,1300,22000,'Calzari alati','boots'],[125,5,0,0,2300,40000,'Stivali gravitazionali','boots']
 ].map(([id,g,cls,atk,hp,price,n,k])=>({id,g,cls,atk,hp,price,n,k}));
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 /* oggetti con illustrazione (le altre arriveranno a blocchi) */
 const ITEM_ART=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,25,26,29,31,33,34,35,37,38,39,40,41,42,45,46,47,48,49,50,51,52,59,60,61,62,63,64,80,82,83,85,90,91,92,93,95,96,97,98,99,101]);
-const SHOP_BY_CH={1:[1,2,3,5,6,7,9,10,11,13,14,15,17,18,33,34,37,38,39,40,41,42],2:[4,8,12,16,20,19,35,58,45,46,47,48],3:[49,50,51,52,57,59,60,61,62,63,64],4:[80,81,82,83,84,85]};
+const SHOP_BY_CH={1:[1,2,3,5,6,7,9,10,11,13,14,15,17,18,33,34,37,38,39,40,41,42,110,111,120,121],2:[4,8,12,16,20,19,35,58,45,46,47,48,112,122],3:[49,50,51,52,57,59,60,61,62,63,64,113,123],4:[80,81,82,83,84,85]};
 /* gli oggetti di grado 4 e 5 non si comprano con l'oro: arrivano da forziere d'ossidiana e offerte in diamanti */
 const chDone=n=>(S.stars[n+'-6']||0)>0;
 const shopList=()=>Object.entries(SHOP_BY_CH).flatMap(([c,l])=>+c===1||chDone(+c-1)?l:[]);
@@ -671,6 +723,8 @@ const ICON_P={blade:'<path d="M28 6l6 2-14 22-5-3z" fill="#e9f1ff"/><path d="M11
  gloves:'<path d="M14 38V18q0-4 3-4v-6q3-2 5 0v4q3-2 5 0v4q3-2 5 1v9l-4 12z" fill="#a0662a"/><path d="M14 30h18v4H14z" fill="#5a3a1a"/>',
  necklace:'<path d="M8 8q14 26 28 0" fill="none" stroke="#ffcf3a" stroke-width="2.5"/><path d="M22 26l6 6-6 8-6-8z" fill="#ff5a6a"/>',
  ring:'<circle cx="22" cy="26" r="10" fill="none" stroke="#ffcf3a" stroke-width="4"/><path d="M22 4l6 7-6 7-6-7z" fill="#7de3ff"/>',
+ armor:'<path d="M12 8l6-3h8l6 3 6 6-4 6-3-2v20H13V18l-3 2-4-6z" fill="#9aa3b5"/><path d="M18 5q4 6 8 0" fill="none" stroke="#6b7385" stroke-width="2"/><path d="M15 22h14M15 28h14" stroke="#6b7385" stroke-width="2"/>',
+ boots:'<path d="M12 6h10v18l12 6q4 2 4 6v2H10z" fill="#a0662a"/><path d="M10 36h28v4H10z" fill="#5a3a1a"/><path d="M12 12h10" stroke="#ffcf3a" stroke-width="3"/>',
  book:'<path d="M8 8h13q2 0 2 2v28q-1-2-3-2H8z" fill="#8a3a8a"/><path d="M36 8H25q-2 0-2 2v28q1-2 3-2h10z" fill="#b06aff"/>'};
 const icon=k=>`<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="10" fill="#0006" stroke="#e8b85a55"/>${ICON_P[k]||''}</svg>`;
 /* nemici: sprite e illustrazioni fornite da Enrico; le varianti dei capitoli 2 e 3 sono ricolorazioni (hue in gradi, sat moltiplicatore).
@@ -973,7 +1027,7 @@ const equippedBy=u=>HEROES.find(h=>S.heroes[h.id]&&S.heroes[h.id].eq.includes(u)
 const invItem=u=>{const x=S.inv.find(i=>i.u===u);if(!x)return null;const b=ITEM[x.id],m=ISTAR[x.s||0];return{...b,atk:Math.round(b.atk*m),hp:Math.round(b.hp*m),s:x.s||0,u}};
 function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)],m=EVM[hev(h)]*VER[hver(h)].b;let atk=Math.round(c.atk[st.lv-1]*m),hp=Math.round(c.hp[st.lv-1]*m),ea=0,eh=0;
  st.eq.forEach(u=>{const it=u&&invItem(u);if(!it)return;const m=it.cls===0||it.cls===h.cls?1:.5;ea+=Math.round(it.atk*m);eh+=Math.round(it.hp*m)});
- return{atk:atk+ea,hp:hp+eh,ea,eh}}
+ return{atk:atk+ea,hp:hp+eh,ea,eh,g:gearStats(h)}}
 function gainExp(h,x){const st=S.heroes[h.id],c=CURVES[hkey(h)];let up=0;st.exp+=x;while(st.lv<30&&st.exp>=c.exp[st.lv-1]){st.exp-=c.exp[st.lv-1];st.lv++;up++}if(st.lv>=30)st.exp=0;return up}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1021,12 +1075,12 @@ function renderTeam(){if(albCat!=='hero'){$('team').innerHTML=renderAlbumTabs()+
  $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHeroCard(b.dataset.h));bindAlb()}
 function bindAlb(){$('team').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{albCat=b.dataset.a;renderTeam()});$('team').querySelectorAll('.cfig[data-c],.icell[data-c]').forEach(b=>b.onclick=()=>openCard(b.dataset.c))}
 /* ===== SQUADRA: formazione, livello, evoluzione, equipaggiamento (tutto in una pagina, senza finestre sovrapposte) ===== */
-let sqHero='brace',sqSlot=null,sqEq=null;
+let sqHero='brace',sqSlot=null;
 /* riepilogo della squadra: attacco e vita totali, attacco per colore, abilità e bonus attivi */
 function teamSummary(){const us=S.team.map(id=>{const h=HERO[id];return{h,s:stats(h)}}),nC=us.filter(u=>u.h.ps&&u.h.ps.id==='atkbuf').length,nD=us.filter(u=>u.h.ps&&u.h.ps.id==='def').length,ab=1+.1*nC;
  const atk=Math.round(us.reduce((a,u)=>a+u.s.atk,0)*ab),hp=us.reduce((a,u)=>a+u.s.hp,0),byEl=ELS.map(el=>[el,Math.round(us.filter(u=>u.h.el===el).reduce((a,u)=>a+u.s.atk,0)*ab)]),mx=Math.max(1,...byEl.map(x=>x[1])),half=Math.round(atk/4*.5);
  const bon=[];if(nC)bon.push(`ATK di tutta la squadra +${10*nC}% (Giulio Cesare)`);if(nD)bon.push(`Danni subiti −${Math.round((1-Math.pow(.9,nD))*100)}% (Sir Bramante)`);
- us.forEach(u=>{if(u.h.ps&&!['atkbuf','def'].includes(u.h.ps.id))bon.push(u.h.ps.d.replace(/^Passiva[^:]*: /,'')+` (${u.h.name})`);if(hev(u.h))bon.push(`${u.h.name}: evoluzione ${EVN[hev(u.h)]}, statistiche ×${EVM[hev(u.h)]}`);if(VER[hver(u.h)].b>1)bon.push(`${u.h.name}: versione ${VER[hver(u.h)].n}, +${Math.round((VER[hver(u.h)].b-1)*100)}%`)});
+ us.forEach(u=>{if(u.h.ps&&!['atkbuf','def'].includes(u.h.ps.id))bon.push(u.h.ps.d.replace(/^Passiva[^:]*: /,'')+` (${u.h.name})`);if(hev(u.h))bon.push(`${u.h.name}: evoluzione ${EVN[hev(u.h)]}, statistiche ×${EVM[hev(u.h)]}`);if(VER[hver(u.h)].b>1)bon.push(`${u.h.name}: versione ${VER[hver(u.h)].n}, +${Math.round((VER[hver(u.h)].b-1)*100)}%`)});bon.push(...gearTeamLines());
  return`<div class="tsum"><h3 class="sub">Riepilogo squadra</h3><div class="tsum-top"><div><span>Attacco totale</span><b>${atk.toLocaleString('it-IT')}</b></div><div><span>Vita totale</span><b>${hp.toLocaleString('it-IT')}</b></div></div>
  <div class="tsum-el">${byEl.map(([el,v])=>`<div class="tel" style="--c:${EL[el].c}"><span>${EL[el].n}</span><i><em style="width:${v?Math.max(4,v/mx*100):0}%"></em></i><b>${v?v.toLocaleString('it-IT'):'0 · nessuno'}</b></div>`).join('')}</div>
  <div class="tsum-sk"><b>Abilità attive</b>${us.map((u,i)=>`<div class="tsk" style="--c:${EL[u.h.el].c}"><span class="n">${i+1}</span><span><b>${esc(u.h.name)} · ${esc(u.h.sk.n)}</b><small>${esc(u.h.sk.d)} Ricarica ${u.h.sk.cd} turni.</small></span></div>`).join('')}</div>
@@ -1034,42 +1088,6 @@ function teamSummary(){const us=S.team.map(id=>{const h=HERO[id];return{h,s:stat
 /* inventario raggruppato: esemplari uguali e liberi in una riga con il numero di copie */
 function invGroups(){const out=[],seen={};S.inv.forEach(x=>{const it=invItem(x.u),by=equippedBy(x.u);if(by){out.push({...it,k:1});return}const key=x.id+'.'+(x.s||0);if(seen[key]){seen[key].k++;return}seen[key]={...it,k:1};out.push(seen[key])});return out}
 const itemArt=it=>ITEM_ART.has(it.id)?`<img class="iart" src="img/item_${it.id}.jpg" alt="">`:icon(it.k);
-function openHero(id){sqHero=id;sqSlot=null;sqEq=null;show('squad')}
-function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];const h=HERO[sqHero],st=S.heroes[h.id],s=stats(h),c=CURVES[hkey(h)],need=c.exp[st.lv-1],ev=hev(h);
- const slot=(i)=>{const x=HERO[S.team[i]];return`<button type="button" class="fslot p${i}${sqSlot===i?' on':''}" data-act="slot" data-i="${i}" style="--c:${EL[x.el].c}"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>${TEAM_POS[i]}</small></button>`};
- const els=S.team.map(id=>HERO[id].el),miss=ELS.filter(e=>!els.includes(e));
- const trainCost=Math.round(need*.25)*3,canTrain=st.lv<30;
- const eqList=sqEq===null?'':`<div class="eqpick"><div class="eqh"><b>Slot ${sqEq+1}: scegli un oggetto</b><button type="button" class="btn2 sm" data-act="eqclose">Chiudi</button></div>${st.eq[sqEq]?`<button type="button" class="btn2 wide" data-act="unequip">Togli l'oggetto dallo slot</button>`:''}
-  ${S.inv.length?`<div class="igrid">${S.inv.map(x=>invItem(x.u)).sort((p,q)=>(q.cls===h.cls||q.cls===0)-(p.cls===h.cls||p.cls===0)||q.g-p.g||(q.s||0)-(p.s||0)||q.atk+q.hp/30-(p.atk+p.hp/30)).map(it=>{const by=equippedBy(it.u),m=it.cls===0||it.cls===h.cls?1:.5,cur=st.eq[sqEq]===it.u;
-  return`<button type="button" class="icell${cur?' cur':''}${m<1?' half':''}" data-act="equip" data-u="${it.u}"${cur?' disabled':''}>${itemTile(it.id,{u:it.u,who:by?by.name.split(' ').pop():''})}<small>${esc(it.n)}</small><em>${it.atk?'ATK +'+Math.round(it.atk*m):'HP +'+Math.round(it.hp*m)}${m<1?' ½':''}</em></button>`}).join('')}</div>`:'<p class="note">Inventario vuoto: compra qualcosa in Negozio o vinci un livello.</p>'}</div>`;
- $('squad').innerHTML=`<h3 class="sub">Formazione</h3><p class="note">Tocca una posizione, poi un personaggio per metterlo lì. L'ordine conta: attacca per primo chi è in alto a sinistra, poi in alto a destra, in basso a sinistra e infine in basso a destra. Puoi ripetere lo stesso colore: ogni gemma di quel colore fa attaccare tutti i personaggi di quel colore, mentre i colori senza personaggi non fanno danni.</p>
- <div class="form">${[0,1,2,3].map(slot).join('')}</div>
- ${teamSummary()}${miss.length?`<p class="note warn">Nessun personaggio di ${miss.map(e=>EL[e].n).join(', ')}: le gemme di quel colore non fanno danni.</p>`:''}
- ${sqSlot!==null?`<p class="note hint2">Scegli chi mettere in <b>${TEAM_POS[sqSlot]}</b> <button type="button" class="btn2 sm" data-act="cancel">Annulla</button></p>`:''}
- <h3 class="sub">Personaggi</h3><div class="roster">${HEROES.map(x=>{const o=owned(x),inT=S.team.includes(x.id);return o?`<button type="button" class="rfig${x.id===sqHero?' sel':''}${inT?' inteam':''}" data-act="hero" data-h="${x.id}" style="--c:${EL[x.el].c}"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>Liv. ${S.heroes[x.id].lv}${hev(x)?' · '+EVN[hev(x)]:''}</small>${inT?'<i>in squadra</i>':''}${canEvolve(x)?'<span class="evready">Evolvi!</span>':''}</button>`:`<div class="rfig lock"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>Cap. ${x.ch} · ${x.need}★</small></div>`}).join('')}</div>
- <div class="sqd"><div class="sqcard" data-act="zoom">${cardHTML(h)}</div><div class="sqinfo"><h2>${esc(h.name)}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}</div>
-  <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
-  <div class="st"><span>ATK ${s.atk}${s.ea?` <small>+${s.ea}</small>`:''}</span><span>HP ${s.hp}${s.eh?` <small>+${s.eh}</small>`:''}</span></div>
-  ${canTrain?`<button type="button" class="btn2 wide" data-act="train"${S.gold<trainCost?' disabled':''}>Allenamento: +${Math.round(need*.25)} EXP · ${trainCost.toLocaleString('it-IT')} oro</button>`:''}</div></div>
- <div class="evo2"><div class="evh"><b>Evoluzione: ${EVN[ev]}</b><span>${'◆'.repeat(ev)}${'◇'.repeat(6-ev)}</span></div>
-  ${ev<6?`<div class="evbar"><i style="width:${Math.min(100,heroSpare(h)/EVC[ev]*100)}%"></i><span>Copie da fondere ${heroSpare(h)} / ${EVC[ev]}</span></div><button type="button" class="btn wide evbtn" data-act="evolve"${canEvolve(h)?'':' disabled'}>Evolvi a ${EVN[ev+1]} · ${EVC[ev]} copie + ${EVG[ev].toLocaleString('it-IT')} oro</button><p class="note">Prossimo effetto: «${EVFX[ev+1]}». Le copie arrivano dalle buste, dallo scambio punti e rigiocando il boss del capitolo in cui il personaggio si è unito a voi.</p>`:'<p class="note">Grado massimo raggiunto.</p>'}<p class="note">In campo: versione ${VER[hver(h)].n}${VER[hver(h)].b>1?' (+'+Math.round((VER[hver(h)].b-1)*100)+'% statistiche)':''} · <button type="button" class="linkb" data-act="card">vedi carta e versioni</button></p></div>
- <div class="skill"><b>${esc(h.sk.n)}</b> · ${esc(h.sk.d)} Ricarica ${h.sk.cd} turni.</div>${h.ps?`<div class="skill">${esc(h.ps.d)}</div>`:''}<p class="note">${esc(h.bio||'')}</p>
- <h3 class="sub">Equipaggiamento</h3><div class="slots">${st.eq.map((u,k)=>{const it=u&&invItem(u);return`<button type="button" class="slot${it?' full':''}${sqEq===k?' on':''}" data-act="eq" data-k="${k}">${it?itemTile(it.id,{u:it.u})+`<span>${esc(it.n)}<br><span class="note">${it.atk?'ATK +'+it.atk:'HP +'+it.hp}${it.cls&&it.cls!==h.cls?' (50%)':''}</span></span>`:'+ Slot vuoto'}</button>`}).join('')}</div>${eqList}
- <p class="note" style="margin:10px 0 0">Oggetti della propria classe al 100%, di un'altra classe al 50%; "Tutte le classi" sempre al 100%.</p>`;
- tilt($('squad'))}
-$('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const act=b.dataset.act,h=HERO[sqHero],st=S.heroes[sqHero];
- if(act==='slot'){const i=+b.dataset.i;sqSlot=sqSlot===i?null:i}
- else if(act==='cancel')sqSlot=null;
- else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;sqEq=null}}
- else if(act==='zoom'){const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on');return}
- else if(act==='train'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],cost=Math.round(need*.25)*3;if(S.gold<cost)return;S.gold-=cost;const up=gainExp(h,Math.round(need*.25));save();setGold();if(up)toast(h.name+' sale al livello '+st.lv+'!')}
- else if(act==='evolve'){if(!doEvolve(h))return;evoAnim(cardHTML(h),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»').then(()=>{renderSquad()});return}
- else if(act==='card'){openHeroCard(h.id);return}
- else if(act==='eq'){const k=+b.dataset.k;sqEq=sqEq===k?null:k}
- else if(act==='eqclose')sqEq=null;
- else if(act==='unequip'){st.eq[sqEq]=null;sqEq=null;save();toast('Oggetto rimosso')}
- else if(act==='equip'){const u=+b.dataset.u;HEROES.forEach(o=>{const q=S.heroes[o.id].eq;q.forEach((x,i)=>{if(x===u)q[i]=null})});st.eq[sqEq]=u;sqEq=null;save();toast('Equipaggiato')}
- const y=window.scrollY;renderSquad();window.scrollTo(0,y)});
 $('play').onclick=()=>show('lobby');
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 /* dialoghi */
@@ -1266,11 +1284,10 @@ function doEvolveItem(id){if(!canEvolveItem(id))return false;const k=itemEvoCost
  for(const o of others){if(!n)break;HEROES.forEach(h=>{const q=S.heroes[h.id].eq;q.forEach((x,i)=>{if(x===o.u)q[i]=null})});S.inv.splice(S.inv.indexOf(o),1);n--}
  k.b.s=k.s+1;S.gold-=k.g;save();setGold();return true}
 /* sostituzioni: versione migliore di un personaggio in campo, oggetto migliore di uno equipaggiato */
-function itemVal(it,h){const m=it.cls===0||it.cls===h.cls?1:.5;return(it.atk*3+it.hp/10)*m}
-function itemOffers(id){const out=[];const best=S.inv.filter(x=>x.id===id&&!equippedBy(x.u)).sort((a,b)=>(b.s||0)-(a.s||0))[0];if(!best)return out;const it=invItem(best.u);
- [...new Set(S.team)].forEach(hid=>{const h=HERO[hid],st=S.heroes[hid];if(it.cls&&it.cls!==h.cls)return;
-  let worst=-1,wv=Infinity;st.eq.forEach((u,k)=>{const v=u?itemVal(invItem(u),h):-1;if(v<wv){wv=v;worst=k}});
-  if(itemVal(it,h)>wv)out.push({t:`Equipaggia su ${h.name}${st.eq[worst]?' al posto di '+invItem(st.eq[worst]).n:''}`,f:()=>{st.eq[worst]=best.u;save();toast(it.n+' su '+h.name)}})});return out}
+function itemVal(it,h){const m=it.cls===0||it.cls===h.cls?1:.5,g=itemSec(it),ab=ABIL[it.id]?400*it.g:0;return(it.atk*3+it.hp/10)*m+(g.crit+g.def*2+g.cure+g.dodge*2)*6*it.g+g.rapid*80+ab}
+function itemOffers(id){const out=[];const best=S.inv.filter(x=>x.id===id&&!equippedBy(x.u)).sort((a,b)=>(b.s||0)-(a.s||0))[0];if(!best)return out;const it=invItem(best.u),k=slotOf(it);if(k<0)return out;
+ [...new Set(S.team)].forEach(hid=>{const h=HERO[hid],st=S.heroes[hid];if(it.cls&&it.cls!==h.cls)return;const cu=st.eq[k]&&invItem(st.eq[k]);
+  if(!cu||itemVal(it,h)>itemVal(cu,h))out.push({t:`Equipaggia su ${h.name}${cu?' al posto di '+cu.n:' ('+GSLOT[k].n.toLowerCase()+')'}`,f:()=>{equipOn(h,best.u);save();toast(it.n+' su '+h.name)}})});return out}
 function verOffer(card){if(card.t!=='hero')return null;const h=HERO[card.hero],v=card.id[0];if(!owned(h)||VORD.indexOf(v)<=VORD.indexOf(hver(h)))return null;
  return{t:`Metti in campo ${h.name} ${VER[v].n} (+${Math.round((VER[v].b-1)*100)}% statistiche)`,f:()=>{S.heroes[h.id].ver=v;save();toast(h.name+': versione '+VER[v].n+' in campo')}}}
 function offersFor(cards){const seen=new Set(),out=[];cards.forEach(card=>{if(seen.has(card.id))return;seen.add(card.id);const o=verOffer(card);if(o)out.push(o);if(card.t==='item')out.push(...itemOffers(card.item))});return out}
@@ -1432,6 +1449,134 @@ const ICON={};SKS.forEach(k=>{ICON[k]=skillIcon(k,0,R-3);ICON[k+'S']=skillIcon(k
 const iconOf=g=>g.t==='n'?GEM[g.el]:g.t==='r'?ICON.rainbow:ICON[g.k+(g.sup?'S':'')];
 
 
+/* ---- equipaggiamento: 8 slot per eroe, statistiche secondarie, abilità degli oggetti rari ----
+   Slot (4 a sinistra e 4 a destra del chibi): Arma, Elmo, Armatura, Guanti | Scudo, Collana, Anello, Stivali.
+   Ogni tipo di oggetto ha un ruolo preciso:
+   - Arma: ATK (piena se della propria classe, metà se di un'altra) + critico (pugnali/shuriken/archi) o cure (bastoni/sfere/tomi)
+   - Elmo, Armatura, Scudo: Vita + Difesa (riduce i danni subiti dalla squadra)
+   - Guanti: critico (alcuni anche ATK) · Anello: Vita + critico · Collana: Vita + cure
+   - Stivali: Vita + schivata; dal grado Raro accorciano la ricarica dell'abilità all'inizio della battaglia
+   Gli oggetti Epici speciali e tutti i Leggendari/Mitici donano un'abilità: passiva (sempre attiva) o
+   attiva (scatta da sola ogni N turni). Le stelle della fusione aumentano anche le statistiche secondarie. */
+const GSLOT=[{n:'Arma',ic:'blade',k:['blade','staff','orb','bow','dagger','star','mace','book']},{n:'Elmo',ic:'helm',k:['helm']},{n:'Armatura',ic:'armor',k:['armor']},{n:'Guanti',ic:'gloves',k:['gloves']},
+ {n:'Scudo',ic:'shield',k:['shield']},{n:'Collana',ic:'necklace',k:['necklace']},{n:'Anello',ic:'ring',k:['ring']},{n:'Stivali',ic:'boots',k:['boots']}];
+const slotOf=it=>GSLOT.findIndex(s=>s.k.includes(it.k));
+const SECN={crit:['Critico','%'],def:['Difesa','%'],cure:['Cure','%'],dodge:['Schivata','%'],rapid:['Ricarica abilità','−']};
+function itemSec(it){const g=it.g,k=it.k,o={crit:0,def:0,cure:0,dodge:0,rapid:0};
+ if(GSLOT[0].k.includes(k)){o.crit=k==='dagger'||k==='star'?3*g:k==='bow'?2*g:k==='blade'||k==='mace'?g:0;if(k==='staff'||k==='orb'||k==='book')o.cure=4*g}
+ else if(k==='helm')o.def=g;else if(k==='armor'||k==='shield')o.def=2*g;else if(k==='gloves')o.crit=2*g;else if(k==='necklace')o.cure=6*g;else if(k==='ring')o.crit=g;
+ else if(k==='boots'){o.dodge=2*g;o.rapid=g>=5?2:g>=3?1:0}
+ const m=1+.25*(it.s||0);['crit','def','cure','dodge'].forEach(q=>o[q]=Math.round(o[q]*m));return o}
+const ABIL={
+ 57:{n:'Sete demoniaca',t:'p',fx:'vamp',v:.04,d:'la squadra recupera il 4% dei danni inflitti dal portatore'},
+ 59:{n:'Spine infernali',t:'p',fx:'thorns',v:.2,d:"ogni attacco nemico rimbalza il 20% dell'ATK del portatore su chi attacca"},
+ 90:{n:'Pioggia di frecce',t:'a',fx:'volley',cd:4,v:1.5,d:"colpisce tutti i nemici con il 150% dell'ATK del portatore"},
+ 91:{n:'Sentenza del faraone',t:'p',fx:'execute',v:.5,d:'+50% di danni ai nemici sotto il 30% di vita'},
+ 92:{n:'Profezia',t:'a',fx:'slow',cd:4,d:'tutti i nemici aspettano 1 turno in più prima di attaccare'},
+ 93:{n:'Taglio netto',t:'p',fx:'pierce',d:'gli attacchi del portatore ignorano la difesa nemica'},
+ 94:{n:'Rinascita dello scarabeo',t:'p',fx:'revive',v:.25,d:'una volta per battaglia, invece di cadere la squadra torna al 25% di vita'},
+ 95:{n:'Falange',t:'p',fx:'guard',v:.1,d:'la squadra subisce il 10% di danni in meno'},
+ 96:{n:'Colpo al plasma',t:'a',fx:'nova',cd:3,v:3,d:"infligge al bersaglio il 300% dell'ATK del portatore"},
+ 97:{n:'Taglio molecolare',t:'p',fx:'deadly',v:2.2,d:'i colpi critici del portatore fanno ×2,2 invece di ×1,5'},
+ 98:{n:'Riparazione quantica',t:'a',fx:'heal',cd:4,v:.15,d:'cura il 15% della vita della squadra'},
+ 99:{n:'Assorbimento',t:'p',fx:'vamp',v:.08,d:"la squadra recupera l'8% dei danni inflitti dal portatore"},
+ 100:{n:'Barriera',t:'a',fx:'ward',cd:4,v:2,d:'dimezza i 2 attacchi nemici successivi'},
+ 101:{n:'Contraccolpo orbitale',t:'p',fx:'thorns',v:.4,d:"ogni attacco nemico rimbalza il 40% dell'ATK del portatore su chi attacca"},
+ 114:{n:'Disciplina della legione',t:'p',fx:'regen',v:.03,d:'la squadra recupera il 3% della vita a fine turno'},
+ 115:{n:'Corazza adattiva',t:'p',fx:'guard',v:.15,d:'la squadra subisce il 15% di danni in meno'},
+ 124:{n:'Scatto alato',t:'a',fx:'haste',cd:5,d:"ricarica all'istante l'abilità del portatore"},
+ 125:{n:'Passo nel vuoto',t:'p',fx:'evade',v:.12,d:'+12% di probabilità che la squadra schivi un attacco'}};
+const abTxt=a=>(a.t==='a'?`Attiva, ogni ${a.cd} turni: `:'Passiva: ')+a.d;
+function gearStats(h){const st=S.heroes[h.id],o={crit:0,def:0,cure:0,dodge:0,rapid:0,ab:[]};(st.eq||[]).forEach(u=>{const it=u&&invItem(u);if(!it)return;const q=itemSec(it);for(const k in q)o[k]+=q[k];if(ABIL[it.id])o.ab.push({...ABIL[it.id],id:it.id})});o.crit=Math.min(50,o.crit);return o}
+/* difesa, schivata e cure valgono per tutta la squadra (vita condivisa): media dei quattro, con un tetto */
+function teamGear(ids){const n=ids.length||1,o={def:0,dodge:0,cure:0};ids.forEach(id=>{const g=gearStats(HERO[id]);o.def+=g.def;o.dodge+=g.dodge;o.cure+=g.cure});o.def=Math.min(40,Math.round(o.def/n));o.dodge=Math.min(25,Math.round(o.dodge/n));o.cure=Math.round(o.cure/n);return o}
+function gearTeamLines(){const t=teamGear(S.team),out=[];if(t.def)out.push(`Equipaggiamento: danni subiti −${t.def}%`);if(t.dodge)out.push(`Equipaggiamento: ${t.dodge}% di schivare un attacco`);if(t.cure)out.push(`Equipaggiamento: cure +${t.cure}%`);
+ S.team.forEach(id=>gearStats(HERO[id]).ab.forEach(a=>out.push(`${a.n} (${HERO[id].name}) · ${abTxt(a)}`)));return out}
+function equipOn(h,u){const it=invItem(u),k=slotOf(it);if(k<0)return;HEROES.forEach(o=>{const q=S.heroes[o.id].eq;q.forEach((x,i)=>{if(x===u)q[i]=null})});S.heroes[h.id].eq[k]=u}
+/* vecchi salvataggi: 2 slot liberi -> 8 slot per tipo */
+HEROES.forEach(h=>{const st=S.heroes[h.id];if(!st||(st.eq&&st.eq.length===8))return;const eq=Array(8).fill(null);(st.eq||[]).forEach(u=>{const it=u&&invItem(u);if(!it)return;const k=slotOf(it);if(k>=0&&eq[k]==null)eq[k]=u});st.eq=eq});save();
+const migrate8=migrate;migrate=function(){migrate8();HEROES.forEach(h=>{const st=S.heroes[h.id];if(st&&(!st.eq||st.eq.length!==8))st.eq=Array(8).fill(null)})};
+
+/* ---- pagina Squadra: vetrina dell'eroe con gli 8 slot, poi schede Zaino / Eroe / Formazione / Personaggi ---- */
+let gTab='zaino',gSort='q',gFilt=-1;
+function openHero(id){sqHero=id;sqSlot=null;show('squad')}
+const fmt=n=>Math.round(n).toLocaleString('it-IT');
+function gslotHTML(h,k){const u=S.heroes[h.id].eq[k],it=u&&invItem(u),ab=it&&ABIL[it.id];
+ return`<button type="button" class="gsl${it?' full':''}" data-act="gslot" data-k="${k}" aria-label="${GSLOT[k].n}${it?': '+esc(it.n):' vuoto'}">${it?itemTile(it.id,{u}):`<span class="gsl-e">${icon(GSLOT[k].ic)}<em>+</em></span>`}${ab?`<i class="gab ${ab.t}">${ab.t==='a'?'⚡':'◆'}</i>`:''}<small>${it?esc(GQ[it.g].n):GSLOT[k].n}</small></button>`}
+function secChips(g){return Object.keys(SECN).filter(k=>g[k]).map(k=>`<span class="gchip">${SECN[k][0]} <b>${k==='rapid'?'−'+g[k]+' turni':g[k]+'%'}</b></span>`).join('')}
+function better(it,h){const k=slotOf(it);if(k<0||(it.cls&&it.cls!==h.cls))return false;const cu=S.heroes[h.id].eq[k];if(cu===it.u)return false;const c=cu&&invItem(cu);return!c||itemVal(it,h)>itemVal(c,h)}
+function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];const h=HERO[sqHero],st=S.heroes[h.id],s=stats(h),g=s.g,ti=S.team.indexOf(h.id);
+ const abl=[`<div class="gak sk"><i>⚡</i><div><b>${esc(h.sk.n)}</b><span>${esc(h.sk.d)} Ricarica ${Math.max(0,h.sk.cd-g.rapid)} turni${g.rapid?` (−${g.rapid} dagli stivali)`:''}.</span></div></div>`,
+  h.ps?`<div class="gak ps"><i>◆</i><div><b>Passiva dell'eroe</b><span>${esc(h.ps.d.replace(/^Passiva[^:]*: /,''))}</span></div></div>`:'',
+  ...g.ab.map(a=>`<div class="gak ${a.t}"><i>${a.t==='a'?'⚡':'◆'}</i><div><b>${esc(a.n)}</b><span>${esc(abTxt(a))} <em>(${esc(ITEM[a.id].n)})</em></span></div></div>`)].join('');
+ const top=`<div class="gstage" style="--c:${EL[h.el].c}">
+  <div class="ghead"><span class="glv">${st.lv}</span><div><b>${esc(h.name)}</b><small>${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}${hev(h)?' · '+EVN[hev(h)]:''}</small></div><span class="gpos">${ti>=0?TEAM_POS[ti]:'riserva'}</span></div>
+  <div class="gmain"><div class="gcol">${[0,1,2,3].map(k=>gslotHTML(h,k)).join('')}</div>
+   <div class="gcen"><button type="button" class="garr l" data-act="gprev" aria-label="Eroe precedente">‹</button><div class="gring"></div><img class="gchibi" src="${A[h.chibi]}" alt="${esc(h.name)}" data-act="card"><button type="button" class="garr r" data-act="gnext" aria-label="Eroe successivo">›</button>
+    <div class="gdots">${S.team.map(id=>`<i class="${id===h.id?'on':''}" style="--c:${EL[HERO[id].el].c}"></i>`).join('')}</div></div>
+   <div class="gcol">${[4,5,6,7].map(k=>gslotHTML(h,k)).join('')}</div></div>
+  <div class="gstats"><div class="gs atk"><i>⚔</i><span>Attacco</span><b>${fmt(s.atk)}</b>${s.ea?`<em>+${fmt(s.ea)}</em>`:''}</div><div class="gs hp"><i>❤</i><span>Vita</span><b>${fmt(s.hp)}</b>${s.eh?`<em>+${fmt(s.eh)}</em>`:''}</div></div>
+  ${secChips(g)?`<div class="gchips">${secChips(g)}</div>`:''}
+  <details class="gabl"><summary><span class="gab2 sk">⚡ ${esc(h.sk.n)}</span>${h.ps?'<span class="gab2 p">◆ Passiva</span>':''}${g.ab.map(a=>`<span class="gab2 ${a.t}">${a.t==='a'?'⚡':'◆'} ${esc(a.n)}</span>`).join('')}<em>dettagli ▾</em></summary>${abl}</details></div>`;
+ const tabs=`<div class="gtabs">${[['zaino','🎒','Zaino'],['eroe','⭐','Eroe'],['form','🛡','Formazione'],['pers','👥','Personaggi']].map(([k,ic,n])=>`<button type="button" data-act="tab" data-t="${k}" aria-pressed="${gTab===k}"><i>${ic}</i>${n}</button>`).join('')}</div>`;
+ let body='';
+ if(gTab==='zaino'){let l=invGroups();if(gFilt>=0)l=l.filter(it=>slotOf(it)===gFilt);
+  l.sort(gSort==='q'?(a,b)=>b.g-a.g||(b.s||0)-(a.s||0)||slotOf(a)-slotOf(b)||a.id-b.id:(a,b)=>slotOf(a)-slotOf(b)||b.g-a.g||(b.s||0)-(a.s||0)||a.id-b.id);
+  body=`<div class="gtool"><button type="button" class="gsort" data-act="sort">${gSort==='q'?'Per qualità':'Per tipo'}</button><b>Zaino</b><span>${S.inv.length} oggetti</span></div>
+  <div class="gfil"><button type="button" data-act="filt" data-k="-1" aria-pressed="${gFilt<0}">Tutti</button>${GSLOT.map((x,k)=>`<button type="button" data-act="filt" data-k="${k}" aria-pressed="${gFilt===k}" aria-label="${x.n}">${icon(x.ic)}</button>`).join('')}</div>
+  ${l.length?`<div class="igrid ginv">${l.map(it=>{const by=equippedBy(it.u),ab=ABIL[it.id],up=better(it,h);return`<button type="button" class="icell${by===h?' cur':''}${it.cls&&it.cls!==h.cls?' half':''}" data-act="gitem" data-u="${it.u}">${itemTile(it.id,{u:it.u,who:by?by.name.split(' ').pop():''})}${ab?`<i class="gab ${ab.t}">${ab.t==='a'?'⚡':'◆'}</i>`:''}${up?'<i class="gup" title="Migliore di quello equipaggiato">▲</i>':''}${it.k>1&&!by?`<span class="ccount">×${it.k}</span>`:''}<small>${esc(it.n)}</small></button>`}).join('')}</div>`:`<p class="note">${gFilt>=0?'Nessun oggetto di tipo '+GSLOT[gFilt].n.toLowerCase()+': cercalo in Negozio, nelle buste o vincendo i livelli.':'Zaino vuoto: compra qualcosa in Negozio o vinci un livello.'}</p>`}
+  <p class="note">▲ = migliore di quello che ${esc(h.name)} indossa ora · ⚡ abilità attiva · ◆ abilità passiva · armi di un'altra classe valgono metà.</p>`}
+ else if(gTab==='eroe'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],ev=hev(h),trainCost=Math.round(need*.25)*3;
+  body=`<div class="sqd"><div class="sqcard" data-act="zoom">${cardHTML(h)}</div><div class="sqinfo"><h2>${esc(h.name)}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}</div>
+  <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
+  ${st.lv<30?`<button type="button" class="btn2 wide" data-act="train"${S.gold<trainCost?' disabled':''}>Allenamento: +${Math.round(need*.25)} EXP · ${trainCost.toLocaleString('it-IT')} oro</button>`:''}</div></div>
+  <div class="evo2"><div class="evh"><b>Evoluzione: ${EVN[ev]}</b><span>${'◆'.repeat(ev)}${'◇'.repeat(6-ev)}</span></div>
+  ${ev<6?`<div class="evbar"><i style="width:${Math.min(100,heroSpare(h)/EVC[ev]*100)}%"></i><span>Copie da fondere ${heroSpare(h)} / ${EVC[ev]}</span></div><button type="button" class="btn wide evbtn" data-act="evolve"${canEvolve(h)?'':' disabled'}>Evolvi a ${EVN[ev+1]} · ${EVC[ev]} copie + ${EVG[ev].toLocaleString('it-IT')} oro</button><p class="note">Prossimo effetto: «${EVFX[ev+1]}».</p>`:'<p class="note">Grado massimo raggiunto.</p>'}
+  <p class="note">In campo: versione ${VER[hver(h)].n}${VER[hver(h)].b>1?' (+'+Math.round((VER[hver(h)].b-1)*100)+'% statistiche)':''} · <button type="button" class="linkb" data-act="card">vedi carta e versioni</button></p></div><p class="note">${esc(h.bio||'')}</p>`}
+ else if(gTab==='form'){const els=S.team.map(id=>HERO[id].el),miss=ELS.filter(e=>!els.includes(e));
+  const slot=i=>{const x=HERO[S.team[i]];return`<button type="button" class="fslot p${i}${sqSlot===i?' on':''}" data-act="slot" data-i="${i}" style="--c:${EL[x.el].c}"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>${TEAM_POS[i]}</small></button>`};
+  body=`<p class="note">Tocca una posizione e poi un personaggio. Attacca per primo chi è in alto a sinistra, poi in alto a destra, in basso a sinistra e in basso a destra. I colori senza personaggi non fanno danni.</p><div class="form">${[0,1,2,3].map(slot).join('')}</div>
+  ${sqSlot!==null?`<p class="note hint2">Scegli chi mettere in <b>${TEAM_POS[sqSlot]}</b> <button type="button" class="btn2 sm" data-act="cancel">Annulla</button></p>${rosterHTML()}`:''}
+  ${miss.length?`<p class="note warn">Nessun personaggio di ${miss.map(e=>EL[e].n).join(', ')}: le gemme di quel colore non fanno danni.</p>`:''}${teamSummary()}`}
+ else body=`<p class="note">Tocca un personaggio per vederlo in alto con il suo equipaggiamento.</p>${rosterHTML()}`;
+ $('squad').innerHTML=top+tabs+`<div class="gbody">${body}</div>`;tilt($('squad'))}
+function rosterHTML(){return`<div class="groster">${HEROES.map(x=>{const o=owned(x),inT=S.team.includes(x.id),st=S.heroes[x.id];
+ return o?`<button type="button" class="gro r${hr(x)}${x.id===sqHero?' sel':''}" data-act="hero" data-h="${x.id}" style="--c:${EL[x.el].c}"><span class="gro-i" style="background-image:url(${heroArt(x)})"></span>${inT?`<i class="gro-t">${S.team.indexOf(x.id)+1}°</i>`:''}${canEvolve(x)?'<span class="evready">Evolvi!</span>':''}<b>${esc(x.name)}</b><span class="gro-l"><em style="width:${st.lv/30*100}%"></em><small>Liv. ${st.lv}/30</small></span></button>`
+  :`<div class="gro lock" style="--c:#555"><span class="gro-i" style="background-image:url(${heroArt(x)})"></span><b>${esc(x.name)}</b><span class="gro-l"><small>Cap. ${x.ch} · ${x.need}★</small></span></div>`}).join('')}</div>`}
+/* scheda di un oggetto dello zaino, confrontato con quello che l'eroe indossa nello stesso slot */
+function openGear(u){const it=invItem(u);if(!it)return;const h=HERO[sqHero],st=S.heroes[h.id],k=slotOf(it),cu=st.eq[k]&&st.eq[k]!==u?invItem(st.eq[k]):null,by=equippedBy(u),q=GQ[it.g],m=it.cls===0||it.cls===h.cls?1:.5,sec=itemSec(it),cs=cu?itemSec(cu):null,ab=ABIL[it.id],cm=cu&&(cu.cls===0||cu.cls===h.cls)?1:.5;
+ const row=(lab,v,cv,suf='')=>v||cv?`<div class="ist"><span>${lab}</span><b>${v?'+'+fmt(v)+suf:'—'}${cu?(()=>{const d=Math.round(v-cv);return d?` <em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${fmt(Math.abs(d))}</em>`:''})():''}</b></div>`:'';
+ $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button>
+ <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}${it.s?' '+'★'.repeat(it.s):''}</b><span>${q.n} · ${GSLOT[k].n} · ${CLS[it.cls]}</span></div>
+ <div class="idb"><div>${itemTile(it.id,{u,big:1})}</div><div class="ids">
+  ${row('Attacco',it.atk*m,cu?cu.atk*cm:0)}${row('Vita',it.hp*m,cu?cu.hp:0)}
+  ${Object.keys(SECN).map(s=>row(SECN[s][0],sec[s],cs?cs[s]:0,s==='rapid'?' turni':'%')).join('')}
+  ${by?`<div class="ist"><span>Indossato da</span><b>${esc(by.name)}</b></div>`:''}</div></div>
+ ${m<1?`<p class="note warn">Arma da ${CLS[it.cls]}: su ${esc(h.name)} (${CLS[h.cls]}) l'attacco vale la metà.</p>`:''}
+ ${ab?`<div class="gak ${ab.t}"><i>${ab.t==='a'?'⚡':'◆'}</i><div><b>${esc(ab.n)}</b><span>${esc(abTxt(ab))}</span></div></div>`:''}
+ ${cu?`<p class="note">Confronto con ${esc(cu.n)} che ${esc(h.name)} indossa ora.</p>`:''}
+ <div class="row2">${by===h?`<button type="button" class="btn2" id="gun">Togli</button>`:`<button type="button" class="btn" id="geq">Equipaggia su ${esc(h.name)}</button>`}<button type="button" class="btn2" id="gcard">Fusione e collezione</button></div>
+ ${by&&by!==h?`<p class="note">Equipaggiandolo lo togli a ${esc(by.name)}.</p>`:''}</div>`;
+ $('modal').classList.add('on','big','itemd');$('cls').onclick=closeModal;
+ if($('geq'))$('geq').onclick=()=>{equipOn(h,u);save();closeModal();toast(it.n+' su '+h.name);renderSquad()};
+ if($('gun'))$('gun').onclick=()=>{st.eq[k]=null;save();closeModal();toast('Oggetto tolto');renderSquad()};
+ $('gcard').onclick=()=>{closeModal();openItemCard('i:'+it.id)}}
+$('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const act=b.dataset.act,h=HERO[sqHero],st=S.heroes[sqHero];
+ if(act==='gprev'||act==='gnext'){const l=S.team,i=l.indexOf(sqHero);sqHero=l[i<0?0:(i+(act==='gnext'?1:l.length-1))%l.length]}
+ else if(act==='gslot'){const k=+b.dataset.k,u=st.eq[k];if(u){openGear(u);return}gTab='zaino';gFilt=k;renderSquad();const gb=document.querySelector('.gtabs');if(gb)gb.scrollIntoView({behavior:'smooth',block:'start'});return}
+ else if(act==='gitem'){openGear(+b.dataset.u);return}
+ else if(act==='tab'){gTab=b.dataset.t;sqSlot=null}
+ else if(act==='sort')gSort=gSort==='q'?'t':'q';
+ else if(act==='filt')gFilt=+b.dataset.k;
+ else if(act==='slot'){const i=+b.dataset.i;sqSlot=sqSlot===i?null:i}
+ else if(act==='cancel')sqSlot=null;
+ else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;window.scrollTo({top:0,behavior:'smooth'})}}
+ else if(act==='zoom'){const f=$('fs');f.innerHTML=`<img src="${heroArt(h)}" alt="${esc(h.name)}">`;f.classList.add('on');return}
+ else if(act==='train'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],cost=Math.round(need*.25)*3;if(S.gold<cost)return;S.gold-=cost;const up=gainExp(h,Math.round(need*.25));save();setGold();if(up)toast(h.name+' sale al livello '+st.lv+'!')}
+ else if(act==='evolve'){if(!doEvolve(h))return;evoAnim(cardHTML(h),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»').then(()=>renderSquad());return}
+ else if(act==='card'){openHeroCard(h.id);return}
+ const y=window.scrollY;renderSquad();window.scrollTo(0,y)});
+
 
 /* meccaniche della board (lockTurn / Ignite / door_crash del motore originale) */
 function blockIcon(r){const cv2=document.createElement('canvas'),s=r*2+16;cv2.width=cv2.height=s;const g=cv2.getContext('2d'),m=s/2;
@@ -1458,7 +1603,7 @@ let grid=[],chain=[],drag=false,parts=[],texts=[],fx=[],shake=0,flash=0,t=0,busy
 let team,foes=[],wave,combo=-1,PERM,railPos=0,rail=null,bag=[],stage=null,stageIdx=0,moves=0,target=0;
 const HIMG={};HEROES.forEach(h=>{HIMG[h.id]=new Image();HIMG[h.id].src=A[h.chibi]});
 /* squadra in battaglia: 4 posizioni fisse (retro sx/dx, fronte sx/dx), lo stesso colore può ripetersi */
-const POS=[[62,302],[188,302],[118,350],[226,350]];let TEAM=[],guard=0;
+const POS=[[62,302],[188,302],[118,350],[226,350]];let TEAM=[],guard=0,GT={};
 const hasPs=id=>TEAM.filter(u=>u.ps===id).length;
 function say(u,s){u.say={s,l:1}}
 /* generazione fedele all'originale (initBlockData/fillBoard/createBlock): 12 sequenze da 20 gemme;
@@ -1490,6 +1635,8 @@ function startStage(i){stageIdx=i;revived=false;stage=STAGES[i];show('battle');$
  grid=[...Array(COLS)].map(()=>[]);CELLS.forEach(([c,r],k)=>{grid[c][r]={...fromCode(codes[k]),y:cy(c,r)-420-r*24}});
  TEAM=S.team.map((id,i)=>{const h=HERO[id],s=stats(h);return{h,id,el:h.el,sk:h.sk,ps:h.ps&&h.ps.id,atk:s.atk,hp:s.hp,cd:h.sk.cd,pos:POS[i],img:HIMG[id],lunge:0,hit:0,fc:0,say:null}});
  {const b=1+.1*hasPs('atkbuf');TEAM.forEach(u=>u.atk=Math.round(u.atk*b))}guard=0;
+ TEAM.forEach(u=>{const g=gearStats(u.h);u.crit=g.crit;u.cx=1.5;u.ab=g.ab.filter(a=>a.t==='a').map(a=>({...a,c:a.cd}));u.pf={};g.ab.filter(a=>a.t==='p').forEach(a=>u.pf[a.fx]=(u.pf[a.fx]||0)+(a.v||1));if(u.pf.deadly)u.cx=u.pf.deadly;u.cd=Math.max(0,u.cd-g.rapid)});
+ GT={...teamGear(S.team),guard:1,regen:0,evade:0,revive:0,used:0};TEAM.forEach(u=>{if(u.pf.guard)GT.guard*=1-u.pf.guard;if(u.pf.regen)GT.regen+=u.pf.regen;if(u.pf.evade)GT.evade+=u.pf.evade;if(u.pf.revive)GT.revive=Math.max(GT.revive,u.pf.revive)});
  const mx=TEAM.reduce((a,u)=>a+u.hp,0);team={hp:mx,max:mx};wave=0;moves=0;combo=-1;chain=[];parts=[];texts=[];fx=[];loadWave();
  $('over').classList.remove('on');busy=false;if(stage.gim&&stage.gim.start)applyGim(...stage.gim.start);ensureMove();float(240,200,'Ondata 1 / '+stage.waves.length,'#fff',1);if(!running){running=true;requestAnimationFrame(draw)}
  const quip=()=>{const u=TEAM[Math.random()*4|0];if(u.h.q)say(u,u.h.q[Math.random()*u.h.q.length|0])};const st=STORY[stage.id];if(st&&st.pre&&!S.seen[stage.id+'p']){busy=true;playDialog(st.pre).then(()=>{S.seen[stage.id+'p']=1;save();busy=false;quip()})}else setTimeout(quip,600)}
@@ -1577,13 +1724,22 @@ async function resolveMove(ch){busy=true;moves++;const counts={};let heal=0,maxC
     le gemme di un colore senza personaggi in squadra non fanno danni */
  const order=TEAM.filter(u=>counts[u.el]);ELS.forEach(el=>{if(counts[el]&&!TEAM.some(u=>u.el===el))float(150,330,EL[el].n+': nessuno attacca','#bbb')});
  {for(const u of order){const el=u.el,n=counts[el];const f=curTarget();if(!f)break;u.lunge=1;await sleep(200);
-   let a=u.atk;if(u.ps==='lowhp'&&team.hp<team.max*.3)a*=1.5;if(u.ps==='firstcrit'&&!u.fc){a*=2;u.fc=1;float(f.x,f.y-f.h-40,'Colpo critico!','#ffe27a')}
-   const d=dmgVs(f,a*n*(1+bonus),el);hitFoe(f,d,el,n>=6||f.weak===el);if(f.weak===el)float(f.x,f.y-f.h-20,'Debolezza!','#fff');
-   if(u.ps==='multi'&&!f.dead){await sleep(140);hitFoe(f,dmgVs(f,a*n*(1+bonus)*.4,el),el)}
+   let a=u.atk;if(u.ps==='lowhp'&&team.hp<team.max*.3)a*=1.5;if(u.ps==='firstcrit'&&!u.fc){a*=2;u.fc=1;float(f.x,f.y-f.h-40,'Colpo critico!','#ffe27a')}else if(u.crit&&Math.random()*100<u.crit){a*=u.cx;float(f.x,f.y-f.h-40,'Critico!','#ffe27a')}if(u.pf.execute&&f.hp<f.max*.3)a*=1+u.pf.execute;const fd=u.pf.pierce?{...f,def:0}:f;
+   const d=dmgVs(fd,a*n*(1+bonus),el);if(u.pf.vamp)heal+=Math.round(d*u.pf.vamp);hitFoe(f,d,el,n>=6||f.weak===el);if(f.weak===el)float(f.x,f.y-f.h-20,'Debolezza!','#fff');
+   if(u.ps==='multi'&&!f.dead){await sleep(140);hitFoe(f,dmgVs(fd,a*n*(1+bonus)*.4,el),el)}
    if(hasPs('stun')&&!f.dead&&Math.random()<.15){f.turns++;float(f.x,f.y-f.h-40,'Rallentato','#ffd0f6')}
    shake=Math.max(shake,n>5?12:6);await sleep(170)}}
- if(heal){team.hp=Math.min(team.max,team.hp+heal);float(150,360,'+'+heal,'#8dffb0',1)}
+ if(heal){heal=Math.round(heal*(1+GT.cure/100));team.hp=Math.min(team.max,team.hp+heal);float(150,360,'+'+heal,'#8dffb0',1)}
  TEAM.forEach(h=>{if(h.cd>0)h.cd--});
+ for(const u of TEAM)for(const a of u.ab){if(--a.c>0)continue;a.c=a.cd;const f=curTarget();if(!f&&['volley','nova','slow'].includes(a.fx))continue;float(u.pos[0],u.pos[1]-125,a.n,'#ffe27a',1);u.lunge=1;await sleep(260);
+  if(a.fx==='volley')alive().forEach(q=>hitFoe(q,dmgVs(q,u.atk*a.v,u.el),u.el));
+  else if(a.fx==='nova')hitFoe(f,dmgVs(f,u.atk*a.v,u.el),u.el,1);
+  else if(a.fx==='slow')alive().forEach(q=>{q.turns++;float(q.x,q.y-q.h-30,'Rallentato','#ffd0f6')});
+  else if(a.fx==='heal'){const v=Math.round(team.max*a.v);team.hp=Math.min(team.max,team.hp+v);float(150,360,'+'+v,'#8dffb0',1)}
+  else if(a.fx==='ward'){guard+=a.v;float(150,340,'Barriera','#9af0ff',1)}
+  else if(a.fx==='haste')u.cd=0;
+  await sleep(240)}
+ if(GT.regen&&team.hp<team.max){const v=Math.round(team.max*GT.regen);team.hp=Math.min(team.max,team.hp+v);float(150,395,'+'+v+' disciplina','#8dffb0')}
  if(hasPs('regen')&&team.hp<team.max){const v=Math.round(team.max*.03*hasPs('regen'));team.hp=Math.min(team.max,team.hp+v);float(150,380,'+'+v+' rigenerazione','#8dffb0')}
  for(let k=0;k<hasPs('clean');k++){const c=CELLS.find(([a,b])=>{const g=grid[a][b];return g&&(g.lk>0||g.bn>0||g.t==='x')});if(c){const g=G(c);g.lk=0;g.bn=0;if(g.t==='x'){g.t='n';g.el=ELS[Math.random()*4|0];delete g.hp}burst(cx(c[0]),cy(...c),'#ff6ad5',12,3)}}
  {let boom=0;CELLS.forEach(([c,r])=>{const g=grid[c][r];if(g.lk>0)g.lk--;if(g.bn>0){g.bn--;if(g.bn===0){boom++;burst(cx(c),cy(c,r),'#ff8a2a',24,6)}}});if(boom){const d=Math.round(team.max*.08*boom);team.hp=Math.max(0,team.hp-d);flash=1;shake=12;float(200,320,'-'+d+' esplosione','#ffb07a',1);if(team.hp<=0){await sleep(600);defeat();return}}}
@@ -1592,7 +1748,8 @@ async function settle(){for(let k=0;k<40;k++){if(!CELLS.some(([c,r])=>Math.abs(g
 function collapse(){pickRail();for(let c=0;c<COLS;c++){const keep=grid[c].filter(g=>g.s>0),miss=rowsOf(c)-keep.length;const add=[...Array(miss)].map((_,i)=>({...newGem(),y:OY-70-(miss-i)*DY}));grid[c]=[...add,...keep];grid[c].forEach(g=>g.s=1)}}
 async function checkWave(enemyTurn){if(!alive().length){await sleep(700);wave++;TEAM.forEach(u=>u.fc=0);if(wave>=stage.waves.length){finish(1);return}loadWave();float(240,200,'Ondata '+(wave+1)+' / '+stage.waves.length,'#fff',1);ensureMove();busy=false;return}
  if(!enemyTurn){ensureMove();busy=false;return}
- for(const f of alive()){f.turns--;if(f.turns<=0){f.atkA=1;await sleep(280);let da=f.atk*Math.pow(.9,hasPs('def'));if(guard>0){da/=2;guard--}da=Math.round(da);team.hp=Math.max(0,team.hp-da);flash=1;shake=10;TEAM.forEach(h=>h.hit=1);float(200,300,'-'+da,'#ff7a7a',1);f.turns=f.cd;if(stage.gim&&stage.gim.atk)applyGim(...stage.gim.atk);await sleep(350);if(team.hp<=0){await sleep(400);defeat();return}}}
+ for(const f of alive()){f.turns--;if(f.turns<=0){f.atkA=1;await sleep(280);if(Math.random()<GT.dodge/100+GT.evade){float(200,300,'Schivato!','#9af0ff',1);f.turns=f.cd;await sleep(300);continue}let da=f.atk*Math.pow(.9,hasPs('def'))*(1-GT.def/100)*GT.guard;if(guard>0){da/=2;guard--}da=Math.round(da);team.hp=Math.max(0,team.hp-da);flash=1;shake=10;TEAM.forEach(h=>h.hit=1);float(200,300,'-'+da,'#ff7a7a',1);f.turns=f.cd;if(stage.gim&&stage.gim.atk)applyGim(...stage.gim.atk);TEAM.forEach(u=>{if(u.pf.thorns&&!f.dead)hitFoe(f,dmgVs(f,u.atk*u.pf.thorns,u.el),u.el)});await sleep(350);if(team.hp<=0&&GT.revive&&!GT.used){GT.used=1;team.hp=Math.round(team.max*GT.revive);float(200,280,'Rinascita!','#ffe27a',1);await sleep(400)}if(team.hp<=0){await sleep(400);defeat();return}}}
+ if(!alive().length){checkWave(false);return}
  ensureMove();busy=false}
 /* fine livello: stelle, oro, EXP con le curve originali, oggetto trovato */
 function recruitCheck(){const h=HEROES.find(x=>!x.start&&joinStage(x)===stage.id);if(!h)return null;const st=S.heroes[h.id];
@@ -1633,6 +1790,7 @@ function draw(){t++;ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shak
  TEAM.map((h,i)=>i).sort((a,b)=>TEAM[a].pos[1]-TEAM[b].pos[1]).forEach(i=>{const h=TEAM[i],[x,y]=h.pos;h.lunge=Math.max(0,h.lunge-.06);h.hit=Math.max(0,h.hit-.05);const L=Math.sin(h.lunge*Math.PI);
   ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(x+L*60,y+2,30,7,0,0,7);ctx.fill();
   if(h.img.complete&&h.img.naturalWidth){const s=Math.min(100/h.img.naturalHeight,150/h.img.naturalWidth)*(HSZ[h.id]||1),br=1+Math.sin(t/14+i)*.02;ctx.save();ctx.translate(x+L*60+(h.hit?Math.sin(t)*4:0),y);ctx.scale(s*(1/br),s*br);if(h.hit>0)ctx.filter=`brightness(${1+h.hit*2}) saturate(.4)`;ctx.drawImage(h.img,-h.img.naturalWidth/2,-h.img.naturalHeight);ctx.restore()}
+  if(h.ab&&h.ab.length){const q=h.ab.reduce((m,v)=>v.c<m.c?v:m),rd=q.c<=1;ctx.save();ctx.beginPath();ctx.arc(x-30,y-98,10,0,7);ctx.fillStyle=rd?'#ffe27a':'#000b';ctx.fill();ctx.strokeStyle='#ffe27a';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=rd?'#2a1a05':'#ffe27a';ctx.font='900 11px Nunito';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(rd?'⚡':q.c,x-30,y-97);ctx.restore()}
   const bx=x+30,by=y-98,ready=h.cd===0;ctx.beginPath();ctx.arc(bx,by,12,0,7);ctx.fillStyle=ready?`hsl(45 100% ${60+10*Math.sin(t/6)}%)`:'#000b';ctx.fill();ctx.strokeStyle=ready?'#fff':EL[h.el].c;ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle=ready?'#3a2400':'#fff';ctx.font='900 13px Nunito';ctx.textAlign='center';ctx.fillText(ready?'!':h.cd,bx,by+5);
   if(h.say){h.say.l-=.006;if(h.say.l<=0)h.say=null;else{ctx.save();ctx.globalAlpha=Math.min(1,h.say.l*4);ctx.font='800 13px Nunito';const lines=[];let ln='';h.say.s.split(' ').forEach(w=>{if(ctx.measureText(ln+' '+w).width>170&&ln){lines.push(ln);ln=w}else ln=ln?ln+' '+w:w});lines.push(ln);
