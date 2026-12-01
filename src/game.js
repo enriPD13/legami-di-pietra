@@ -109,7 +109,7 @@ const ITEMS=[
 ].map(([id,g,cls,atk,hp,price,n,k])=>({id,g,cls,atk,hp,price,n,k}));
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 /* oggetti con illustrazione (le altre arriveranno a blocchi) */
-const ITEM_ART=new Set([1,2,3,17]);
+const ITEM_ART=new Set([1,2,3,4,9,10,11,12,13,14,15,16,17,18,19,20,22,23,45,47,48,49,51,52,61,62,80,83,90,93,96,99]);
 const SHOP_BY_CH={1:[1,2,3,5,6,7,9,10,11,13,14,15,17,18,33,34,37,38,39,40,41,42],2:[4,8,12,16,20,19,35,58,45,46,47,48],3:[49,50,51,52,57,59,60,61,62,63,64],4:[80,81,82,83,84,85]};
 /* gli oggetti di grado 4 e 5 non si comprano con l'oro: arrivano da forziere d'ossidiana e offerte in diamanti */
 const chDone=n=>(S.stars[n+'-6']||0)>0;
