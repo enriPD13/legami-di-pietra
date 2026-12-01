@@ -416,6 +416,16 @@ nav button{min-height:50px;font-size:11px!important}
 /* oggetti evoluti: 1 stella verde, 2 viola, 3 arancio */
 .cc.is1,.slot.is1,.eqrow.is1,.item.is1{border-color:#4fd16a!important}.cc.is2,.slot.is2,.eqrow.is2,.item.is2{border-color:#b06aff!important}.cc.is3,.slot.is3,.eqrow.is3,.item.is3{border-color:#ff9a3a!important;box-shadow:0 0 12px #ff9a3a66}
 .cc.is1{background:linear-gradient(160deg,#4fd16a44,#1a1130 60%)}.cc.is2{background:linear-gradient(160deg,#b06aff55,#1a1130 60%)}.cc.is3{background:linear-gradient(160deg,#ff9a3a66,#1a1130 60%)}
+
+/* spazio per la barra di stato dell'iPhone (ora, batteria): nessun contenuto ci finisce sotto */
+header{padding-top:calc(12px + env(safe-area-inset-top))!important}
+.pt.ill{background-position:center top}
+/* battaglia a tutto schermo: niente titolo, niente bordi, campo e tabellone il più grandi possibile */
+body.inbattle header{display:none}
+body.inbattle .app{min-height:100dvh}
+body.inbattle #v-battle{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;justify-content:center;align-items:flex-start;min-height:100dvh;box-sizing:border-box}
+body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 480 / 860));border:0;border-radius:0;box-shadow:none}
+@supports not (height:100dvh){body.inbattle #stage{width:min(100%,calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 480 / 860))}}
 </style>
 </head>
 <body>
@@ -445,7 +455,6 @@ nav button{min-height:50px;font-size:11px!important}
   <div id="stage"><canvas id="cv"></canvas><div class="splash" id="splash"></div><button id="retire" type="button">Ritirati</button>
     <div class="over" id="over"><div id="overIn"></div></div>
   </div>
-  <p class="note" style="margin:8px 4px">Collega 3 o più gemme dello stesso colore. Tocca un nemico per sceglierlo come bersaglio. Quando un'eroina ha il simbolo dorato, toccala per usare la sua abilità.</p>
 </section>
 
 <section id="v-team"><h2 class="albtitle">Album</h2><div id="team"></div><button class="btn2" id="wipe" type="button">Azzera progressi</button></section>
@@ -481,6 +490,8 @@ const HEROES=[
 /* personaggi reclutabili: uno per mondo, parodie di figure celebri o di stereotipi di genere.
    join = livello boss del capitolo; need = stelle minime nei livelli 1-5 del capitolo (più alta per i più rari) */
 HEROES.forEach(h=>{h.start=1});
+/* correzione di scala delle chibi in battaglia, perché abbiano tutte un'altezza simile */
+const HSZ={aurea:1.1,silvana:1.18,nerea:1.05,cesare:1.02,cleopatra:1.22,elena:1.12,tomoe:1.18,kaori:1.1,rancore:1.02,ix9:1.08};
 HEROES.push(
  {id:'bramante',name:'Sir Bramante',el:'light',cls:1,key:1,r:1,chibi:'bramanteChibi',card:'bramanteCard',ch:1,need:8,
   sk:{id:'guard',n:'Scudo d\'onore',d:'Per i prossimi 2 attacchi nemici la squadra subisce metà danni.',cd:4},
@@ -627,7 +638,7 @@ const STAGES=[
 Object.entries(EN).forEach(([k,f])=>{if(!IMG[f.img]){IMG[f.img]=new Image();IMG[f.img].src='img/spr_'+f.img+'.webp'}});
 function spriteOf(f){const b=IMG[f.img];return b&&b.complete&&b.naturalWidth?b:null}
 /* storia: dialoghi prima e dopo ogni livello (mostrati la prima volta, rivedibili dalla scheda del livello) */
-const SPK={brace:{n:'Brace',hero:'warriorChibi',side:'l'},aurea:{n:'Aurea',hero:'rogueChibi',side:'l'},silvana:{n:'Silvana',hero:'archerChibi',side:'l'},nerea:{n:'Nerea',hero:'mageChibi',side:'l'},
+const SPK={brace:{n:'Brace',img:'pt_brace',side:'l'},aurea:{n:'Aurea',img:'pt_aurea',side:'l'},silvana:{n:'Silvana',img:'pt_silvana',side:'l'},nerea:{n:'Nerea',img:'pt_nerea',side:'l'},
  lumen:{n:'Gufo Lumen',img:'pt_lumen',side:'r'},coll:{n:'???',img:'pt_collezionista',side:'r'},coll2:{n:'Il Collezionista',img:'pt_collezionista',side:'r'},gnocco:{n:'Gnocco',img:'pt_gnocco',side:'r'},
  treant:{n:'Treant antico',ill:'treant',side:'r'},drago:{n:'Drago elementale',ill:'dragon',side:'r'},treantC:{n:'Treant di cristallo',ill:'treant',hue:150,sat:1.6,side:'r'},
  goblin:{n:'Goblin silvano',ill:'goblin',side:'r'},goblinF:{n:'Goblin delle ceneri',ill:'goblin',hue:-95,sat:1.1,side:'r'},goblinS:{n:'Goblin del cielo',ill:'goblin',hue:110,sat:1.2,side:'r'},
@@ -897,7 +908,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 function setGold(){$('goldv').textContent=S.gold.toLocaleString('it-IT')}
 /* navigazione */
-function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
+function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');document.body.classList.toggle('inbattle',v==='battle');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
  if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
@@ -1459,7 +1470,7 @@ function draw(){t++;ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shak
    if(f.weak){ctx.fillStyle=EL[f.weak].c;ctx.beginPath();for(let q=0;q<6;q++){const a=Math.PI/3*q;ctx.lineTo(Math.min(W-9,f.x+bw/2+12)+7*Math.cos(a),top-9+7*Math.sin(a))}ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()}}});
  TEAM.map((h,i)=>i).sort((a,b)=>TEAM[a].pos[1]-TEAM[b].pos[1]).forEach(i=>{const h=TEAM[i],[x,y]=h.pos;h.lunge=Math.max(0,h.lunge-.06);h.hit=Math.max(0,h.hit-.05);const L=Math.sin(h.lunge*Math.PI);
   ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(x+L*60,y+2,30,7,0,0,7);ctx.fill();
-  if(h.img.complete&&h.img.naturalWidth){const s=Math.min(100/h.img.naturalHeight,125/h.img.naturalWidth),br=1+Math.sin(t/14+i)*.02;ctx.save();ctx.translate(x+L*60+(h.hit?Math.sin(t)*4:0),y);ctx.scale(s*(1/br),s*br);if(h.hit>0)ctx.filter=`brightness(${1+h.hit*2}) saturate(.4)`;ctx.drawImage(h.img,-h.img.naturalWidth/2,-h.img.naturalHeight);ctx.restore()}
+  if(h.img.complete&&h.img.naturalWidth){const s=Math.min(100/h.img.naturalHeight,150/h.img.naturalWidth)*(HSZ[h.id]||1),br=1+Math.sin(t/14+i)*.02;ctx.save();ctx.translate(x+L*60+(h.hit?Math.sin(t)*4:0),y);ctx.scale(s*(1/br),s*br);if(h.hit>0)ctx.filter=`brightness(${1+h.hit*2}) saturate(.4)`;ctx.drawImage(h.img,-h.img.naturalWidth/2,-h.img.naturalHeight);ctx.restore()}
   const bx=x+30,by=y-98,ready=h.cd===0;ctx.beginPath();ctx.arc(bx,by,12,0,7);ctx.fillStyle=ready?`hsl(45 100% ${60+10*Math.sin(t/6)}%)`:'#000b';ctx.fill();ctx.strokeStyle=ready?'#fff':EL[h.el].c;ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle=ready?'#3a2400':'#fff';ctx.font='900 13px Nunito';ctx.textAlign='center';ctx.fillText(ready?'!':h.cd,bx,by+5);
   if(h.say){h.say.l-=.006;if(h.say.l<=0)h.say=null;else{ctx.save();ctx.globalAlpha=Math.min(1,h.say.l*4);ctx.font='800 13px Nunito';const lines=[];let ln='';h.say.s.split(' ').forEach(w=>{if(ctx.measureText(ln+' '+w).width>170&&ln){lines.push(ln);ln=w}else ln=ln?ln+' '+w:w});lines.push(ln);

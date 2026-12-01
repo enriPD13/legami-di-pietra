@@ -16,6 +16,8 @@ const HEROES=[
 /* personaggi reclutabili: uno per mondo, parodie di figure celebri o di stereotipi di genere.
    join = livello boss del capitolo; need = stelle minime nei livelli 1-5 del capitolo (più alta per i più rari) */
 HEROES.forEach(h=>{h.start=1});
+/* correzione di scala delle chibi in battaglia, perché abbiano tutte un'altezza simile */
+const HSZ={aurea:1.1,silvana:1.18,nerea:1.05,cesare:1.02,cleopatra:1.22,elena:1.12,tomoe:1.18,kaori:1.1,rancore:1.02,ix9:1.08};
 HEROES.push(
  {id:'bramante',name:'Sir Bramante',el:'light',cls:1,key:1,r:1,chibi:'bramanteChibi',card:'bramanteCard',ch:1,need:8,
   sk:{id:'guard',n:'Scudo d\'onore',d:'Per i prossimi 2 attacchi nemici la squadra subisce metà danni.',cd:4},
@@ -162,7 +164,7 @@ const STAGES=[
 Object.entries(EN).forEach(([k,f])=>{if(!IMG[f.img]){IMG[f.img]=new Image();IMG[f.img].src='img/spr_'+f.img+'.webp'}});
 function spriteOf(f){const b=IMG[f.img];return b&&b.complete&&b.naturalWidth?b:null}
 /* storia: dialoghi prima e dopo ogni livello (mostrati la prima volta, rivedibili dalla scheda del livello) */
-const SPK={brace:{n:'Brace',hero:'warriorChibi',side:'l'},aurea:{n:'Aurea',hero:'rogueChibi',side:'l'},silvana:{n:'Silvana',hero:'archerChibi',side:'l'},nerea:{n:'Nerea',hero:'mageChibi',side:'l'},
+const SPK={brace:{n:'Brace',img:'pt_brace',side:'l'},aurea:{n:'Aurea',img:'pt_aurea',side:'l'},silvana:{n:'Silvana',img:'pt_silvana',side:'l'},nerea:{n:'Nerea',img:'pt_nerea',side:'l'},
  lumen:{n:'Gufo Lumen',img:'pt_lumen',side:'r'},coll:{n:'???',img:'pt_collezionista',side:'r'},coll2:{n:'Il Collezionista',img:'pt_collezionista',side:'r'},gnocco:{n:'Gnocco',img:'pt_gnocco',side:'r'},
  treant:{n:'Treant antico',ill:'treant',side:'r'},drago:{n:'Drago elementale',ill:'dragon',side:'r'},treantC:{n:'Treant di cristallo',ill:'treant',hue:150,sat:1.6,side:'r'},
  goblin:{n:'Goblin silvano',ill:'goblin',side:'r'},goblinF:{n:'Goblin delle ceneri',ill:'goblin',hue:-95,sat:1.1,side:'r'},goblinS:{n:'Goblin del cielo',ill:'goblin',hue:110,sat:1.2,side:'r'},
@@ -432,7 +434,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 function setGold(){$('goldv').textContent=S.gold.toLocaleString('it-IT')}
 /* navigazione */
-function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
+function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');document.body.classList.toggle('inbattle',v==='battle');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
  if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */

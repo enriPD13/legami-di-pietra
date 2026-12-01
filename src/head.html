@@ -416,6 +416,16 @@ nav button{min-height:50px;font-size:11px!important}
 /* oggetti evoluti: 1 stella verde, 2 viola, 3 arancio */
 .cc.is1,.slot.is1,.eqrow.is1,.item.is1{border-color:#4fd16a!important}.cc.is2,.slot.is2,.eqrow.is2,.item.is2{border-color:#b06aff!important}.cc.is3,.slot.is3,.eqrow.is3,.item.is3{border-color:#ff9a3a!important;box-shadow:0 0 12px #ff9a3a66}
 .cc.is1{background:linear-gradient(160deg,#4fd16a44,#1a1130 60%)}.cc.is2{background:linear-gradient(160deg,#b06aff55,#1a1130 60%)}.cc.is3{background:linear-gradient(160deg,#ff9a3a66,#1a1130 60%)}
+
+/* spazio per la barra di stato dell'iPhone (ora, batteria): nessun contenuto ci finisce sotto */
+header{padding-top:calc(12px + env(safe-area-inset-top))!important}
+.pt.ill{background-position:center top}
+/* battaglia a tutto schermo: niente titolo, niente bordi, campo e tabellone il più grandi possibile */
+body.inbattle header{display:none}
+body.inbattle .app{min-height:100dvh}
+body.inbattle #v-battle{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;justify-content:center;align-items:flex-start;min-height:100dvh;box-sizing:border-box}
+body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 480 / 860));border:0;border-radius:0;box-shadow:none}
+@supports not (height:100dvh){body.inbattle #stage{width:min(100%,calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 480 / 860))}}
 </style>
 </head>
 <body>
@@ -445,7 +455,6 @@ nav button{min-height:50px;font-size:11px!important}
   <div id="stage"><canvas id="cv"></canvas><div class="splash" id="splash"></div><button id="retire" type="button">Ritirati</button>
     <div class="over" id="over"><div id="overIn"></div></div>
   </div>
-  <p class="note" style="margin:8px 4px">Collega 3 o più gemme dello stesso colore. Tocca un nemico per sceglierlo come bersaglio. Quando un'eroina ha il simbolo dorato, toccala per usare la sua abilità.</p>
 </section>
 
 <section id="v-team"><h2 class="albtitle">Album</h2><div id="team"></div><button class="btn2" id="wipe" type="button">Azzera progressi</button></section>
