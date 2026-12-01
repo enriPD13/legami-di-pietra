@@ -64,3 +64,15 @@
 94 mcp-claude-in-chrome-blob-1796138920288-r6g7bn-58a2b299.png
 100 mcp-claude-in-chrome-blob-1796139063515-sl4x8c-6fd670cf.png
 81 mcp-claude-in-chrome-blob-1796139063516-1vqho2-64e2139c.png
+111 mcp-claude-in-chrome-blob-1796139262833-2jn770-44b87a5e.png
+110 mcp-claude-in-chrome-blob-1796139348439-qolg38-cd5df175.png
+112 mcp-claude-in-chrome-blob-1796139435867-xoet4t-006b4323.png
+113 mcp-claude-in-chrome-blob-1796139520983-r9nkyv-f0ab81e2.png
+114 mcp-claude-in-chrome-blob-1796139607767-ata0ah-5ad9e9e6.png
+115 mcp-claude-in-chrome-blob-1796139694482-wenkvj-e8f5e392.png
+120 mcp-claude-in-chrome-blob-1796139782635-yjq5fj-996d60a3.png
+121 mcp-claude-in-chrome-blob-1796139867698-diev2u-db7efbac.png
+122 mcp-claude-in-chrome-blob-1796139952693-18kd0g-a6282f5c.png
+123 mcp-claude-in-chrome-blob-1796140039272-p1oiny-a4e90ab2.png
+124 mcp-claude-in-chrome-blob-1796140124878-hqdzf7-c1a0cbb1.png
+125 mcp-claude-in-chrome-blob-1796140210752-v8ktr9-dd227aa2.png
