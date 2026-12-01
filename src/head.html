@@ -470,6 +470,14 @@ body.inbattle #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - en
 
 /* personaggi scontornati nei dialoghi: nessun riquadro, si vede lo sfondo */
 .pt.cut{background-color:transparent!important;background-position:center bottom!important;background-size:contain!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0;width:130px;height:150px;margin-top:-70px;filter:drop-shadow(0 4px 6px #000a)}
+
+/* riepilogo squadra */
+.tsum{margin:10px 0 4px;padding:10px;border-radius:14px;background:#0006;border:1px solid #e8b85a44}.tsum .sub{margin:0 0 8px}
+.tsum-top{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tsum-top div{background:#1a1130;border-radius:10px;padding:6px 10px}.tsum-top span{display:block;font-size:11px;color:var(--mute)}.tsum-top b{font:900 22px Cinzel,serif;color:#ffe08a}
+.tsum-el{margin:8px 0;display:flex;flex-direction:column;gap:4px}.tel{display:grid;grid-template-columns:54px 1fr 92px;gap:6px;align-items:center;font-size:12px}.tel span{color:var(--c);font-weight:900}.tel i{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden}.tel em{display:block;height:100%;background:var(--c);border-radius:4px}.tel b{text-align:right;font-size:12px}
+.tsum-sk,.tsum-bn{margin-top:8px}.tsum-sk>b,.tsum-bn>b{display:block;font-size:13px;color:#ffe08a;margin-bottom:4px}
+.tsk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px solid #ffffff10}.tsk .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--c);color:#1a1030;font:900 12px/20px Nunito;text-align:center}.tsk b{display:block;font-size:12.5px}.tsk small{display:block;font-size:11.5px;color:var(--mute);line-height:1.3}
+.tsum-bn ul{margin:0;padding-left:18px;font-size:12px;line-height:1.45}
 </style>
 </head>
 <body>
