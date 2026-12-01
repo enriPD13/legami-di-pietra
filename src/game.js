@@ -536,7 +536,7 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Prossim
 document.querySelectorAll('[data-side=missions]').forEach(b=>b.onclick=()=>{const rows=Object.entries(CHAPTERS).map(([c,ch])=>{const ss=STAGES.filter(s=>s.ch==c&&!s.world),st=ss.reduce((a,s)=>a+(S.stars[s.id]||0),0);return`<li>${esc(ch.n)}<b>${st} / ${ss.length*3} ★</b></li>`}).join('');
  $('modalBox').innerHTML=`<h2>Missioni</h2><ul class="rew" style="max-width:none">${rows}<li>Personaggi reclutati<b>${HEROES.filter(owned).length} / ${HEROES.length}</b></li><li>Personaggi evoluti<b>${HEROES.filter(h=>hev(h)>0).length}</b></li><li>Oggetti posseduti<b>${S.inv.length}</b></li></ul><div class="row2"><button type="button" class="btn" id="cls">Chiudi</button></div>`;$('modal').classList.add('on');$('cls').onclick=closeModal});
 document.querySelectorAll('[data-side=notice]').forEach(b=>b.onclick=()=>{$('modalBox').innerHTML=`<h2>Avvisi</h2><ul class="rew" style="max-width:none">${NEWS.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="row2"><button type="button" class="btn" id="cls">Chiudi</button></div>`;$('modal').classList.add('on');$('cls').onclick=closeModal});
-function closeModal(){$('modal').classList.remove('on','big')}
+function closeModal(){$('modal').classList.remove('on','big','itemd')}
 $('fs').onclick=()=>$('fs').classList.remove('on');$('sheetBg').onclick=closeSheet;
 $('modal').onclick=ev=>{if(ev.target.id==='modal')closeModal()};
 let shopTab='buy';

@@ -69,18 +69,18 @@ function itemAlbum(l){return`<div class="igrid">${l.map(x=>{const id=x.item,it=I
 /* ---- dettaglio oggetto ---- */
 function openItemCard(cid){const x=CARD[cid],id=x.item,it=ITEM[id],n=itemCopies(id),k=itemEvoCost(id),offers=itemOffers(id),q=GQ[it.g];
  const best=k.b?invItem(k.b.u):null,by=k.b&&equippedBy(k.b.u),cur=best||it;
- const lines=[1,2,3].map(i=>`<li class="${k.b&&k.s>=i?'on':''}"><span>${'★'.repeat(i)}</span>Statistiche ×${ISTAR[i]}${k.b&&k.s>=i?'':' <em>· si sblocca fondendo copie</em>'}</li>`).join('');
+ const chips=[1,2,3].map(i=>`<span class="${k.b&&k.s>=i?'on':''}">${'★'.repeat(i)}<small>×${ISTAR[i]}</small></span>`).join('');
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button>
- <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}</b><span>${q.n} · ${RAR[x.r].s}</span></div>
+ <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}</b><span>${q.n} · ${RAR[x.r].s} · ${CLS[it.cls]}</span></div>
  <div class="idb"><div id="czoom">${itemTile(id,{big:1})}</div><div class="ids">
   <div class="ist"><span>${it.atk?'Attacco':'Salute'}</span><b>+${it.atk?cur.atk:cur.hp}</b></div>
-  <div class="ist"><span>Classe</span><b>${CLS[it.cls]}</b></div>
   <div class="ist"><span>Possedute</span><b>${n}</b></div>
-  ${by?`<div class="ist"><span>Equipaggiato su</span><b>${esc(by.name)}</b></div>`:''}</div></div>
- <ul class="iabl">${lines}</ul>
- ${k.b&&k.s<3?`<div class="evbar"><i style="width:${Math.min(100,(n-1)/k.n*100)}%"></i><span>Copie da fondere ${Math.max(0,n-1)} / ${k.n}</span></div>
- <button type="button" class="btn wide evbtn" id="evgo"${canEvolveItem(id)?'':' disabled'}>Fondi · ${k.n} copie + ${k.g.toLocaleString('it-IT')} oro</button>`:k.b?'<p class="note">Stelle massime raggiunte.</p>':'<p class="note">Non ne hai copie: compralo nel Negozio, trovalo in battaglia o nelle buste.</p>'}
- ${offersHTML(offers,'i')}<p class="note">Oggetti della propria classe al 100%, di un'altra al 50%. Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p></div>`;
- $('modal').classList.add('on','big');$('cls').onclick=closeModal;bindOffers($('modalBox'),offers,'i',()=>setTimeout(()=>openItemCard(cid),500));
+  ${by?`<div class="ist"><span>Su</span><b>${esc(by.name)}</b></div>`:''}
+  <div class="iabl">${chips}</div></div></div>
+ ${k.b&&k.s<3?`<div class="evbar"><i style="width:${Math.min(100,Math.max(0,n-1)/k.n*100)}%"></i><span>Copie da fondere ${Math.max(0,n-1)} / ${k.n}</span></div>
+ <button type="button" class="btn wide evbtn" id="evgo"${canEvolveItem(id)?'':' disabled'}>Fondi · ${k.n} copie + ${k.g.toLocaleString('it-IT')} oro</button>`:k.b?'<p class="note">Stelle massime raggiunte.</p>':'<p class="note">Non ne hai copie: Negozio, battaglie o buste.</p>'}
+ ${offers.slice(0,2).map((o,i)=>`<button type="button" class="btn2 wide sm2" data-offer="i${i}">${esc(o.t)}</button>`).join('')}
+ <p class="note inote">Propria classe 100%, altre 50% · Buste: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n.replace('Busta ','')).join(', ')} · ◈ ${PTS_COST[x.r]}</p></div>`;
+ $('modal').classList.add('on','big','itemd');$('cls').onclick=closeModal;bindOffers($('modalBox'),offers,'i',()=>setTimeout(()=>openItemCard(cid),500));
  $('czoom').onclick=()=>{if(!ITEM_ART.has(id))return;const f=$('fs');f.innerHTML=`<img src="img/item_${id}.jpg" alt="${esc(it.n)}">`;f.classList.add('on')};
  if($('evgo'))$('evgo').onclick=async()=>{if(!doEvolveItem(id))return;closeModal();await evoAnim(itemTile(id,{big:1}),it.n+' '+'★'.repeat(itemBase(id).s),'Statistiche ×'+ISTAR[itemBase(id).s]);openItemCard(cid)}}
