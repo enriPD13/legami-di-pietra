@@ -30,7 +30,7 @@ function refTeam(i){const c=MAIN[i].ch,L=Math.round(lvAt(i-1));
  return{atk:pool.reduce((a,h)=>a+h.atk,0)/4+wAtk,hp:pool.reduce((a,h)=>a+h.hp+gHp,0)}}
 /* fattori tarati con le simulazioni (bot attento e bot distratto, 10+10 partite per livello) */
 /* correzione per mondo: le meccaniche della board (bombe ardenti, sigilli, muri) pesano in modo diverso; i mondi futuri partono da 1 */
-const WTUNE={1:1.4,2:1,3:1.1,4:1,5:.8,6:.7,7:1.4,8:.75,9:.75,10:1.3,11:2},BTUNE={1:1.35,2:1,3:.85,4:.6,5:.6,6:.85,7:1.1,8:.9,9:1,10:1.6,11:2.4};
+const WTUNE={1:1.4,2:1,3:1.1,4:1,5:.8,6:.7,7:1.4,8:.75,9:.75,10:1.3,11:2},BTUNE={1:1.35,2:1,3:.85,4:.65,5:.6,6:1.1,7:1.5,8:1.3,9:1.3,10:2,11:2.9};
 const hpF=(c,boss)=>(c<=3?1.05:c<=9?1.4:1.3)*(boss?1.05:1),atF=(boss,c)=>boss?1.3:c>=7?2.4:2;
 function rebalance(){
  STAGES.forEach(st=>{if(st.world)return;const i=st.mi,c=st.ch,s=+st.id.split('-')[1]-1,boss=!!st.boss,ref=refTeam(i);

@@ -5,8 +5,8 @@ window.setTimeout=(f,ms,...a)=>ST(f,0,...a);
 window.requestAnimationFrame=()=>0;
 playDialog=()=>Promise.resolve();cardReveal=()=>Promise.resolve();evoAnim=()=>Promise.resolve();toast=()=>{};
 if(typeof clGain==='function')clGain=()=>Promise.resolve();
-defeat=()=>finish(0);window.__NOSUPCUT=1;window.__NOV1=1;
-const _fin=finish;finish=function(w,r){window.__R={win:w,moves,hp:team.hp/team.max,wave,obj:typeof starObj==='function'?starObj():null};return _fin(w,r)};
+defeat=()=>finish(0);{const sd=supDo;supDo=async u=>{window.__SUPC=(window.__SUPC||0)+1;return sd(u)}}window.__NOSUPCUT=1;window.__NOV1=1;
+const _fin=finish;finish=function(w,r){window.__SUPN=(window.__SUPN||0);window.__R={sup:window.__SUPC||0,win:w,moves,hp:team.hp/team.max,wave,obj:typeof starObj==='function'?starObj():null};return _fin(w,r)};
 const idle=()=>new Promise(res=>{const k=()=>{if(window.__R||!busy)res();else ST(k,0)};k()});
 const tick=()=>new Promise(r=>ST(r,0));
 /* stima del danno di una catena */
@@ -19,7 +19,7 @@ function pickGood(){const all=allChains(7);let best=null,bs=-1;for(const c of al
 function pickCasual(){const all=allChains(5);if(!all.length)return null;let best=null,bs=-1;for(let k=0;k<3;k++){const c=all[Math.random()*all.length|0];const s=est(c);if(s>bs){bs=s;best=c}}return best}
 function wantSkill(u,good){if(u.cd>0)return false;if(!good)return true;const id=u.sk.id;
  if(id==='heal')return team.hp<team.max*.6;if(id==='guard')return alive().some(f=>f.turns<=1);if(id==='aura')return team.hp>team.max*.3;return true}
-async function fight(i,good){window.__R=null;stageIdx=i;startStage(i);await idle();let guardN=0;
+async function fight(i,good){window.__R=null;window.__SUPC=0;stageIdx=i;startStage(i);await idle();let guardN=0;
  while(!window.__R&&guardN++<400){
   const u=TEAM.find(u=>wantSkill(u,good));if(u){await useSkill(u);await idle();continue}
   const c=good?pickGood():pickCasual();if(!c){await tick();continue}
@@ -52,7 +52,8 @@ window.__campaign=async(o={})=>{const good=o.good!==false,log=[];S.seen=S.seen||
  window.__snaps=window.__snaps||{};for(let i=o.from||0;i<=last;i++){const s=STAGES[i];let att=0,wins=0,farm=0,res=null,mv=[],hp=[];await step();autoTeam();autoEquip();const pre=snap();window.__snaps[i]=JSON.stringify(S);
   while(att<(o.maxAtt||14)){if(att)await step();att++;res=await fight(i,good);if(res.win){wins++;mv.push(res.moves);hp.push(res.hp);break}
    if(att%2===0&&i>0){for(let k=0;k<2;k++){await step();const r2=await fight(i-1,good);farm++}}}
-  log.push({id:s.id,boss:s.boss,att,farm,win:wins,mv:mv[0],hp:hp.length?Math.round(hp[0]*100):null,stars:S.stars[s.id]||0,pre,battles,day:simDay});
+  log.push({sup:res&&res.sup,id:s.id,boss:s.boss,att,farm,win:wins,mv:mv[0],hp:hp.length?Math.round(hp[0]*100):null,stars:S.stars[s.id]||0,pre,battles,day:simDay});
+  console.log('LV '+s.id+' tent.'+att+' vinto:'+wins+' mosse:'+mv[0]+' supreme:'+(res&&res.sup));
   if(!wins&&o.stopOnFail)break}
  return log};
 /* prova ripetuta di un livello con uno stato dato */

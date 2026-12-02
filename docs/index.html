@@ -1866,7 +1866,7 @@ function refTeam(i){const c=MAIN[i].ch,L=Math.round(lvAt(i-1));
  return{atk:pool.reduce((a,h)=>a+h.atk,0)/4+wAtk,hp:pool.reduce((a,h)=>a+h.hp+gHp,0)}}
 /* fattori tarati con le simulazioni (bot attento e bot distratto, 10+10 partite per livello) */
 /* correzione per mondo: le meccaniche della board (bombe ardenti, sigilli, muri) pesano in modo diverso; i mondi futuri partono da 1 */
-const WTUNE={1:1.4,2:1,3:1.1,4:1,5:.8,6:.7,7:1.4,8:.75,9:.75,10:1.3,11:2},BTUNE={1:1.35,2:1,3:.85,4:.6,5:.6,6:.85,7:1.1,8:.9,9:1,10:1.6,11:2.4};
+const WTUNE={1:1.4,2:1,3:1.1,4:1,5:.8,6:.7,7:1.4,8:.75,9:.75,10:1.3,11:2},BTUNE={1:1.35,2:1,3:.85,4:.65,5:.6,6:1.1,7:1.5,8:1.3,9:1.3,10:2,11:2.9};
 const hpF=(c,boss)=>(c<=3?1.05:c<=9?1.4:1.3)*(boss?1.05:1),atF=(boss,c)=>boss?1.3:c>=7?2.4:2;
 function rebalance(){
  STAGES.forEach(st=>{if(st.world)return;const i=st.mi,c=st.ch,s=+st.id.split('-')[1]-1,boss=!!st.boss,ref=refTeam(i);
@@ -2178,9 +2178,9 @@ const SUP={
  ix9:{n:'Protocollo Omega',k:'colors',need:4,c:['#ffffff','#6ad0ff'],p:'light',d:'Riempi attaccando con tutti e 4 i colori. Cinque raffiche laser (ATK ×2,5 ciascuna).'}};
 const supOk=h=>!!SUP[h.id]&&(hr(h)>=3||hev(h)>=3);
 let SUPS={};
-function supReset(){SUPS={atk:0,crit:0,und:0,hot:0,hotv:0};TEAM.forEach(u=>{u.sp=0;u.spc=0;u.spCol=new Set();u.spLow=0;u.supOn=supOk(u.h)})}
+function supReset(){SUPS={atk:0,crit:0,und:0,hot:0,hotv:0,wave:-1};TEAM.forEach(u=>{u.sp=0;u.spc=0;u.spCol=new Set();u.spLow=0;u.spM=1;u.supOn=supOk(u.h)})}
 const supAtkM=()=>SUPS.atk>0?1.3:1,supCritOn=()=>SUPS.crit>0;
-function supAdd(u,v){if(!u.supOn||u.sp>=1)return;const s=SUP[u.id];u.spc+=v;u.sp=Math.min(1,u.spc/s.need);if(u.sp>=1)float(u.pos[0],u.pos[1]-130,'Suprema pronta!','#ffe27a',1)}
+function supAdd(u,v){if(!u.supOn||u.sp>=1)return;const s=SUP[u.id];u.spc+=v;u.sp=Math.min(1,u.spc/(s.need*u.spM));if(u.sp>=1)float(u.pos[0],u.pos[1]-130,'Suprema pronta!','#ffe27a',1)}
 function supEv(k,o={}){if(!TEAM.length)return;TEAM.forEach(u=>{if(!u.supOn)return;const s=SUP[u.id];
  if(s.k==='el'&&k==='move')supAdd(u,o.counts[s.el]||0);
  if(s.k==='skill'&&k==='skill')supAdd(u,1);
@@ -2190,7 +2190,7 @@ function supEv(k,o={}){if(!TEAM.length)return;TEAM.forEach(u=>{if(!u.supOn)retur
  if(s.k==='weak'&&k==='weak')supAdd(u,1);
  if(s.k==='long'&&k==='move'&&o.len>=6)supAdd(u,1);
  if(s.k==='clean'&&k==='clean')supAdd(u,o.n||1);
- if(s.k==='colors'&&k==='move'&&u.sp<1){Object.keys(o.counts).forEach(e=>u.spCol.add(e));u.spc=u.spCol.size;u.sp=Math.min(1,u.spc/4);if(u.sp>=1)float(u.pos[0],u.pos[1]-130,'Suprema pronta!','#ffe27a',1)}
+ if(s.k==='colors'&&k==='move'&&u.sp<1){Object.keys(o.counts).forEach(e=>u.spCol.add(e));u.spc=u.spCol.size;u.sp=Math.min(1,u.spc/(4*u.spM));if(u.sp>=1)float(u.pos[0],u.pos[1]-130,'Suprema pronta!','#ffe27a',1)}
  if(s.k==='low'&&!u.spLow){const r=team.hp/team.max;u.sp=Math.max(u.sp,Math.min(.99,(1-r)/(1-s.v)));if(r<s.v&&team.hp>0){u.sp=1;u.spLow=1}}})}
 const gimCount=()=>CELLS.filter(([c,r])=>{const g=grid[c][r];return g&&(g.lk>0||g.bn>0||g.t==='x')}).length;
 /* anello ai piedi della chibi */
@@ -2223,7 +2223,7 @@ async function supDo(u){const s=SUP[u.id],a=u.atk*supAtkM(),f=curTarget(),all=al
   case'ix9':for(let k=0;k<5;k++){const l=alive();if(!l.length)break;const q=l[Math.random()*l.length|0];fx.push({t:'arrow',x0:u.pos[0],y0:u.pos[1]-50,x1:q.x,y1:q.y-q.h*.5,col:'#6ad0ff',l:1});hitFoe(q,dmgVs(q,a*2.5,u.el),u.el,1);await sleep(120)}break}
  TEAM.forEach(o=>burst(o.pos[0],o.pos[1]-50,s.c[1],10,4));await sleep(450)}
 /* dopo ogni mossa: parte la Suprema di chi è carico, una alla volta */
-async function supAfterMove(){if(!TEAM.length)return;for(const u of TEAM){if(!u.supOn||u.sp<1||!alive().length)continue;u.sp=0;u.spc=0;u.spCol=new Set();await supCut(u);await supDo(u)}}
+async function supAfterMove(){if(!TEAM.length)return;for(const u of TEAM){if(!u.supOn||u.sp<1||!alive().length||SUPS.wave===wave)continue;SUPS.wave=wave;u.sp=0;u.spc=0;u.spCol=new Set();u.spM*=2;await supCut(u);await supDo(u)}}
 /* ---- la scena a tutto schermo ---- */
 const SUP_ART=new Set(['aurea','brace','bramante','cesare','cleopatra','elena','ix9','kaori','nerea','rancore','silvana','tomoe','vipra']);
 const supArt=h=>SUP_ART.has(h.id)?'img/sup_'+h.id+'.jpg':heroArt(h);
