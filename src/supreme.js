@@ -37,7 +37,7 @@ const gimCount=()=>CELLS.filter(([c,r])=>{const g=grid[c][r];return g&&(g.lk>0||
 /* anello ai piedi della chibi */
 function supRing(u,x,y){if(!u.supOn)return;const s=SUP[u.id],full=u.sp>=1;ctx.save();ctx.translate(x,y+2);ctx.scale(1,.28);
  ctx.lineWidth=full?9:6;ctx.strokeStyle='#0008';ctx.beginPath();ctx.arc(0,0,40,0,7);ctx.stroke();
- if(u.sp>0){const g=ctx.createLinearGradient(-40,0,40,0);g.addColorStop(0,s.c[0]);g.addColorStop(1,s.c[1]);ctx.strokeStyle=g;if(full){ctx.shadowColor=s.c[1];ctx.shadowBlur=18+8*Math.sin(t/5)}
+ if(u.sp>0){const g=ctx.createLinearGradient(-40,0,40,0);g.addColorStop(0,s.c[0]);g.addColorStop(1,s.c[1]);if(full){/* alone senza shadowBlur (pesante su iPhone): tratto largo semitrasparente */ctx.save();ctx.globalAlpha=.35+.15*Math.sin(t/5);ctx.strokeStyle=s.c[1];ctx.lineWidth=22;ctx.beginPath();ctx.arc(0,0,40,0,7);ctx.stroke();ctx.restore()}ctx.strokeStyle=g;
   ctx.beginPath();ctx.arc(0,0,40,Math.PI/2,Math.PI/2+Math.PI*2*u.sp);ctx.stroke()}ctx.restore()}
 /* effetti di stato a fine turno del giocatore */
 async function supTick(){let any=0;
