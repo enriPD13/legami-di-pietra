@@ -4,7 +4,7 @@
    ogni grado aggiunge un effetto alla carta, come nei giochi di carte digitali (fuori cornice, 3D, animata, lamina, crepitio, infinita).
    La versione "in campo" è quella usata dalla squadra: una versione più rara dà più statistiche.
    Oggetti: due esemplari con le stesse stelle si fondono in uno con una stella in più (fino a 3 stelle). */
-const EVFX=['','Fuori cornice','Profondità 3D','Animata','Nome in lamina','Crepitio','Infinita'];
+const EVFX=['','Bordo luminoso','Profondità 3D','Riflesso animato','Nome in lamina','Crepitio','Infinita'];
 /* copie extra di un personaggio: di ogni versione posseduta se ne tiene una */
 function heroSpare(h){const c=ensureC();return VORD.reduce((a,v)=>a+Math.max(0,(c.cards[v+':'+h.id]||0)-1)*VER[v].v,0)}
 function heroCopies(h){const c=ensureC();return VORD.reduce((a,v)=>a+(c.cards[v+':'+h.id]||0),0)}

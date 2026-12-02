@@ -367,15 +367,15 @@ nav button{min-height:50px;font-size:11px!important}
 .evbtn:not([disabled]){background:linear-gradient(#ffe7a8,#d99c32);color:#2a1a05;animation:evp 1.2s ease-in-out infinite alternate}
 /* ===== effetti di evoluzione, cumulativi (e1 … e6) ===== */
 /* 1 · Fuori cornice: l'illustrazione esce dal bordo */
-.cc.e1{overflow:visible}.cc.e1 .ci-img{translate:0 -9%;scale:1.07;box-shadow:0 8px 14px #000a;position:relative;z-index:1;border-radius:6px 6px 4px 4px}
-.card.e1 .art{overflow:visible}.card.e1 .art img{translate:0 -6%;scale:1.07;filter:drop-shadow(0 8px 10px #000a)}
-.fig.e1 .fimg{translate:0 -6%;scale:1.06;box-shadow:0 6px 12px #000a}
+
+
+
 /* 2 · Profondità 3D: la carta ondeggia nello spazio */
 .cc.e2,.fig.e2{animation:sway 5s ease-in-out infinite;transform-style:preserve-3d}
 .card.e2:not(.tilt){animation:sway 5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:perspective(600px) rotateY(-9deg) rotateX(3deg)}50%{transform:perspective(600px) rotateY(9deg) rotateX(-3deg)}}
 /* 3 · Animata: l'illustrazione prende vita */
-.cc.e3 .ci-img,.fig.e3 .fimg{animation:kb 6s ease-in-out infinite alternate}.card.e3 .art img{animation:kb 6s ease-in-out infinite alternate}
+
 @keyframes kb{from{scale:1.07;translate:0 -9%}to{scale:1.17;translate:2% -12%}}
 /* 4 · Nome in lamina */
 .cc.e4 .cn,.card.e4 .plate b,.fig.e4 b{background:linear-gradient(90deg,#fff3b0,#ff9ad5,#9af0ff,#7dffb0,#fff3b0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 3s linear infinite}
@@ -810,6 +810,12 @@ nav{z-index:40!important}
 @keyframes supFall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(120vh) rotate(540deg)}}
 @keyframes supGlitch{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}30%{transform:translate(-30px,-20vh)}50%{transform:translate(20px,-45vh)}70%{opacity:1;transform:translate(-10px,-70vh)}100%{opacity:0;transform:translate(0,-100vh)}}
 .supinfo{margin:8px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#3a1a5a,#1a0a2a);border:1px solid #ffb3f0}.supinfo b{color:#ffe27a}.supinfo small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
+/* evoluzione: gli effetti restano sempre dentro la cornice */
+.cc .ci-img,.fig .fimg,.card .art{overflow:hidden}
+.cc.e1 .ci-img,.fig.e1 .fimg,.card.e1 .art{box-shadow:inset 0 0 0 2px #ffffff40,inset 0 0 18px #ffffff30}
+.cc.e3 .ci-img,.fig.e3 .fimg,.card.e3 .art{position:relative}
+.cc.e3 .ci-img::after,.fig.e3 .fimg::after,.card.e3 .art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#fff0 35%,#ffffff55 50%,#fff0 65%);background-size:300% 100%;animation:evshine 3.2s ease-in-out infinite}
+@keyframes evshine{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
 </style>
 </head>
 <body>
@@ -1523,7 +1529,7 @@ function openCard(id){const x=CARD[id],c=ensureC();if(x.t==='hero'&&owned(HERO[x
    ogni grado aggiunge un effetto alla carta, come nei giochi di carte digitali (fuori cornice, 3D, animata, lamina, crepitio, infinita).
    La versione "in campo" è quella usata dalla squadra: una versione più rara dà più statistiche.
    Oggetti: due esemplari con le stesse stelle si fondono in uno con una stella in più (fino a 3 stelle). */
-const EVFX=['','Fuori cornice','Profondità 3D','Animata','Nome in lamina','Crepitio','Infinita'];
+const EVFX=['','Bordo luminoso','Profondità 3D','Riflesso animato','Nome in lamina','Crepitio','Infinita'];
 /* copie extra di un personaggio: di ogni versione posseduta se ne tiene una */
 function heroSpare(h){const c=ensureC();return VORD.reduce((a,v)=>a+Math.max(0,(c.cards[v+':'+h.id]||0)-1)*VER[v].v,0)}
 function heroCopies(h){const c=ensureC();return VORD.reduce((a,v)=>a+(c.cards[v+':'+h.id]||0),0)}
