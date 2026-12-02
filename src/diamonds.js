@@ -43,7 +43,7 @@ function buyOffer(o){const d=dshop();if(d.bought[o.id]||!spendDia(o.cost))return
  if(o.t==='item'){S.inv.push({u:S.uid++,id:o.item});toast(ITEM[o.item].n+' nell\'inventario')}
  else{const c=ensureC();c.cards['h:'+o.hero]=(c.cards['h:'+o.hero]||0)+o.n;toast(HERO[o.hero].name+' +'+o.n+' copie')}
  save();renderShop()}
-const goldBag=()=>1500+1500*maxCh();
+const goldBag=()=>Math.max(1500,Math.round(goldRef()*5/100)*100);
 function renderDiaShop(){const d=dshop(),c=ensureC(),pk=Math.floor(c.pst/H12),offs=dayOffers();
  return`<div class="dshop">
  <div class="dhead"><span class="dbig"><i class="dia"></i>${dia().toLocaleString('it-IT')}</span><p class="note">I diamanti si guadagnano con le prime vittorie (+${DIA_GAIN.first}), le prime 3 stelle (+${DIA_GAIN.three}), i boss (+${DIA_GAIN.boss}), i capitoli completati a 3 stelle (+${DIA_GAIN.chapter}), le reclute (+${DIA_GAIN.recruit}) e le missioni giornaliere (+${DIA_GAIN.daily}).</p></div>

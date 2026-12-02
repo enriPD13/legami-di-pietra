@@ -24,7 +24,7 @@ let grid=[],chain=[],drag=false,parts=[],texts=[],fx=[],shake=0,flash=0,t=0,busy
 let team,foes=[],wave,combo=-1,PERM,railPos=0,rail=null,bag=[],stage=null,stageIdx=0,moves=0,target=0;
 const HIMG={};HEROES.forEach(h=>{HIMG[h.id]=new Image();HIMG[h.id].src=A[h.chibi]});
 /* squadra in battaglia: 4 posizioni fisse (retro sx/dx, fronte sx/dx), lo stesso colore può ripetersi */
-const POS=[[62,302],[188,302],[118,350],[226,350]];let TEAM=[],guard=0,GT={};
+const POS=[[62,302],[188,302],[118,350],[226,350]];let TEAM=[],guard=0,GT={},BS={};
 const hasPs=id=>TEAM.filter(u=>u.ps===id).length;
 function say(u,s){u.say={s,l:1}}
 /* generazione fedele all'originale (initBlockData/fillBoard/createBlock): 12 sequenze da 20 gemme;
@@ -58,7 +58,7 @@ function startStage(i){stageIdx=i;revived=false;stage=STAGES[i];show('battle');$
  {const b=1+.1*hasPs('atkbuf');TEAM.forEach(u=>u.atk=Math.round(u.atk*b))}guard=0;
  TEAM.forEach(u=>{const g=gearStats(u.h);u.crit=g.crit;u.cx=1.5;u.ab=g.ab.filter(a=>a.t==='a').map(a=>({...a,c:a.cd}));u.pf={};g.ab.filter(a=>a.t==='p').forEach(a=>u.pf[a.fx]=(u.pf[a.fx]||0)+(a.v||1));if(u.pf.deadly)u.cx=u.pf.deadly;u.cd=Math.max(0,u.cd-g.rapid)});
  GT={...teamGear(S.team),guard:1,regen:0,evade:0,revive:0,used:0};TEAM.forEach(u=>{if(u.pf.guard)GT.guard*=1-u.pf.guard;if(u.pf.regen)GT.regen+=u.pf.regen;if(u.pf.evade)GT.evade+=u.pf.evade;if(u.pf.revive)GT.revive=Math.max(GT.revive,u.pf.revive)});
- const mx=TEAM.reduce((a,u)=>a+u.hp,0);team={hp:mx,max:mx};wave=0;moves=0;combo=-1;chain=[];parts=[];texts=[];fx=[];loadWave();
+ const mx=TEAM.reduce((a,u)=>a+u.hp,0);team={hp:mx,max:mx};wave=0;moves=0;BS={combo:0,chain:0,skill:0,weak:0,hp:100};combo=-1;chain=[];parts=[];texts=[];fx=[];loadWave();
  $('over').classList.remove('on');busy=false;if(stage.gim&&stage.gim.start)applyGim(...stage.gim.start);ensureMove();float(240,200,'Ondata 1 / '+stage.waves.length,'#fff',1);if(!running){running=true;requestAnimationFrame(draw)}
  const quip=()=>{const u=TEAM[Math.random()*4|0];if(u.h.q)say(u,u.h.q[Math.random()*u.h.q.length|0])};const st=STORY[stage.id];if(st&&st.pre&&!S.seen[stage.id+'p']){busy=true;playDialog(st.pre).then(()=>{S.seen[stage.id+'p']=1;save();busy=false;quip()})}else setTimeout(quip,600)}
 const DIRS={even:{N:[0,-1],S:[0,1],NE:[1,-1],SE:[1,0],NW:[-1,-1],SW:[-1,0]},odd:{N:[0,-1],S:[0,1],NE:[1,0],SE:[1,1],NW:[-1,0],SW:[-1,1]}};
@@ -93,7 +93,7 @@ function hitFoe(f,dmg,el,big){f.hit=1;f.hp=Math.max(0,f.hp-dmg);burst(f.x,f.y-f.
 /* danno originale (Unit::getDamage): ATK x blocchi x (1 + bonus combo) - DIF; classe debole x1.5 */
 function dmgVs(f,base,el){let d=Math.max(0,Math.round(base)-(f.def||0));if(f.weak===el)d=Math.round(d*1.5);return d}
 /* abilità attive delle carte (useSkill_*) */
-async function useSkill(h){busy=true;h.cd=h.sk.cd;h.lunge=1;float(h.pos[0]+30,h.pos[1]-120,h.sk.n,'#ffe27a',1);await sleep(250);
+async function useSkill(h){busy=true;h.cd=h.sk.cd;BS.skill++;h.lunge=1;float(h.pos[0]+30,h.pos[1]-120,h.sk.n,'#ffe27a',1);await sleep(250);
  if(h.sk.id==='exec'){for(const f of alive()){fx.push({t:'slash',x:f.x,y:f.y-f.h*.5,l:1});hitFoe(f,dmgVs(f,h.atk*4,h.el),h.el,1)}shake=12}
  if(h.sk.id==='heal'){const v=Math.round(team.max*.2);team.hp=Math.min(team.max,team.hp+v);float(150,360,'+'+v,'#8dffb0',1);TEAM.forEach(o=>burst(o.pos[0],o.pos[1]-50,'#8dffb0',8,3))}
  if(h.sk.id==='paint'){const by={};CELLS.forEach(p=>{const g=G(p);if(g.t==='n'&&g.el!=='light')(by[g.el]=by[g.el]||[]).push(p)});const top=Object.values(by).sort((a,b)=>b.length-a.length)[0]||[];
@@ -111,7 +111,7 @@ async function useSkill(h){busy=true;h.cd=h.sk.cd;h.lunge=1;float(h.pos[0]+30,h.
  if(Math.random()<.5)say(h,h.sk.n+'!');
  await sleep(500);checkWave()}
 async function resolve(ch){try{await resolveMove(ch)}catch(e){console.error(e);try{CELLS.forEach(([c,r])=>{const g=grid[c][r];if(g){g.pend=0;g.act=0}});collapse();await settle();ensureMove()}catch(e2){}busy=false}}
-async function resolveMove(ch){busy=true;moves++;const counts={};let heal=0,maxCombo=0;combo=-1;
+async function resolveMove(ch){busy=true;moves++;BS.chain=Math.max(BS.chain,ch.length);const counts={};let heal=0,maxCombo=0;combo=-1;
  const firstCol=ch.map(p=>G(p)).find(g=>g.t==='n').el,add=el=>{counts[el]=(counts[el]||0)+1};
  let last=null;
  for(const p of ch){const g=G(p);
@@ -138,7 +138,7 @@ async function resolveMove(ch){busy=true;moves++;const counts={};let heal=0,maxC
     else if(hh.t==='r'){add(firstCol);hh.s=0;burst(cx(q[0]),cy(...q),'#fff',8,4)}
     else if(!hh.pend){hh.pend=1;burst(cx(q[0]),cy(...q),'#ffe27a',10,3)}}
    g.s=0;g.act=0;await sleep(230)}}
- const supers=(maxCombo>=3?1:0)+(maxCombo>=5?1:0);
+ BS.combo=Math.max(BS.combo,maxCombo);const supers=(maxCombo>=3?1:0)+(maxCombo>=5?1:0);
  for(let i=0;i<supers;i++){await sleep(200);const cands=CELLS.filter(([c,r])=>grid[c][r].t!=='s'),q=cands[Math.random()*cands.length|0];Object.assign(G(q),{t:'s',k:SKS[Math.random()*4|0],sup:1});G(q).y=cy(...q);burst(cx(q[0]),cy(...q),'#ffe27a',30,6);float(cx(q[0]),cy(...q)-20,'Blocco Super!','#ffe27a',1)}
  const bonus=maxCombo>0?COMBO_BONUS[Math.min(maxCombo,10)-1]:0;
  /* ordine d'attacco = formazione: retro sinistra, retro destra, fronte sinistra, fronte destra;
@@ -146,7 +146,7 @@ async function resolveMove(ch){busy=true;moves++;const counts={};let heal=0,maxC
  const order=TEAM.filter(u=>counts[u.el]);ELS.forEach(el=>{if(counts[el]&&!TEAM.some(u=>u.el===el))float(150,330,EL[el].n+': nessuno attacca','#bbb')});
  {for(const u of order){const el=u.el,n=counts[el];const f=curTarget();if(!f)break;u.lunge=1;await sleep(200);
    let a=u.atk;if(u.ps==='lowhp'&&team.hp<team.max*.3)a*=1.5;if(u.ps==='firstcrit'&&!u.fc){a*=2;u.fc=1;float(f.x,f.y-f.h-40,'Colpo critico!','#ffe27a')}else if(u.crit&&Math.random()*100<u.crit){a*=u.cx;float(f.x,f.y-f.h-40,'Critico!','#ffe27a')}if(u.pf.execute&&f.hp<f.max*.3)a*=1+u.pf.execute;const fd=u.pf.pierce?{...f,def:0}:f;
-   const d=dmgVs(fd,a*n*(1+bonus),el);if(u.pf.vamp)heal+=Math.round(d*u.pf.vamp);hitFoe(f,d,el,n>=6||f.weak===el);if(f.weak===el)float(f.x,f.y-f.h-20,'Debolezza!','#fff');
+   const d=dmgVs(fd,a*n*(1+bonus),el);if(u.pf.vamp)heal+=Math.round(d*u.pf.vamp);hitFoe(f,d,el,n>=6||f.weak===el);if(f.weak===el){BS.weak++;float(f.x,f.y-f.h-20,'Debolezza!','#fff')}
    if(u.ps==='multi'&&!f.dead){await sleep(140);hitFoe(f,dmgVs(fd,a*n*(1+bonus)*.4,el),el)}
    if(hasPs('stun')&&!f.dead&&Math.random()<.15){f.turns++;float(f.x,f.y-f.h-40,'Rallentato','#ffd0f6')}
    shake=Math.max(shake,n>5?12:6);await sleep(170)}}
@@ -174,19 +174,20 @@ async function checkWave(enemyTurn){if(!alive().length){await sleep(700);wave++;
  ensureMove();busy=false}
 /* fine livello: stelle, oro, EXP con le curve originali, oggetto trovato */
 function recruitCheck(){const h=HEROES.find(x=>!x.start&&joinStage(x)===stage.id);if(!h)return null;const st=S.heroes[h.id];
- const cc=ensureC().cards;if(st.own){cc['h:'+h.id]=(cc['h:'+h.id]||0)+1;return{h,dup:1}}if(chStars(h.ch)>=h.need){st.own=1;cc['h:'+h.id]=(cc['h:'+h.id]||0)+1;return{h,join:1}}return{h,wait:1}}
+ const cc=ensureC().cards;if(st.own){cc['h:'+h.id]=(cc['h:'+h.id]||0)+1;return{h,dup:1}}if(chStars(h.ch)>=h.need){st.own=1;{const av=Math.round(S.team.reduce((a,id)=>a+S.heroes[id].lv,0)/S.team.length);if(st.lv<av){st.lv=Math.max(1,av);st.exp=0}const ae=Math.round(S.team.reduce((a,id)=>a+(S.heroes[id].ev||0),0)/S.team.length);if((st.ev||0)<ae)st.ev=ae}cc['h:'+h.id]=(cc['h:'+h.id]||0)+1;return{h,join:1}}return{h,wait:1}}
 function finish(win,retired){busy=true;const st=STORY[stage.id];
  const after=()=>{const rc=win?recruitCheck():null;save();if(rc&&(rc.join||rc.wait))playDialog(rc.join?RSTORY[rc.h.id].join:RSTORY[rc.h.id].wait).then(()=>finishShow(win,retired,rc));else finishShow(win,retired,rc)};
  if(win&&st&&st.post&&!S.seen[stage.id+'o']){setTimeout(()=>playDialog(st.post).then(()=>{S.seen[stage.id+'o']=1;save();after()}),600);return}after()}
-function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[],drop=null,dropNew=false;
+function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[],drop=null,dropNew=false,cp=null;
  if(!win){box.innerHTML=`<h2>${retired?'Ritirata':'Sconfitta'}</h2><p class="note">${retired?'La squadra torna alla mappa.':'La squadra è stata sopraffatta. Prova a equipaggiarla meglio o a livellare.'}</p><div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button><button class="btn" type="button" id="again">Riprova</button></div>`}
- else{const st=1+(team.hp/team.max>=.5?1:0)+(moves<=stage.par?1:0),prev=S.stars[stage.id]||0,first=!prev;mission('win');if(first)ensureC().hg+=1;S.stars[stage.id]=Math.max(prev,st);
-  const gold=first?stage.gold:Math.round(stage.gold/2);S.gold+=gold;const dr=diaRewards(prev,st);if(rc&&rc.join){addDia(DIA_GAIN.recruit);dr.n+=DIA_GAIN.recruit;dr.why.push('nuova recluta')}const ups=[...new Set(S.team)].map(id=>[HERO[id],gainExp(HERO[id],stage.exp)]).filter(x=>x[1]);
+ else{BS.hp=Math.round(team.hp/team.max*100);const okM=moves<=stage.par,okO=!stage.obj||OBJ[stage.obj[0]].ok(BS,stage.obj[1]),st=1+(okM?1:0)+(okO?1:0),prev=S.stars[stage.id]||0,first=!prev;mission('win');if(first)ensureC().hg+=1;S.stars[stage.id]=Math.max(prev,st);
+  const gold=first?stage.gold:Math.round(stage.gold/2);S.gold+=gold;const dr=diaRewards(prev,st);if(rc&&rc.join){addDia(DIA_GAIN.recruit);dr.n+=DIA_GAIN.recruit;dr.why.push('nuova recluta')}const ups=[...new Set(S.team)].map(id=>[HERO[id],gainExp(HERO[id],first?stage.exp:Math.round(stage.exp/2))]).filter(x=>x[1]);
   if(Math.random()<(stage.boss?1:.6)){const g=stage.ch<=3?Math.min(3,stage.ch+(stage.boss?1:0)):Math.min(5,(stage.ch<=5?3:stage.ch<=8?4:5)+(stage.boss&&stage.ch!==5&&stage.ch!==8?1:0)),pool=ITEMS.filter(i=>i.g===g);drop=pool[Math.random()*pool.length|0];dropNew=!S.inv.some(x=>x.id===drop.id);S.inv.push({u:S.uid++,id:drop.id})}
+  if(first||Math.random()<.2){const hid=S.team[Math.random()*S.team.length|0],cc=ensureC().cards;cc['h:'+hid]=(cc['h:'+hid]||0)+1;cp=HERO[hid]}
   save();setGold();const nx=STAGES[stageIdx+1],nextI=nx&&(stage.world?nx.ch===stage.ch:!nx.world)?stageIdx+1:-1;
   bOffs=drop?itemOffers(drop.id):[];
-  box.innerHTML=`<h2>Vittoria</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><ul class="rew"><li>Mosse<b>${moves} (★ entro ${stage.par})</b></li><li>HP rimasti<b>${Math.round(team.hp/team.max*100)}%</b></li><li>Oro<b>+${gold}${first?'':' (ripetizione)'}</b></li>${first?'<li>Clessidra busta<b>+1 ⏳</b></li>':''}${dr.n?`<li>Diamanti<b>+${dr.n} 💎 (${dr.why.join(', ')})</b></li>`:''}<li>EXP alla squadra<b>+${stage.exp}</b></li>${rc&&rc.join?`<li>Nuova recluta<b>${esc(rc.h.name)}!</b></li>`:''}${rc&&rc.wait?`<li>${esc(rc.h.name)}<b>serve ${rc.h.need}★ in ${rc.h.ch}-1…${rc.h.ch}-5 (hai ${chStars(rc.h.ch)})</b></li>`:''}${rc&&rc.dup?`<li>Copia di ${esc(rc.h.name)}<b>+1</b></li>`:''}${ups.map(([h,n])=>`<li>${h.name}<b>Livello ${S.heroes[h.id].lv}!</b></li>`).join('')}${drop?`<li>Trovato<b>${esc(drop.n)}</b></li>`:''}${stage.boss&&first&&CHAPTERS[stage.ch+1]?`<li>Sbloccato<b>Capitolo ${stage.ch+1}: ${esc(CHAPTERS[stage.ch+1].n)}</b></li><li>Bottega<b>nuovi oggetti</b></li>`:''}${stage.boss&&first&&!CHAPTERS[stage.ch+1]?`<li>Pietre Spirituali<b>3 su 3</b></li>`:''}</ul>${offersHTML(bOffs,'b')}<div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button>${nextI>0?'<button class="btn" type="button" id="next">Livello successivo</button>':'<button class="btn" type="button" id="again">Rigioca</button>'}</div>`}
- bindOffers(box,bOffs,'b');const loot=[];if(win&&drop&&CARD['i:'+drop.id])loot.push({card:CARD['i:'+drop.id],isNew:dropNew,note:(drop.atk?'Attacco +'+drop.atk:'Vita +'+drop.hp)+' · '+GSLOT[slotOf(drop)].n});
+  box.innerHTML=`<h2>Vittoria</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><ul class="rew stars3"><li class="ok">★ Vittoria<b>✔</b></li><li class="${okM?'ok':'no'}">★ Entro ${stage.par} mosse<b>${okM?'✔':'✖'} ${moves}</b></li>${stage.obj?`<li class="${okO?'ok':'no'}">★ ${esc(objText(stage))}<b>${okO?'✔':'✖'}</b></li>`:''}</ul><ul class="rew"><li>Oro<b>+${gold}${first?'':' (ripetizione)'}</b></li>${first?'<li>Clessidra busta<b>+1 ⏳</b></li>':''}${dr.n?`<li>Diamanti<b>+${dr.n} 💎 (${dr.why.join(', ')})</b></li>`:''}<li>EXP alla squadra<b>+${first?stage.exp:Math.round(stage.exp/2)}${first?'':' (ripetizione)'}</b></li>${cp?`<li>Copia per l'evoluzione<b>${esc(cp.name)} +1</b></li>`:''}${rc&&rc.join?`<li>Nuova recluta<b>${esc(rc.h.name)}!</b></li>`:''}${rc&&rc.wait?`<li>${esc(rc.h.name)}<b>serve ${rc.h.need}★ in ${rc.h.ch}-1…${rc.h.ch}-5 (hai ${chStars(rc.h.ch)})</b></li>`:''}${rc&&rc.dup?`<li>Copia di ${esc(rc.h.name)}<b>+1</b></li>`:''}${ups.map(([h,n])=>`<li>${h.name}<b>Livello ${S.heroes[h.id].lv}!</b></li>`).join('')}${drop?`<li>Trovato<b>${esc(drop.n)}</b></li>`:''}${stage.boss&&first&&CHAPTERS[stage.ch+1]?`<li>Sbloccato<b>Capitolo ${stage.ch+1}: ${esc(CHAPTERS[stage.ch+1].n)}</b></li><li>Bottega<b>nuovi oggetti</b></li>`:''}${stage.boss&&first&&!CHAPTERS[stage.ch+1]?`<li>Pietre Spirituali<b>3 su 3</b></li>`:''}</ul>${offersHTML(bOffs,'b')}<div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button>${nextI>0?'<button class="btn" type="button" id="next">Livello successivo</button>':'<button class="btn" type="button" id="again">Rigioca</button>'}</div>`}
+ bindOffers(box,bOffs,'b');const loot=[];if(win&&cp&&CARD['h:'+cp.id])loot.push({card:CARD['h:'+cp.id],isNew:false,note:'+1 copia per l\'evoluzione'});if(win&&drop&&CARD['i:'+drop.id])loot.push({card:CARD['i:'+drop.id],isNew:dropNew,note:(drop.atk?'Attacco +'+drop.atk:'Vita +'+drop.hp)+' · '+GSLOT[slotOf(drop)].n});
  if(win&&rc&&(rc.dup||rc.join)&&CARD['h:'+rc.h.id])loot.push({card:CARD['h:'+rc.h.id],isNew:!!rc.join,note:rc.join?'Si unisce alla squadra!':'Copia per l\'evoluzione'});
  if(loot.length)cardReveal(loot,{title:'Bottino del livello',chest:1}).then(()=>$('over').classList.add('on'));else $('over').classList.add('on');$('toMap').onclick=()=>show('map');if($('again'))$('again').onclick=()=>startStage(stageIdx);if($('next'))$('next').onclick=()=>startStage(stageIdx+1)}
 /* disegno */
@@ -220,7 +221,7 @@ function draw(){t++;ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shak
    const bw=Math.max(...lines.map(l=>ctx.measureText(l).width))+18,bh=lines.length*16+10,bx2=Math.max(6,Math.min(W-bw-6,x-bw/2)),by2=y-118-bh;ctx.fillStyle='#fff';ctx.strokeStyle='#1a1030';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx2,by2,bw,bh,10);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(x-6,by2+bh);ctx.lineTo(x,by2+bh+8);ctx.lineTo(x+6,by2+bh);ctx.fill();
    ctx.fillStyle='#1a1030';ctx.textAlign='left';lines.forEach((l,k)=>ctx.fillText(l,bx2+9,by2+19+k*16));ctx.restore()}}});
  bar(16,380,448,16,team.hp/team.max,'#5be07a',`${team.hp} / ${team.max}`);
- ctx.font='700 14px Cinzel';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle='#000b';ctx.strokeText(`${stage.id} · Ondata ${Math.min(wave+1,stage.waves.length)} / ${stage.waves.length} · Mosse ${moves}`,16,28);ctx.fillText(`${stage.id} · Ondata ${Math.min(wave+1,stage.waves.length)} / ${stage.waves.length} · Mosse ${moves}`,16,28);
+ ctx.font='700 14px Cinzel';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle='#000b';ctx.strokeText(`${stage.id} · Ondata ${Math.min(wave+1,stage.waves.length)} / ${stage.waves.length} · Mosse ${moves}/${stage.par}`,16,28);ctx.fillText(`${stage.id} · Ondata ${Math.min(wave+1,stage.waves.length)} / ${stage.waves.length} · Mosse ${moves}`,16,28);
  const bg=ctx.createLinearGradient(0,410,0,H);bg.addColorStop(0,'#1d1440e8');bg.addColorStop(1,'#0e0a1cf5');ctx.fillStyle=bg;ctx.fillRect(0,408,W,H-408);ctx.fillStyle='#e8b85a';ctx.fillRect(0,406,W,3);
  for(const[c,r]of CELLS){ctx.fillStyle='#ffffff0d';hexPath(ctx,cx(c),cy(c,r),R-2);ctx.fill()}
  for(const[c,r]of CELLS){const g=grid[c][r];if(!g)continue;const ty=cy(c,r);g.y+=(ty-g.y)*.25+(g.y<ty?2:0);if(g.y>ty)g.y=ty;

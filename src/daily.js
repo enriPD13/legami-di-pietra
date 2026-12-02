@@ -11,11 +11,11 @@ function dState(){const d=dS(),t=dToday();
  return{done:false,streak:0,broken:d.streak>0}}
 /* premio del giorno i (0..6) nella settimana w (0 = prima) */
 function dayRw(i,w){const m=DMUL[Math.min(w,3)],x=Math.min(w,3);
- return[[{k:'gold',v:Math.round(800*m),t:`${dfmt(800*m)} oro`,ic:'gold'}],
+ return[(g=>[{k:'gold',v:g,t:`${dfmt(g)} oro`,ic:'gold'},{k:'en',v:10+5*x,t:`${10+5*x} Energia`,ic:'en'}])(Math.round(goldRef()*1.5*m/50)*50),
  [{k:'hg',v:2+x,t:`${2+x} Clessidre busta`,ic:'hg'}],
  [{k:'dia',v:Math.round(20*m),t:`${dfmt(20*m)} Diamanti`,ic:'dia'}],
  [{k:'card',v:w<2?[3,4]:[4,5],t:w<2?'Carta misteriosa':'Carta misteriosa rara',ic:w<2?'card':'card2'}],
- [{k:'gold',v:Math.round(1500*m),t:`${dfmt(1500*m)} oro`,ic:'gold'}],
+ (g=>[{k:'gold',v:g,t:`${dfmt(g)} oro`,ic:'gold'},{k:'en',v:15+5*x,t:`${15+5*x} Energia`,ic:'en'}])(Math.round(goldRef()*2.5*m/50)*50),
  [{k:'whg',v:3+x,t:`${3+x} Clessidre Scelta`,ic:'whg'}],
  [{k:'item',v:Math.min(5,3+w),t:`Equipaggiamento ${GQ[Math.min(5,3+w)].n.toLowerCase()}`,ic:'item'},{k:'dia',v:Math.round(40*m),t:`${dfmt(40*m)} Diamanti`,ic:'dia'}]][i]}
 /* scrigno della settimana w completata */
@@ -25,11 +25,11 @@ function weekRw(w){return[[{k:'card',v:[5,6],t:'Carta misteriosa illustrata',ic:
  [{k:'card',v:[6,7],t:'Carta misteriosa speciale',ic:'card2'},{k:'dia',v:150,t:'150 Diamanti',ic:'dia'}]][Math.min(w,3)]}
 const WNAME=['Scrigno di bronzo','Scrigno d\'argento','Scrigno d\'oro','Scrigno leggendario'];
 async function giveRw(rw){const cs=ensureC();
- if(rw.k==='gold'){S.gold+=rw.v;setGold()}else if(rw.k==='hg')cs.hg+=rw.v;else if(rw.k==='whg')cs.whg+=rw.v;else if(rw.k==='dia')addDia(rw.v);
+ if(rw.k==='gold'){S.gold+=rw.v;setGold()}else if(rw.k==='en'){if(typeof enAdd==='function')enAdd(rw.v)}else if(rw.k==='hg')cs.hg+=rw.v;else if(rw.k==='whg')cs.whg+=rw.v;else if(rw.k==='dia')addDia(rw.v);
  else if(rw.k==='card'){let pool=CARDS.filter(x=>x.r>=rw.v[0]&&x.r<=rw.v[1]&&cardOk(x)&&x.t!=='item');if(!pool.length)pool=CARDS.filter(x=>x.r>=3&&cardOk(x)&&x.t!=='item');const nw=pool.filter(x=>!cs.cards[x.id]);if(nw.length)pool=nw;const card=pool[Math.random()*pool.length|0];if(card){const gr=grant(card);save();return{card,isNew:gr.isNew,note:gr.note}}}
  else if(rw.k==='item'){const it=giveItem(rw.v);save();return{card:CARD['i:'+it.id],isNew:S.inv.filter(x=>x.id===it.id).length===1,note:GSLOT[slotOf(it)].n}}
  save();return null}
-const rwIc=rw=>`<span class="dic" style="background-image:url(img/rw_${rw.ic}.jpg)"></span>`;
+const rwIc=rw=>rw.ic==='en'?'<span class="dic dien">⚡</span>':`<span class="dic" style="background-image:url(img/rw_${rw.ic}.jpg)"></span>`;
 /* schermata di festa per i premi in valuta, poi rivelazione delle carte */
 function rwPop(list,title){return new Promise(res=>{const ov=$('pkov'),pop=document.createElement('div');pop.className='dpop';
  pop.innerHTML=`<div class="dpin"><h3 class="dpt">${esc(title)}</h3><div class="dpl">${list.map((rw,k)=>`<div class="dpi" style="animation-delay:${.25+k*.18}s">${rwIc(rw)}<b>+${esc(rw.t)}</b></div>`).join('')}</div><button type="button" class="btn" id="dpok">Ottimo!</button></div>`;
