@@ -816,23 +816,58 @@ nav{z-index:40!important}
 .cc.e3 .ci-img,.fig.e3 .fimg,.card.e3 .art{position:relative}
 .cc.e3 .ci-img::after,.fig.e3 .fimg::after,.card.e3 .art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#fff0 35%,#ffffff55 50%,#fff0 65%);background-size:300% 100%;animation:evshine 3.2s ease-in-out infinite}
 @keyframes evshine{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+/* schermata iniziale e menu principale a tutto schermo, senza scorrimento */
+body.full header{display:none!important}
+body.full .app{overflow:hidden!important;padding:0!important;width:100%!important;max-width:none!important}
+body.full #v-home.on{position:fixed;inset:0;margin:0;border-radius:0;min-height:0;height:100%;padding:calc(20px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));box-sizing:border-box;background-position:center}
+body.full #v-lobby.on{position:fixed;inset:0;margin:0;height:100%;min-height:0;background:#1b1347 url(img/bg_menu.jpg) center 20%/cover;display:flex;flex-direction:column}
+body.full #v-lobby.on .lob{flex:none;height:calc(100% - 66px - env(safe-area-inset-bottom));border:none;border-radius:0;box-shadow:none;background:none}
+body.full .lob .top{top:calc(10px + env(safe-area-inset-top))}
+body.full nav{background:linear-gradient(#120b2200,#120b22cc 40%)!important;border-top:none}
+.news span{animation:none!important;padding-left:0!important;will-change:transform}
+/* mappa: tappe arancioni, numeri e stelle rossi */
+.node,.node.boss{background:radial-gradient(circle at 35% 30%,#ffe0b0,#ff9a2a 50%,#c25a05)!important;border-color:#fff1d6;color:#d4101a!important;text-shadow:0 0 3px #fff,0 0 2px #fff;box-shadow:0 4px 0 #7a3305,0 0 16px #ff9a2a88}
+.node.boss{box-shadow:0 4px 0 #7a3305,0 0 26px #ff7a1aaa!important;font-size:26px}
+.node.lock{filter:saturate(.55) brightness(.62)!important}
+.nstars{color:#ff2a2a!important;text-shadow:0 0 2px #000,0 1px 2px #000}
+.dmis,.dcl{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.dmis li{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:#0005;font-size:13px}.dmis li i{font-style:normal;width:18px;color:var(--mute)}.dmis li.ok{color:#bfffd0}.dmis li.ok i{color:#4dff9a}
+.dmrw{display:flex;justify-content:space-between;margin:8px 2px;font-size:12.5px;color:var(--mute)}.dmprize{color:#ffe7a8;font-weight:800}
+.dcl li{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:#0005}.dcl li .dic{grid-row:span 2;width:36px;height:36px}.dcl li b{font-size:13px}.dcl li small{font-size:11.5px;color:var(--mute)}.dcl li.ok{opacity:.6}.dcl li.rdy{border:1px solid #4dff9a}.dcl li.rdy small{color:#4dff9a}
+.dlbody .wide{width:100%;margin-top:6px}
+/* desiderio del drago */
+.wish{width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:10px 0 calc(16px + env(safe-area-inset-bottom))}
+.wish h2{margin:0;font:italic 900 24px Cinzel,serif;color:#ffe7a8;text-shadow:0 0 14px #ffb800}
+.wdrag{width:150px;height:150px;border-radius:50%;background:center 15%/cover;border:3px solid #ffd36b;box-shadow:0 0 30px #ffb80088;animation:pop .5s ease-out}
+.wrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:6px}
+.wc{border:none;background:none;padding:0;perspective:800px;cursor:pointer;aspect-ratio:2/3}
+.wcin{position:relative;display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.wc.flip .wcin{transform:rotateY(180deg)}
+.wback,.wfront{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;overflow:hidden}
+.wback{display:grid;place-items:center;background:radial-gradient(circle,#ffe7a8 0,#d99c32 35%,#5a2a05 100%);border:3px solid #fff3c9;box-shadow:0 0 18px #ffb80088;animation:clglow 1.2s ease-in-out infinite alternate}
+.wback i{font-style:normal;font-size:40px;color:#fff;text-shadow:0 0 12px #fff}
+.wfront{transform:rotateY(180deg)}.wfront .cc{width:100%;height:100%}
+.wc.miss{opacity:.45;filter:grayscale(.6)}.wc.sel .wfront{box-shadow:0 0 0 3px #ffd36b,0 0 30px #ffd36b}
+.wtag{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:900 10px Nunito;font-style:normal;padding:1px 8px;border-radius:8px;background:#2f8fff;color:#fff;z-index:3}.wtag.r2{background:linear-gradient(90deg,#ff6ad5,#ffb800)}
+.wcur .ci-img{background-size:cover}
+.orbic{width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 4px 4px #0008);pointer-events:none}
 </style>
 </head>
 <body>
 <div class="app">
 <header><h1 id="ttl">Valle delle Lucciole</h1><span class="cur"><span class="gold"><span class="coin"></span><span id="goldv">0</span></span><span class="gold dgem"><i class="dia"></i><span id="diav">0</span></span></span></header>
 
-<section id="v-home" class="on"><h2 class="logo">Legami di Pietra</h2><p>Le Pietre Spirituali sono andate in frantumi. Quattro eroine partono dalla Valle delle Lucciole per riunirle.</p><button class="btn" id="play" type="button">Gioca</button><p class="note" style="margin-top:14px">titolo provvisorio</p></section>
+<section id="v-home" class="on"><h2 class="logo">Legami di Pietra</h2><p>Le Pietre Spirituali sono andate in frantumi. Quattro eroine partono dalla Valle delle Lucciole per riunirle.</p><button class="btn" id="play" type="button">Gioca</button></section>
 
 <section id="v-lobby"><div class="lob">
  <div class="top" id="topbar"><div class="res" id="res"></div>
  <div class="news"><b>Novità</b><span id="newsTxt"></span></div></div>
- <div class="side"><button type="button" data-side="missions"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="#f3dfb0"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#7a4a10" stroke-width="2"/></svg><span>Missioni</span></button><button type="button" data-side="notice"><svg viewBox="0 0 24 24"><path d="M4 10l12-6v16L4 14z" fill="#f3dfb0"/><rect x="2" y="10" width="4" height="4" fill="#f3dfb0"/><path d="M18 9q3 3 0 6" stroke="#f3dfb0" stroke-width="2" fill="none"/></svg><span>Avvisi</span></button><button type="button" data-side="login"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="#f3dfb0"/><rect x="2" y="6" width="20" height="4" rx="1" fill="#ffd36b"/><path d="M12 6v15" stroke="#c0392b" stroke-width="3"/><path d="M12 6C9 1 5 3 8 6M12 6c3-5 7-3 4 0" stroke="#c0392b" stroke-width="2" fill="none"/></svg><span>Premi</span></button><button type="button" data-side="daily" data-soon=1><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12z" fill="#f3dfb0"/><path d="M10 21v-6h4v6" fill="#7a4a10"/></svg><span>Dungeon</span></button></div>
+ <div class="side"><button type="button" data-side="missions"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="#f3dfb0"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#7a4a10" stroke-width="2"/></svg><span>Missioni</span></button><button type="button" data-side="login"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="#f3dfb0"/><rect x="2" y="6" width="20" height="4" rx="1" fill="#ffd36b"/><path d="M12 6v15" stroke="#c0392b" stroke-width="3"/><path d="M12 6C9 1 5 3 8 6M12 6c3-5 7-3 4 0" stroke="#c0392b" stroke-width="2" fill="none"/></svg><span>Premi</span></button></div>
  <div class="orbs">
-  <button type="button" class="orb o-battle soon" data-soon="1" aria-label="Battaglia, prossimamente"><svg viewBox="0 0 40 40"><path d="M8 6q2 8 7 9M32 6q-2 8-7 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 10c8 0 12 5 12 12 0 4-2 6-4 7v5h-16v-5c-2-1-4-3-4-7 0-7 4-12 12-12z" fill="#fff"/><circle cx="15" cy="22" r="3.5" fill="#a0101a"/><circle cx="25" cy="22" r="3.5" fill="#a0101a"/><path d="M17 31v3M20 31v3M23 31v3" stroke="#a0101a" stroke-width="2"/></svg><span>Battaglia</span></button>
-  <button type="button" class="orb o-quest" id="oQuest" aria-label="Missione"><svg viewBox="0 0 40 40"><path d="M20 3l14 5v10c0 9-6 15-14 19C12 33 6 27 6 18V8z" fill="#fff" opacity=".95"/><path d="M20 9v22M14 15h12" stroke="#1f5fb0" stroke-width="3.5" stroke-linecap="round"/></svg><span>Missione</span></button>
-  <button type="button" class="orb o-guild soon" data-soon="1" aria-label="Gilda, prossimamente"><svg viewBox="0 0 40 40"><path d="M10 5h20v24l-10 7-10-7z" fill="#fff"/><path d="M20 11l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L11 18l6-1z" fill="#c8860a"/></svg><span>Gilda</span></button>
-  <button type="button" class="orb o-hell soon" data-soon="1" aria-label="Porta degli Inferi, prossimamente"><svg viewBox="0 0 40 40"><path d="M8 36V18a12 12 0 0124 0v18z" fill="#fff"/><path d="M14 36V20a6 6 0 0112 0v16" fill="#5a1a9a"/><path d="M20 22c3 3 3 7 0 10-3-3-3-7 0-10z" fill="#ff9a3a"/></svg><span>Inferi</span></button>
+  <button type="button" class="orb o-battle soon" data-soon="1" aria-label="Battaglia, prossimamente"><img class="orbic" src="img/orb_battle.png" alt=""><span>Battaglia</span></button>
+  <button type="button" class="orb o-quest" id="oQuest" aria-label="Missione"><img class="orbic" src="img/orb_quest.png" alt=""><span>Missione</span></button>
+  <button type="button" class="orb o-guild soon" data-soon="1" aria-label="Gilda, prossimamente"><img class="orbic" src="img/orb_guild.png" alt=""><span>Gilda</span></button>
+  <button type="button" class="orb o-hell soon" data-soon="1" aria-label="Porta degli Inferi, prossimamente"><img class="orbic" src="img/orb_hell.png" alt=""><span>Inferi</span></button>
  </div></div></section>
 
 <section id="v-map">

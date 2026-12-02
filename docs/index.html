@@ -816,23 +816,58 @@ nav{z-index:40!important}
 .cc.e3 .ci-img,.fig.e3 .fimg,.card.e3 .art{position:relative}
 .cc.e3 .ci-img::after,.fig.e3 .fimg::after,.card.e3 .art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#fff0 35%,#ffffff55 50%,#fff0 65%);background-size:300% 100%;animation:evshine 3.2s ease-in-out infinite}
 @keyframes evshine{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+/* schermata iniziale e menu principale a tutto schermo, senza scorrimento */
+body.full header{display:none!important}
+body.full .app{overflow:hidden!important;padding:0!important;width:100%!important;max-width:none!important}
+body.full #v-home.on{position:fixed;inset:0;margin:0;border-radius:0;min-height:0;height:100%;padding:calc(20px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));box-sizing:border-box;background-position:center}
+body.full #v-lobby.on{position:fixed;inset:0;margin:0;height:100%;min-height:0;background:#1b1347 url(img/bg_menu.jpg) center 20%/cover;display:flex;flex-direction:column}
+body.full #v-lobby.on .lob{flex:none;height:calc(100% - 66px - env(safe-area-inset-bottom));border:none;border-radius:0;box-shadow:none;background:none}
+body.full .lob .top{top:calc(10px + env(safe-area-inset-top))}
+body.full nav{background:linear-gradient(#120b2200,#120b22cc 40%)!important;border-top:none}
+.news span{animation:none!important;padding-left:0!important;will-change:transform}
+/* mappa: tappe arancioni, numeri e stelle rossi */
+.node,.node.boss{background:radial-gradient(circle at 35% 30%,#ffe0b0,#ff9a2a 50%,#c25a05)!important;border-color:#fff1d6;color:#d4101a!important;text-shadow:0 0 3px #fff,0 0 2px #fff;box-shadow:0 4px 0 #7a3305,0 0 16px #ff9a2a88}
+.node.boss{box-shadow:0 4px 0 #7a3305,0 0 26px #ff7a1aaa!important;font-size:26px}
+.node.lock{filter:saturate(.55) brightness(.62)!important}
+.nstars{color:#ff2a2a!important;text-shadow:0 0 2px #000,0 1px 2px #000}
+.dmis,.dcl{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.dmis li{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:#0005;font-size:13px}.dmis li i{font-style:normal;width:18px;color:var(--mute)}.dmis li.ok{color:#bfffd0}.dmis li.ok i{color:#4dff9a}
+.dmrw{display:flex;justify-content:space-between;margin:8px 2px;font-size:12.5px;color:var(--mute)}.dmprize{color:#ffe7a8;font-weight:800}
+.dcl li{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:#0005}.dcl li .dic{grid-row:span 2;width:36px;height:36px}.dcl li b{font-size:13px}.dcl li small{font-size:11.5px;color:var(--mute)}.dcl li.ok{opacity:.6}.dcl li.rdy{border:1px solid #4dff9a}.dcl li.rdy small{color:#4dff9a}
+.dlbody .wide{width:100%;margin-top:6px}
+/* desiderio del drago */
+.wish{width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:10px 0 calc(16px + env(safe-area-inset-bottom))}
+.wish h2{margin:0;font:italic 900 24px Cinzel,serif;color:#ffe7a8;text-shadow:0 0 14px #ffb800}
+.wdrag{width:150px;height:150px;border-radius:50%;background:center 15%/cover;border:3px solid #ffd36b;box-shadow:0 0 30px #ffb80088;animation:pop .5s ease-out}
+.wrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:6px}
+.wc{border:none;background:none;padding:0;perspective:800px;cursor:pointer;aspect-ratio:2/3}
+.wcin{position:relative;display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.wc.flip .wcin{transform:rotateY(180deg)}
+.wback,.wfront{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;overflow:hidden}
+.wback{display:grid;place-items:center;background:radial-gradient(circle,#ffe7a8 0,#d99c32 35%,#5a2a05 100%);border:3px solid #fff3c9;box-shadow:0 0 18px #ffb80088;animation:clglow 1.2s ease-in-out infinite alternate}
+.wback i{font-style:normal;font-size:40px;color:#fff;text-shadow:0 0 12px #fff}
+.wfront{transform:rotateY(180deg)}.wfront .cc{width:100%;height:100%}
+.wc.miss{opacity:.45;filter:grayscale(.6)}.wc.sel .wfront{box-shadow:0 0 0 3px #ffd36b,0 0 30px #ffd36b}
+.wtag{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:900 10px Nunito;font-style:normal;padding:1px 8px;border-radius:8px;background:#2f8fff;color:#fff;z-index:3}.wtag.r2{background:linear-gradient(90deg,#ff6ad5,#ffb800)}
+.wcur .ci-img{background-size:cover}
+.orbic{width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 4px 4px #0008);pointer-events:none}
 </style>
 </head>
 <body>
 <div class="app">
 <header><h1 id="ttl">Valle delle Lucciole</h1><span class="cur"><span class="gold"><span class="coin"></span><span id="goldv">0</span></span><span class="gold dgem"><i class="dia"></i><span id="diav">0</span></span></span></header>
 
-<section id="v-home" class="on"><h2 class="logo">Legami di Pietra</h2><p>Le Pietre Spirituali sono andate in frantumi. Quattro eroine partono dalla Valle delle Lucciole per riunirle.</p><button class="btn" id="play" type="button">Gioca</button><p class="note" style="margin-top:14px">titolo provvisorio</p></section>
+<section id="v-home" class="on"><h2 class="logo">Legami di Pietra</h2><p>Le Pietre Spirituali sono andate in frantumi. Quattro eroine partono dalla Valle delle Lucciole per riunirle.</p><button class="btn" id="play" type="button">Gioca</button></section>
 
 <section id="v-lobby"><div class="lob">
  <div class="top" id="topbar"><div class="res" id="res"></div>
  <div class="news"><b>Novità</b><span id="newsTxt"></span></div></div>
- <div class="side"><button type="button" data-side="missions"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="#f3dfb0"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#7a4a10" stroke-width="2"/></svg><span>Missioni</span></button><button type="button" data-side="notice"><svg viewBox="0 0 24 24"><path d="M4 10l12-6v16L4 14z" fill="#f3dfb0"/><rect x="2" y="10" width="4" height="4" fill="#f3dfb0"/><path d="M18 9q3 3 0 6" stroke="#f3dfb0" stroke-width="2" fill="none"/></svg><span>Avvisi</span></button><button type="button" data-side="login"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="#f3dfb0"/><rect x="2" y="6" width="20" height="4" rx="1" fill="#ffd36b"/><path d="M12 6v15" stroke="#c0392b" stroke-width="3"/><path d="M12 6C9 1 5 3 8 6M12 6c3-5 7-3 4 0" stroke="#c0392b" stroke-width="2" fill="none"/></svg><span>Premi</span></button><button type="button" data-side="daily" data-soon=1><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12z" fill="#f3dfb0"/><path d="M10 21v-6h4v6" fill="#7a4a10"/></svg><span>Dungeon</span></button></div>
+ <div class="side"><button type="button" data-side="missions"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="#f3dfb0"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#7a4a10" stroke-width="2"/></svg><span>Missioni</span></button><button type="button" data-side="login"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="#f3dfb0"/><rect x="2" y="6" width="20" height="4" rx="1" fill="#ffd36b"/><path d="M12 6v15" stroke="#c0392b" stroke-width="3"/><path d="M12 6C9 1 5 3 8 6M12 6c3-5 7-3 4 0" stroke="#c0392b" stroke-width="2" fill="none"/></svg><span>Premi</span></button></div>
  <div class="orbs">
-  <button type="button" class="orb o-battle soon" data-soon="1" aria-label="Battaglia, prossimamente"><svg viewBox="0 0 40 40"><path d="M8 6q2 8 7 9M32 6q-2 8-7 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 10c8 0 12 5 12 12 0 4-2 6-4 7v5h-16v-5c-2-1-4-3-4-7 0-7 4-12 12-12z" fill="#fff"/><circle cx="15" cy="22" r="3.5" fill="#a0101a"/><circle cx="25" cy="22" r="3.5" fill="#a0101a"/><path d="M17 31v3M20 31v3M23 31v3" stroke="#a0101a" stroke-width="2"/></svg><span>Battaglia</span></button>
-  <button type="button" class="orb o-quest" id="oQuest" aria-label="Missione"><svg viewBox="0 0 40 40"><path d="M20 3l14 5v10c0 9-6 15-14 19C12 33 6 27 6 18V8z" fill="#fff" opacity=".95"/><path d="M20 9v22M14 15h12" stroke="#1f5fb0" stroke-width="3.5" stroke-linecap="round"/></svg><span>Missione</span></button>
-  <button type="button" class="orb o-guild soon" data-soon="1" aria-label="Gilda, prossimamente"><svg viewBox="0 0 40 40"><path d="M10 5h20v24l-10 7-10-7z" fill="#fff"/><path d="M20 11l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L11 18l6-1z" fill="#c8860a"/></svg><span>Gilda</span></button>
-  <button type="button" class="orb o-hell soon" data-soon="1" aria-label="Porta degli Inferi, prossimamente"><svg viewBox="0 0 40 40"><path d="M8 36V18a12 12 0 0124 0v18z" fill="#fff"/><path d="M14 36V20a6 6 0 0112 0v16" fill="#5a1a9a"/><path d="M20 22c3 3 3 7 0 10-3-3-3-7 0-10z" fill="#ff9a3a"/></svg><span>Inferi</span></button>
+  <button type="button" class="orb o-battle soon" data-soon="1" aria-label="Battaglia, prossimamente"><img class="orbic" src="img/orb_battle.png" alt=""><span>Battaglia</span></button>
+  <button type="button" class="orb o-quest" id="oQuest" aria-label="Missione"><img class="orbic" src="img/orb_quest.png" alt=""><span>Missione</span></button>
+  <button type="button" class="orb o-guild soon" data-soon="1" aria-label="Gilda, prossimamente"><img class="orbic" src="img/orb_guild.png" alt=""><span>Gilda</span></button>
+  <button type="button" class="orb o-hell soon" data-soon="1" aria-label="Porta degli Inferi, prossimamente"><img class="orbic" src="img/orb_hell.png" alt=""><span>Inferi</span></button>
  </div></div></section>
 
 <section id="v-map">
@@ -978,7 +1013,7 @@ const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const ITEM_ART=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,25,26,29,31,33,34,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,57,58,59,60,61,62,63,64,80,81,82,83,84,85,90,91,92,93,94,95,96,97,98,99,100,101,110,111,112,113,114,115,120,121,122,123,124,125]);
 const SHOP_BY_CH={1:[1,2,3,5,6,7,9,10,11,13,14,15,17,18,33,34,37,38,39,40,41,42,110,111,120,121],2:[4,8,12,16,20,19,35,58,45,46,47,48,112,122],3:[49,50,51,52,57,59,60,61,62,63,64,113,123],4:[80,81,82,83,84,85]};
 /* gli oggetti di grado 4 e 5 non si comprano con l'oro: arrivano da forziere d'ossidiana e offerte in diamanti */
-const chDone=n=>(S.stars[n+'-6']||0)>0;
+const chDone=n=>(S.stars[n+'-7']||0)>0;
 const shopList=()=>Object.entries(SHOP_BY_CH).flatMap(([c,l])=>+c===1||chDone(+c-1)?l:[]);
 const ICON_P={blade:'<path d="M28 6l6 2-14 22-5-3z" fill="#e9f1ff"/><path d="M11 25l8 5-2 3-8-5z" fill="#ffcf3a"/><path d="M10 31l3 2-4 6-3-2z" fill="#8a3a12"/>',
  staff:'<path d="M12 38L30 10" stroke="#a0662a" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="9" r="6" fill="#7de3ff"/><circle cx="29" cy="7" r="2" fill="#fff"/>',
@@ -1232,6 +1267,24 @@ const QUOTES={
  '10-5':{pre:[['eco','MATRIARCA ripete una sola frase, all\'infinito: «Cogito, ergo sum.»'],['brace','Lei pensa, dunque esiste. Io colpisco, dunque smette.']]},
  '11-1':{pre:[['silvana','La stazione è ferma e il pianeta gira lo stesso. «Eppur si muove.»'],['nerea','Galileo avrebbe adorato questo posto. Tranne i robot assassini.']]}};
 /*Q*/Object.entries(QUOTES).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
+/* ---- 7 tappe per capitolo: una tappa nuova prima del boss (il boss diventa la 7) ---- */
+const ST7={1:['Radici Sussurranti','Le radici del Treant spuntano dal terreno e afferrano le caviglie. Silvana giura che bisbigliano il suo nome.'],
+ 2:['Gola di Lava','Un canyon stretto dove la lava scorre come un fiume. In fondo si sente russare qualcosa di enorme.'],
+ 3:['Ponte di Nuvole','Un ponte fatto di nuvole compatte. Regge, finché nessuno ci pensa troppo.'],
+ 4:['Porta dei Gladiatori','L\'ultimo corridoio prima dell\'arena. I gladiatori si scaldano e il pubblico rumoreggia sopra le teste.'],
+ 5:['Galleria dei Geroglifici','Pareti coperte di scritte che raccontano la Sfinge. Alcune si muovono mentre le leggi.'],
+ 6:['Sala degli Specchi','Nel cuore del labirinto, una stanza di specchi. Ogni riflesso combatte per conto suo.'],
+ 7:['Giardino di Pietra','Ghiaia rastrellata, ciliegi immobili e dodici guardie del Signore senza volto.'],
+ 8:['Ponte delle Lanterne','Mille lanterne sull\'acqua guidano al cancello. Gli oni le stanno spegnendo una a una.'],
+ 9:['Ascensore del Museo','Sale lentissimo, la musica d\'attesa è insopportabile e dentro ci sono tre scagnozzi.'],
+ 10:['Firewall','L\'ultima barriera di dati prima dell\'attico. Ogni muro ha il suo guardiano.'],
+ 11:['Camera Stagna','Porte a tenuta che si chiudono alle spalle. L\'aria sa di ozono e di cattive intenzioni.']};
+Object.keys(ST7).map(Number).forEach(c=>{const bi=STAGES.findIndex(s=>s.ch===c&&s.boss);if(bi<1)return;const b=STAGES[bi],p=STAGES[bi-1],oid=b.id,nid=c+'-7',mid=c+'-6';
+ const mx=(p.at[0]+b.at[0])/2,my=(p.at[1]+b.at[1])/2,oth=STAGES.filter(s=>s.ch===c).map(s=>s.at);let at=[mx,my],bs=-1e9;
+ for(let x=12;x<=88;x+=2)for(let y=10;y<=90;y+=2){const md=Math.min(...oth.map(o=>Math.hypot(o[0]-x,(o[1]-y)*1.3))),dm=Math.hypot(x-mx,(y-my)*1.3),sc=Math.min(md,24)-dm*.55;if(sc>bs){bs=sc;at=[x,y]}}
+ const ns={...p,id:mid,n:ST7[c][0],d:ST7[c][1],at,boss:0,waves:p.waves.map(w=>w.map(f=>({...f,hp:Math.round(f.hp*1.12),atk:Math.round(f.atk*1.06)})))};
+ b.id=nid;if(STORY[oid]){STORY[nid]=STORY[oid];delete STORY[oid]}STAGES.splice(bi,0,ns)});
+
 
 /* Gnocco: l'aiutante goffo del Collezionista. Una gag diversa per capitolo, mai la stessa. */
 const GNOCCO={
@@ -1278,7 +1331,7 @@ const RSTORY={
   wait:[['ix9','Calcolo compatibilità: insufficiente. Raccogliete più stelle e ricalcolerò.']]}};
 Object.assign(SPK,Object.fromEntries(HEROES.filter(h=>!h.start).map(h=>[h.id,{n:h.name,img:'dlg_'+h.id,cut:1,side:'r'}])));
 Object.entries(RSTORY).forEach(([id,r])=>{const st=STORY[r.meet[0]]=STORY[r.meet[0]]||{};st.pre=[...(st.pre||[]),...r.meet[1]]});
-const joinStage=h=>h.ch+'-6',chStars=ch=>[1,2,3,4,5].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
+const joinStage=h=>h.ch+'-7',chStars=ch=>[1,2,3,4,5,6].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
 
 
 
@@ -1286,12 +1339,14 @@ const joinStage=h=>h.ch+'-6',chStars=ch=>[1,2,3,4,5].reduce((a,i)=>a+(S.stars[ch
 /* salvataggio */
 const KEY='valle-lucciole-v1';
 let S;
+/* vecchi salvataggi: il boss era la tappa 6, ora è la 7 */
+function mig7(){if(S.st7)return;S.st7=1;for(let c=1;c<=11;c++){const o=c+'-6',n=c+'-7';if(S.stars[o]!=null){S.stars[n]=S.stars[o];delete S.stars[o]}['p','o'].forEach(x=>{if(S.seen[o+x]){S.seen[n+x]=1;delete S.seen[o+x]}});if(S.bm&&S.bm[o]){S.bm[n]=S.bm[o];delete S.bm[o]}}save()}
 function fresh(){return{v:1,gold:1500,uid:3,heroes:{},inv:[{u:1,id:1},{u:2,id:9}],stars:{}}}
 function migrate(){HEROES.forEach(h=>{const st=S.heroes[h.id]=S.heroes[h.id]||{lv:1,exp:0,eq:[null,null]};if(h.start)st.own=1;if(st.dup==null)st.dup=0;if(st.ev==null)st.ev=0});
  if(!Array.isArray(S.team)||S.team.length!==4||S.team.some(id=>!HERO[id]||!owned(HERO[id])))S.team=['aurea','nerea','brace','silvana']}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){S=null}if(!S||S.v!==1)S=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
-load();if(!S.seen)S.seen={};migrate();
+load();if(!S.seen)S.seen={};migrate();mig7();
 const equippedBy=u=>HEROES.find(h=>S.heroes[h.id]&&S.heroes[h.id].eq.includes(u))||null;
 const invItem=u=>{const x=S.inv.find(i=>i.u===u);if(!x)return null;const b=ITEM[x.id],m=ISTAR[x.s||0];return{...b,atk:Math.round(b.atk*m),hp:Math.round(b.hp*m),s:x.s||0,u}};
 function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)],m=EVM[hev(h)]*VER[hver(h)].b;let atk=Math.round(c.atk[st.lv-1]*m),hp=Math.round(c.hp[st.lv-1]*m),ea=0,eh=0;
@@ -1303,7 +1358,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 function setGold(){$('goldv').textContent=S.gold.toLocaleString('it-IT');if($('diav'))$('diav').textContent=(S.dia==null?100:S.dia).toLocaleString('it-IT')}
 /* navigazione */
-function show(v){if(v!=='battle')$('over').classList.remove('on');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');document.body.classList.toggle('inbattle',v==='battle');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
+function show(v){if(v!=='battle')$('over').classList.remove('on');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');document.body.classList.toggle('inbattle',v==='battle');document.body.classList.toggle('full',v==='home'||v==='lobby');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
  if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();appEl().scrollTop=0}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
@@ -1378,9 +1433,11 @@ function playDialog(lines){return new Promise(res=>{let i=0;const d=$('dlg');
  d.onclick=step;d.classList.add('on');step()})}
 /* menu principale */
 const NEWS=['Nove nuovi personaggi da reclutare, uno per mondo: completa il capitolo con abbastanza stelle','Nuova sezione Squadra: formazione, livello, evoluzione ed equipaggiamento','Evoluzione a copie: ogni grado cambia la cornice della carta','Oltre i portali: 8 nuovi capitoli, da Roma alla stazione orbitale','Nuovi gradi di evoluzione: Mitica e Leggendaria','Ogni capitolo nuovo ha una meccanica: gemme bloccate, gemme a tempo o barriere','Capitolo 3: le Isole del Cielo sono aperte','Le eroine al livello 30 possono evolvere nella Sala delle Rune','I blocchi Super nascono a 3 e 5 combo','Ogni nemico ha una debolezza: guarda l\'esagono colorato accanto alla sua barra','Nuovi oggetti in Bottega dopo ogni capitolo completato'];
+/* barra delle novità: scorre via script (l'animazione CSS si ferma su alcuni iPhone) */
+let newsX=null,newsT=0;function newsTick(){if(newsT)return;const step=ts=>{const sp=$('newsTxt');if(!sp||!$('v-lobby').classList.contains('on')){newsT=0;return}const box=sp.parentNode,bw=box.clientWidth,sw=sp.scrollWidth;if(newsX===null||newsX<-sw)newsX=bw-60;newsX-=.7;sp.style.transform=`translate3d(${newsX}px,0,0)`;newsT=requestAnimationFrame(step)};newsT=requestAnimationFrame(step)}
 function renderLobby(){const MAIN=STAGES.filter(s=>!s.world),tot=MAIN.reduce((a,s)=>a+(S.stars[s.id]||0),0),lv=Math.round(S.team.reduce((a,id)=>a+S.heroes[id].lv,0)/4),stones=[1,2,3].filter(chDone).length;
  $('res').innerHTML=`<span><i>⚔</i>Liv. squadra ${lv}</span><span><i>★</i>${tot} / ${MAIN.length*3}</span><span><i>◆</i>Pietre ${stones} / 3</span>`;
- $('newsTxt').textContent=NEWS.join('   ·   ');requestAnimationFrame(()=>{document.querySelector('.lob').style.setProperty('--st',($('topbar').offsetHeight+18)+'px')})}
+ $('newsTxt').textContent=NEWS.join('   ·   ');newsTick();requestAnimationFrame(()=>{document.querySelector('.lob').style.setProperty('--st',($('topbar').offsetHeight+18)+'px')})}
 $('oQuest').onclick=()=>show('map');
 document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Prossimamente: nel gioco originale era una modalità online'));
 document.querySelectorAll('[data-side=missions]').forEach(b=>b.onclick=()=>{const rows=Object.entries(CHAPTERS).map(([c,ch])=>{const ss=STAGES.filter(s=>s.ch==c&&!s.world),st=ss.reduce((a,s)=>a+(S.stars[s.id]||0),0);return`<li>${esc(ch.n)}<b>${st} / ${ss.length*3} ★</b></li>`}).join('');
@@ -1627,7 +1684,7 @@ function diaRewards(prev,st){let n=0;const why=[];
  if(!prev){n+=DIA_GAIN.first;why.push('prima vittoria')}
  if(prev<3&&st===3){n+=DIA_GAIN.three;why.push('3 stelle')}
  if(!prev&&stage.boss){n+=DIA_GAIN.boss;why.push('boss')}
- const ch=stage.ch;S.chd=S.chd||{};if(!S.chd[ch]&&[1,2,3,4,5,6].every(i=>(S.stars[ch+'-'+i]||0)>=3)){S.chd[ch]=1;n+=DIA_GAIN.chapter;why.push('capitolo a 3 stelle')}
+ const ch=stage.ch;S.chd=S.chd||{};if(!S.chd[ch]&&[1,2,3,4,5,6,7].every(i=>(S.stars[ch+'-'+i]||0)>=3)){S.chd[ch]=1;n+=DIA_GAIN.chapter;why.push('capitolo a 3 stelle')}
  if(n)addDia(n);return{n,why}}
 /* rianimazione in battaglia: una sola volta per livello */
 let revived=false;
@@ -1859,16 +1916,16 @@ const xpTo=L=>{let x=0;const f=Math.floor(L);for(let l=1;l<f;l++)x+=XPN(l);retur
 const trainCost=lv=>Math.round(XPN(lv)*.25*(6+lv)/10)*10;
 /* ---- campagna: indice, livello atteso, durata ---- */
 const MAIN=STAGES.filter(s=>!s.world);MAIN.forEach((s,i)=>s.mi=i);
-const NMAIN=66;
+const NMAIN=MAIN.length;
 const lvAt=i=>Math.min(30,1+28.5*Math.pow(Math.max(0,i+1)/NMAIN,.75));
 /* mosse per un giocatore attento: capitolo 1 ≈ 5-6, capitolo 11 ≈ 12; il quinto livello è un piccolo picco, il boss ×1,45 */
-function tMoves(c,s,boss){const b=5.5+.65*(Math.min(c,11)-1)+(c>11?.25*(c-11):0);return boss?b*1.45:b*[.9,1,1.05,1,1.15][s]}
-function nWaves(c,s,boss){if(boss)return c<=7?2:3;if(c<=3)return s===4?3:2;if(c<=7)return s<2?2:3;return s===0?2:3}
+function tMoves(c,s,boss){const b=5.5+.65*(Math.min(c,11)-1)+(c>11?.25*(c-11):0);return boss?b*1.45:b*[.9,1,1.05,1,1.1,1.18][Math.min(s,5)]}
+function nWaves(c,s,boss){if(boss)return c<=7?2:3;if(c<=3)return s>=4?3:2;if(c<=7)return s<2?2:3;return s===0?2:3}
 /* potenza di riferimento: eroine reclutabili fino a quel capitolo (le 4 più forti), livello atteso, evoluzioni tipiche ed equipaggiamento */
 const EVO_AT=c=>c<=2?0:c<=4?1:c<=7?2:c<=9?3:4;
 function refTeam(i){const c=MAIN[i].ch,L=Math.round(lvAt(i-1));
  const pool=HEROES.filter(h=>h.start||(h.ch&&h.ch<c)).map(h=>{const k=KEYS[h.r],e=EVM[Math.min(EVO_AT(c),6)];return{atk:CURVES[k].atk[L-1]*e,hp:CURVES[k].hp[L-1]*e}}).sort((a,b)=>b.atk-a.atk).slice(0,4);
- const x=i/65,wAtk=3+150*Math.pow(x,1.6),gHp=250+5200*Math.pow(x,1.5);
+ const x=i/(NMAIN-1),wAtk=3+150*Math.pow(x,1.6),gHp=250+5200*Math.pow(x,1.5);
  return{atk:pool.reduce((a,h)=>a+h.atk,0)/4+wAtk,hp:pool.reduce((a,h)=>a+h.hp+gHp,0)}}
 /* fattori tarati con le simulazioni (bot attento e bot distratto, 10+10 partite per livello) */
 /* correzione per mondo: le meccaniche della board (bombe ardenti, sigilli, muri) pesano in modo diverso; i mondi futuri partono da 1 */
@@ -2089,12 +2146,17 @@ function dailyHTML(){const st=dState(),n=st.streak,ti=st.done?(n-1)%7:n%7,w=st.d
  <h4 class="dsub">Scrigni settimanali</h4>
  <div class="dweeks"><div class="dbar"><i style="width:${pct}%"></i></div>${wks}</div>
  <p class="dnote">Ogni settimana di accessi consecutivi aumenta i premi del calendario. Se salti un giorno si riparte dal Giorno 1.</p>
+ ${(()=>{const c=ensureC(),done=Object.keys(c.dm.done).length,ok=done>=3&&!c.dm.claimed;return`<h4 class="dsub">Missioni di oggi</h4><ul class="dmis">${MISS.map(([k,t])=>`<li class="${c.dm.done[k]?'ok':''}"><i>${c.dm.done[k]?'✔':'○'}</i>${esc(t)}</li>`).join('')}</ul>
+ <div class="dmrw"><span>Completane 3 su 5 · <b>${done}/5</b></span><span class="dmprize">4 ⏳ + ${DIA_GAIN.daily} 💎</span></div>
+ <button type="button" class="btn${ok?'':'2'} wide" id="dmgo"${ok?'':' disabled'}>${c.dm.claimed?'✔ Ritirato oggi':ok?'Ritira il premio delle missioni':'Completa altre '+Math.max(0,3-done)+' missioni'}</button>`})()}
+ ${(()=>{const lv=clLevel(),got=clS().got,cur=Math.floor(lv/CL_STEP),ms=[];for(let m=Math.max(1,got);m<=got+3;m++)ms.push(m);return`<h4 class="dsub">Livello Collezione · ${lv}</h4><ul class="dcl">${ms.map(m=>{const rw=clReward(m),st=m<=got?'✔ ritirato':m<=cur?'da ritirare!':'al livello '+m*CL_STEP;return`<li class="${m<=got?'ok':m<=cur?'rdy':''}">${rwIc(rw)}<b>${esc(rw.t)}</b><small>${st}</small></li>`}).join('')}</ul><button type="button" class="btn2 wide" id="clgo">Apri il Livello Collezione</button>`})()}
  </div>
  <div class="dfoot">${st.done?`<button type="button" class="btn2" disabled>Torna tra ${dLeft()}</button>`:`<button type="button" class="btn" id="dgo">Riscatta il Giorno ${ti+1}</button>`}</div></div>`}
 function openDaily(){return new Promise(res=>{const ov=$('pkov');ov.innerHTML=dailyHTML();ov.classList.add('on');ov.onclick=ov.onpointerdown=ov.onpointerup=null;dailyShown=dToday();
  const close=()=>{ov.classList.remove('on');ov.innerHTML='';dBadge();res()};
  $('dlx').onclick=close;
- if($('dgo'))$('dgo').onclick=async()=>{$('dgo').disabled=true;const t=ov.querySelector('.dday.today');if(t)t.classList.add('claim');await new Promise(r=>setTimeout(r,550));await dClaim();ov.innerHTML=dailyHTML();ov.classList.add('on');$('dlx').onclick=close}})}
+ const bindX=()=>{if($('dmgo'))$('dmgo').onclick=()=>{const c=ensureC();if(c.dm.claimed||Object.keys(c.dm.done).length<3)return;c.dm.claimed=1;c.hg+=4;addDia(DIA_GAIN.daily);save();setGold();toast('+4 Clessidre · +'+DIA_GAIN.daily+' 💎');ov.innerHTML=dailyHTML();$('dlx').onclick=close;bindX()};if($('clgo'))$('clgo').onclick=()=>{openCL().then(()=>openDaily())}};bindX();
+ if($('dgo'))$('dgo').onclick=async()=>{$('dgo').disabled=true;const t=ov.querySelector('.dday.today');if(t)t.classList.add('claim');await new Promise(r=>setTimeout(r,550));await dClaim();ov.innerHTML=dailyHTML();ov.classList.add('on');$('dlx').onclick=close;bindX()}})}
 function dBadge(){const b=document.querySelector('[data-side=login]');if(b)b.classList.toggle('dot',!dState().done)}
 document.querySelectorAll('[data-side=login]').forEach(b=>b.onclick=()=>openDaily());
 /* all'apertura del menu principale, una volta al giorno, il calendario si apre da solo */
@@ -2243,6 +2305,53 @@ function supCut(u){return new Promise(res=>{if(window.__NOSUPCUT){res();return}c
  el.onclick=end;setTimeout(end,full?2700:1500)})}
 /* descrizione nella scheda del personaggio */
 function supInfo(h){const s=SUP[h.id];if(!s)return'';const ok=supOk(h);return`<div class="supinfo"><b>✦ Mossa Suprema: ${esc(s.n)}</b>${ok?'':' <span class="note">(si sblocca a Evoluzione 4)</span>'}<small>${esc(s.d)}</small></div>`}
+
+/* ================= SPLENDORE, IL DRAGO DEI DESIDERI =================
+   Drago d'oro antico, saggio e incredibilmente vanitoso. Compare alla fine di ogni capitolo (prima vittoria sul boss)
+   e concede un desiderio: si sceglie una carta fra tre coperte, con premi rari e rarissimi.
+   Nessuno sa da che parte stia: aiuta le eroine, parla con l'Eco del Collezionista, si prende il merito di tutto.
+   La storia ci scherza sopra: ogni volta che gli si chiede quale sia il suo ruolo, cambia argomento parlando di sé. */
+SPK.splendore={n:'Splendore',img:'pt_splendore',side:'r'};
+addCard({id:'p:splendore',t:'npc',r:6,n:'Splendore',img:'img/pt_splendore.jpg',pack:['valle'],cat:'spec'});
+const DRAGON_TALK={
+ 1:[['splendore','Fermi. Inchinatevi. No, più in basso. Ecco: così si saluta il drago più splendido mai esistito.'],['aurea','E tu saresti…?'],['splendore','Splendore. Concedo un desiderio a chi sconfigge un boss. Perché? Perché sono generoso. E perché mi annoio.'],['silvana','Lavori per il Collezionista?'],['splendore','Lavoro per me stesso, tesoro. Scegli una carta, prima che cambi idea.']],
+ 2:[['splendore','Di nuovo voi. Il drago del vulcano era un mio lontano cugino. Molto meno bello di me, come avrete notato.'],['brace','L\'abbiamo appena sconfitto.'],['splendore','Lo so. Ho preso appunti. E ho applaudito. Dentro di me, con discrezione.']],
+ 3:[['nerea','Da che parte stai, alla fine?'],['splendore','Dalla parte migliore: la mia. Domanda successiva.'],['lumen','Non c\'è una domanda successiva.'],['splendore','Perfetto. Allora parliamo della mia criniera.']],
+ 4:[['splendore','Roma. Mi avevano dedicato una statua, sapete? Poi l\'hanno fusa per farci monete. Ingrati.'],['aurea','Monete d\'oro?'],['splendore','Ovviamente. Anche da fuso, valevo una fortuna.']],
+ 5:[['splendore','La Sfinge fa indovinelli. Io faccio complimenti. A me stesso, soprattutto.'],['lumen','L\'Eco del Collezionista dice di averti incontrato.'],['splendore','Tutti dicono di avermi incontrato. È il prezzo della fama.']],
+ 6:[['silvana','Ti abbiamo visto parlare con l\'Eco, nel labirinto.'],['splendore','Parlo con chiunque mi ammiri. Lui mi ammirava molto. Voi un po\' meno. Ci lavoreremo.'],['nerea','Questo non è un sì e nemmeno un no.'],['splendore','Esatto. Si chiama classe.']],
+ 7:[['splendore','Il Signore senza volto? Che spreco. Se avessi il mio volto, non lo nasconderei mai.'],['brace','Ci dai una mano contro il Collezionista o no?'],['splendore','Vi do una carta. Per un drago della mia statura è già un gesto di amore smisurato.']],
+ 8:[['aurea','Perché ci aiuti, davvero?'],['splendore','Chi ha detto che vi aiuto? Forse sto solo scegliendo chi vincerà, per poter dire che era merito mio.'],['aurea','È la cosa più onesta che tu abbia mai detto.'],['splendore','Non ci fare l\'abitudine.']],
+ 9:[['splendore','Il Curatore voleva mettermi in una teca. Gli ho spiegato che nessuna teca è abbastanza grande per la mia magnificenza.'],['nerea','E lui?'],['splendore','Ha preso le misure. Scegliete in fretta, devo cambiare nascondiglio.']],
+ 10:[['splendore','MATRIARCA mi ha offerto un aggiornamento. Ho rifiutato: sono già la versione definitiva.'],['lumen','Ti ha offerto anche un posto nel suo consiglio?'],['splendore','Mi offrono sempre un posto. Io preferisco il centro della scena.']],
+ 11:[['lumen','Ultima Pietra. Ora ci dirai chi sei davvero?'],['splendore','Sono Splendore. Il resto è un dettaglio che lascio agli storici. Che, per inciso, mi adorano.'],['aurea','Quindi non lo sai nemmeno tu.'],['splendore','… Scegli una carta, ladra. È l\'ultimo desiderio della stagione.']]};
+/* premi del desiderio: rari e rarissimi */
+function wishPool(){const own=HEROES.filter(owned),c=ensureC(),pick=a=>a[Math.random()*a.length|0],out=[];
+ const tries=[[5,()=>{const v=typeof v1Pick==='function'&&v1Pick();return v&&{card:v,tag:'Rarissima',r:9}}],
+  [10,()=>({card:CARD['c:'+pick(own).id],tag:'Rarissima',r:8})],
+  [16,()=>({card:CARD['x:'+pick(own).id],tag:'Rara',r:7})],
+  [16,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===5)).id],tag:'Rarissima',r:8})],
+  [22,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===4)).id],tag:'Rara',r:6})],
+  [16,()=>{const v=pick([150,200,300]);return{k:'dia',v,t:v+' Diamanti',ic:'dia',tag:v>=300?'Rarissima':'Rara',r:v>=300?8:6}}],
+  [15,()=>({k:'whg',v:10,t:'10 Clessidre Scelta',ic:'whg',tag:'Rara',r:6})]];
+ const tot=tries.reduce((a,t)=>a+t[0],0);let guard=0;
+ while(out.length<3&&guard++<60){let x=Math.random()*tot,f=null;for(const t of tries){x-=t[0];if(x<0){f=t[1];break}}const r=f&&f();if(!r)continue;const key=r.card?r.card.id:r.k;if(out.some(o=>(o.card?o.card.id:o.k)===key))continue;out.push(r)}
+ return out}
+function wishFace(o){return o.card?cardFace(o.card):`<div class="cc r${o.r} wcur"><span class="ci-img" style="background-image:url(img/rw_${o.ic}.jpg)"></span><b class="cn">${esc(o.t)}</b><span class="cr">${o.tag==='Rarissima'?'★★':'★'}</span></div>`}
+function wishGive(o){if(o.card){const g=grant(o.card);if(typeof clPts==='function'&&g.isNew){}}else if(o.k==='dia')addDia(o.v);else if(o.k==='whg')ensureC().whg+=o.v;save();setGold()}
+function dragonWish(ch){return new Promise(res=>{const ov=$('pkov'),pool=wishPool();ov.onclick=ov.onpointerdown=ov.onpointerup=null;
+ ov.innerHTML=`<div class="wish"><div class="wdrag" style="background-image:url(img/pt_splendore.jpg)"></div><h2>Il desiderio di Splendore</h2><p class="note">Tre carte coperte. Ne puoi scegliere una sola: le altre le tiene lui, naturalmente.</p>
+  <div class="wrow">${pool.map((o,i)=>`<button type="button" class="wc" data-i="${i}"><span class="wcin"><span class="wback"><i>✦</i></span><span class="wfront">${wishFace(o)}<em class="wtag ${o.tag==='Rarissima'?'r2':''}">${o.tag}</em></span></span></button>`).join('')}</div>
+  <button type="button" class="btn" id="wok" hidden>Ottimo!</button></div>`;
+ ov.classList.add('on');let done=false;
+ ov.querySelectorAll('.wc').forEach(b=>b.onclick=()=>{if(done)return;done=true;const i=+b.dataset.i,o=pool[i];wishGive(o);S.wish=S.wish||{};S.wish[ch]=1;save();
+  b.classList.add('flip','sel');if(typeof burstFx==='function')burstFx(ov,b.getBoundingClientRect(),'#ffd36b',30,.4);
+  setTimeout(()=>{ov.querySelectorAll('.wc:not(.sel)').forEach(x=>x.classList.add('flip','miss'));$('wok').hidden=false;toast((o.card?o.card.n:o.t)+' ottenuto!')},900)});
+ $('wok').onclick=()=>{ov.classList.remove('on');ov.innerHTML='';res()}})}
+async function dragonScene(ch){$('over').classList.remove('on');await playDialog(DRAGON_TALK[ch]||DRAGON_TALK[1]);await dragonWish(ch);$('over').classList.add('on')}
+/* parte dopo la prima vittoria sul boss di un capitolo, quando la schermata di vittoria è pronta */
+{const fi=finish;finish=function(win,retired){const ch=stage&&stage.ch,go=win&&stage&&stage.boss&&!(S.wish&&S.wish[ch])&&!window.__NODRAGON;const r=fi(win,retired);
+ if(go){const t=setInterval(()=>{if($('over').classList.contains('on')&&!$('pkov').classList.contains('on')&&!$('dlg').classList.contains('on')){clearInterval(t);setTimeout(()=>dragonScene(ch),400)}},300)}return r}}
 
 
 /* meccaniche della board (lockTurn / Ignite / door_crash del motore originale) */
@@ -2434,7 +2543,7 @@ function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[]
   if(first||Math.random()<.2){const hid=S.team[Math.random()*S.team.length|0],cc=ensureC().cards;cc['h:'+hid]=(cc['h:'+hid]||0)+1;cp=HERO[hid]}
   save();setGold();const nx=STAGES[stageIdx+1],nextI=nx&&(stage.world?nx.ch===stage.ch:!nx.world)?stageIdx+1:-1;
   bOffs=drop?itemOffers(drop.id):[];
-  box.innerHTML=`<h2>Vittoria</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><ul class="rew stars3"><li class="ok">★ Vittoria<b>✔</b></li><li class="${okM?'ok':'no'}">★ Entro ${stage.par} mosse<b>${okM?'✔':'✖'} ${moves}</b></li>${stage.obj?`<li class="${okO?'ok':'no'}">★ ${esc(objText(stage))}<b>${okO?'✔':'✖'}</b></li>`:''}</ul><ul class="rew"><li>Oro<b>+${gold}${first?'':' (ripetizione)'}</b></li>${first?'<li>Clessidra busta<b>+1 ⏳</b></li>':''}${dr.n?`<li>Diamanti<b>+${dr.n} 💎 (${dr.why.join(', ')})</b></li>`:''}<li>EXP alla squadra<b>+${first?stage.exp:Math.round(stage.exp/2)}${first?'':' (ripetizione)'}</b></li>${cp?`<li>Copia per l'evoluzione<b>${esc(cp.name)} +1</b></li>`:''}${rc&&rc.join?`<li>Nuova recluta<b>${esc(rc.h.name)}!</b></li>`:''}${rc&&rc.wait?`<li>${esc(rc.h.name)}<b>serve ${rc.h.need}★ in ${rc.h.ch}-1…${rc.h.ch}-5 (hai ${chStars(rc.h.ch)})</b></li>`:''}${rc&&rc.dup?`<li>Copia di ${esc(rc.h.name)}<b>+1</b></li>`:''}${ups.map(([h,n])=>`<li>${h.name}<b>Livello ${S.heroes[h.id].lv}!</b></li>`).join('')}${drop?`<li>Trovato<b>${esc(drop.n)}</b></li>`:''}${stage.boss&&first&&CHAPTERS[stage.ch+1]?`<li>Sbloccato<b>Capitolo ${stage.ch+1}: ${esc(CHAPTERS[stage.ch+1].n)}</b></li><li>Bottega<b>nuovi oggetti</b></li>`:''}${stage.boss&&first&&!CHAPTERS[stage.ch+1]?`<li>Pietre Spirituali<b>3 su 3</b></li>`:''}</ul>${offersHTML(bOffs,'b')}<div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button>${nextI>0?'<button class="btn" type="button" id="next">Livello successivo</button>':'<button class="btn" type="button" id="again">Rigioca</button>'}</div>`}
+  box.innerHTML=`<h2>Vittoria</h2><div class="bigstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><ul class="rew stars3"><li class="ok">★ Vittoria<b>✔</b></li><li class="${okM?'ok':'no'}">★ Entro ${stage.par} mosse<b>${okM?'✔':'✖'} ${moves}</b></li>${stage.obj?`<li class="${okO?'ok':'no'}">★ ${esc(objText(stage))}<b>${okO?'✔':'✖'}</b></li>`:''}</ul><ul class="rew"><li>Oro<b>+${gold}${first?'':' (ripetizione)'}</b></li>${first?'<li>Clessidra busta<b>+1 ⏳</b></li>':''}${dr.n?`<li>Diamanti<b>+${dr.n} 💎 (${dr.why.join(', ')})</b></li>`:''}<li>EXP alla squadra<b>+${first?stage.exp:Math.round(stage.exp/2)}${first?'':' (ripetizione)'}</b></li>${cp?`<li>Copia per l'evoluzione<b>${esc(cp.name)} +1</b></li>`:''}${rc&&rc.join?`<li>Nuova recluta<b>${esc(rc.h.name)}!</b></li>`:''}${rc&&rc.wait?`<li>${esc(rc.h.name)}<b>serve ${rc.h.need}★ in ${rc.h.ch}-1…${rc.h.ch}-6 (hai ${chStars(rc.h.ch)})</b></li>`:''}${rc&&rc.dup?`<li>Copia di ${esc(rc.h.name)}<b>+1</b></li>`:''}${ups.map(([h,n])=>`<li>${h.name}<b>Livello ${S.heroes[h.id].lv}!</b></li>`).join('')}${drop?`<li>Trovato<b>${esc(drop.n)}</b></li>`:''}${stage.boss&&first&&CHAPTERS[stage.ch+1]?`<li>Sbloccato<b>Capitolo ${stage.ch+1}: ${esc(CHAPTERS[stage.ch+1].n)}</b></li><li>Bottega<b>nuovi oggetti</b></li>`:''}${stage.boss&&first&&!CHAPTERS[stage.ch+1]?`<li>Pietre Spirituali<b>3 su 3</b></li>`:''}</ul>${offersHTML(bOffs,'b')}<div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button>${nextI>0?'<button class="btn" type="button" id="next">Livello successivo</button>':'<button class="btn" type="button" id="again">Rigioca</button>'}</div>`}
  bindOffers(box,bOffs,'b');const loot=[];if(win&&cp&&CARD['h:'+cp.id])loot.push({card:CARD['h:'+cp.id],isNew:false,note:'+1 copia per l\'evoluzione'});if(win&&drop&&CARD['i:'+drop.id])loot.push({card:CARD['i:'+drop.id],isNew:dropNew,note:(drop.atk?'Attacco +'+drop.atk:'Vita +'+drop.hp)+' · '+GSLOT[slotOf(drop)].n});
  if(win&&rc&&(rc.dup||rc.join)&&CARD['h:'+rc.h.id])loot.push({card:CARD['h:'+rc.h.id],isNew:!!rc.join,note:rc.join?'Si unisce alla squadra!':'Copia per l\'evoluzione'});
  if(loot.length)cardReveal(loot,{title:'Bottino del livello',chest:1}).then(()=>$('over').classList.add('on'));else $('over').classList.add('on');$('toMap').onclick=()=>show('map');if($('again'))$('again').onclick=()=>startStage(stageIdx);if($('next'))$('next').onclick=()=>startStage(stageIdx+1)}

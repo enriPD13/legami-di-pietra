@@ -5,7 +5,7 @@ window.setTimeout=(f,ms,...a)=>ST(f,0,...a);
 window.requestAnimationFrame=()=>0;
 playDialog=()=>Promise.resolve();cardReveal=()=>Promise.resolve();evoAnim=()=>Promise.resolve();toast=()=>{};
 if(typeof clGain==='function')clGain=()=>Promise.resolve();
-defeat=()=>finish(0);{const sd=supDo;supDo=async u=>{window.__SUPC=(window.__SUPC||0)+1;return sd(u)}}window.__NOSUPCUT=1;window.__NOV1=1;
+defeat=()=>finish(0);{const sd=supDo;supDo=async u=>{window.__SUPC=(window.__SUPC||0)+1;return sd(u)}}window.__NOSUPCUT=1;window.__NODRAGON=1;window.__NOV1=1;
 const _fin=finish;finish=function(w,r){window.__SUPN=(window.__SUPN||0);window.__R={sup:window.__SUPC||0,win:w,moves,hp:team.hp/team.max,wave,obj:typeof starObj==='function'?starObj():null};return _fin(w,r)};
 const idle=()=>new Promise(res=>{const k=()=>{if(window.__R||!busy)res();else ST(k,0)};k()});
 const tick=()=>new Promise(r=>ST(r,0));

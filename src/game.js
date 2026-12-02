@@ -114,7 +114,7 @@ const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const ITEM_ART=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,25,26,29,31,33,34,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,57,58,59,60,61,62,63,64,80,81,82,83,84,85,90,91,92,93,94,95,96,97,98,99,100,101,110,111,112,113,114,115,120,121,122,123,124,125]);
 const SHOP_BY_CH={1:[1,2,3,5,6,7,9,10,11,13,14,15,17,18,33,34,37,38,39,40,41,42,110,111,120,121],2:[4,8,12,16,20,19,35,58,45,46,47,48,112,122],3:[49,50,51,52,57,59,60,61,62,63,64,113,123],4:[80,81,82,83,84,85]};
 /* gli oggetti di grado 4 e 5 non si comprano con l'oro: arrivano da forziere d'ossidiana e offerte in diamanti */
-const chDone=n=>(S.stars[n+'-6']||0)>0;
+const chDone=n=>(S.stars[n+'-7']||0)>0;
 const shopList=()=>Object.entries(SHOP_BY_CH).flatMap(([c,l])=>+c===1||chDone(+c-1)?l:[]);
 const ICON_P={blade:'<path d="M28 6l6 2-14 22-5-3z" fill="#e9f1ff"/><path d="M11 25l8 5-2 3-8-5z" fill="#ffcf3a"/><path d="M10 31l3 2-4 6-3-2z" fill="#8a3a12"/>',
  staff:'<path d="M12 38L30 10" stroke="#a0662a" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="9" r="6" fill="#7de3ff"/><circle cx="29" cy="7" r="2" fill="#fff"/>',
@@ -368,6 +368,24 @@ const QUOTES={
  '10-5':{pre:[['eco','MATRIARCA ripete una sola frase, all\'infinito: «Cogito, ergo sum.»'],['brace','Lei pensa, dunque esiste. Io colpisco, dunque smette.']]},
  '11-1':{pre:[['silvana','La stazione è ferma e il pianeta gira lo stesso. «Eppur si muove.»'],['nerea','Galileo avrebbe adorato questo posto. Tranne i robot assassini.']]}};
 /*Q*/Object.entries(QUOTES).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
+/* ---- 7 tappe per capitolo: una tappa nuova prima del boss (il boss diventa la 7) ---- */
+const ST7={1:['Radici Sussurranti','Le radici del Treant spuntano dal terreno e afferrano le caviglie. Silvana giura che bisbigliano il suo nome.'],
+ 2:['Gola di Lava','Un canyon stretto dove la lava scorre come un fiume. In fondo si sente russare qualcosa di enorme.'],
+ 3:['Ponte di Nuvole','Un ponte fatto di nuvole compatte. Regge, finché nessuno ci pensa troppo.'],
+ 4:['Porta dei Gladiatori','L\'ultimo corridoio prima dell\'arena. I gladiatori si scaldano e il pubblico rumoreggia sopra le teste.'],
+ 5:['Galleria dei Geroglifici','Pareti coperte di scritte che raccontano la Sfinge. Alcune si muovono mentre le leggi.'],
+ 6:['Sala degli Specchi','Nel cuore del labirinto, una stanza di specchi. Ogni riflesso combatte per conto suo.'],
+ 7:['Giardino di Pietra','Ghiaia rastrellata, ciliegi immobili e dodici guardie del Signore senza volto.'],
+ 8:['Ponte delle Lanterne','Mille lanterne sull\'acqua guidano al cancello. Gli oni le stanno spegnendo una a una.'],
+ 9:['Ascensore del Museo','Sale lentissimo, la musica d\'attesa è insopportabile e dentro ci sono tre scagnozzi.'],
+ 10:['Firewall','L\'ultima barriera di dati prima dell\'attico. Ogni muro ha il suo guardiano.'],
+ 11:['Camera Stagna','Porte a tenuta che si chiudono alle spalle. L\'aria sa di ozono e di cattive intenzioni.']};
+Object.keys(ST7).map(Number).forEach(c=>{const bi=STAGES.findIndex(s=>s.ch===c&&s.boss);if(bi<1)return;const b=STAGES[bi],p=STAGES[bi-1],oid=b.id,nid=c+'-7',mid=c+'-6';
+ const mx=(p.at[0]+b.at[0])/2,my=(p.at[1]+b.at[1])/2,oth=STAGES.filter(s=>s.ch===c).map(s=>s.at);let at=[mx,my],bs=-1e9;
+ for(let x=12;x<=88;x+=2)for(let y=10;y<=90;y+=2){const md=Math.min(...oth.map(o=>Math.hypot(o[0]-x,(o[1]-y)*1.3))),dm=Math.hypot(x-mx,(y-my)*1.3),sc=Math.min(md,24)-dm*.55;if(sc>bs){bs=sc;at=[x,y]}}
+ const ns={...p,id:mid,n:ST7[c][0],d:ST7[c][1],at,boss:0,waves:p.waves.map(w=>w.map(f=>({...f,hp:Math.round(f.hp*1.12),atk:Math.round(f.atk*1.06)})))};
+ b.id=nid;if(STORY[oid]){STORY[nid]=STORY[oid];delete STORY[oid]}STAGES.splice(bi,0,ns)});
+
 
 /* Gnocco: l'aiutante goffo del Collezionista. Una gag diversa per capitolo, mai la stessa. */
 const GNOCCO={
@@ -414,7 +432,7 @@ const RSTORY={
   wait:[['ix9','Calcolo compatibilità: insufficiente. Raccogliete più stelle e ricalcolerò.']]}};
 Object.assign(SPK,Object.fromEntries(HEROES.filter(h=>!h.start).map(h=>[h.id,{n:h.name,img:'dlg_'+h.id,cut:1,side:'r'}])));
 Object.entries(RSTORY).forEach(([id,r])=>{const st=STORY[r.meet[0]]=STORY[r.meet[0]]||{};st.pre=[...(st.pre||[]),...r.meet[1]]});
-const joinStage=h=>h.ch+'-6',chStars=ch=>[1,2,3,4,5].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
+const joinStage=h=>h.ch+'-7',chStars=ch=>[1,2,3,4,5,6].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
 
 
 
@@ -422,12 +440,14 @@ const joinStage=h=>h.ch+'-6',chStars=ch=>[1,2,3,4,5].reduce((a,i)=>a+(S.stars[ch
 /* salvataggio */
 const KEY='valle-lucciole-v1';
 let S;
+/* vecchi salvataggi: il boss era la tappa 6, ora è la 7 */
+function mig7(){if(S.st7)return;S.st7=1;for(let c=1;c<=11;c++){const o=c+'-6',n=c+'-7';if(S.stars[o]!=null){S.stars[n]=S.stars[o];delete S.stars[o]}['p','o'].forEach(x=>{if(S.seen[o+x]){S.seen[n+x]=1;delete S.seen[o+x]}});if(S.bm&&S.bm[o]){S.bm[n]=S.bm[o];delete S.bm[o]}}save()}
 function fresh(){return{v:1,gold:1500,uid:3,heroes:{},inv:[{u:1,id:1},{u:2,id:9}],stars:{}}}
 function migrate(){HEROES.forEach(h=>{const st=S.heroes[h.id]=S.heroes[h.id]||{lv:1,exp:0,eq:[null,null]};if(h.start)st.own=1;if(st.dup==null)st.dup=0;if(st.ev==null)st.ev=0});
  if(!Array.isArray(S.team)||S.team.length!==4||S.team.some(id=>!HERO[id]||!owned(HERO[id])))S.team=['aurea','nerea','brace','silvana']}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){S=null}if(!S||S.v!==1)S=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
-load();if(!S.seen)S.seen={};migrate();
+load();if(!S.seen)S.seen={};migrate();mig7();
 const equippedBy=u=>HEROES.find(h=>S.heroes[h.id]&&S.heroes[h.id].eq.includes(u))||null;
 const invItem=u=>{const x=S.inv.find(i=>i.u===u);if(!x)return null;const b=ITEM[x.id],m=ISTAR[x.s||0];return{...b,atk:Math.round(b.atk*m),hp:Math.round(b.hp*m),s:x.s||0,u}};
 function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)],m=EVM[hev(h)]*VER[hver(h)].b;let atk=Math.round(c.atk[st.lv-1]*m),hp=Math.round(c.hp[st.lv-1]*m),ea=0,eh=0;
@@ -439,7 +459,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 function setGold(){$('goldv').textContent=S.gold.toLocaleString('it-IT');if($('diav'))$('diav').textContent=(S.dia==null?100:S.dia).toLocaleString('it-IT')}
 /* navigazione */
-function show(v){if(v!=='battle')$('over').classList.remove('on');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');document.body.classList.toggle('inbattle',v==='battle');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
+function show(v){if(v!=='battle')$('over').classList.remove('on');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('nav').classList.toggle('hide',v==='battle'||v==='home');document.querySelector('.app').classList.toggle('nonav',v==='battle'||v==='home');document.body.classList.toggle('inbattle',v==='battle');document.body.classList.toggle('full',v==='home'||v==='lobby');if(v==='home')$('ttl').textContent='';if(v==='lobby'){$('ttl').textContent='Legami di Pietra';renderLobby()}if(v==='summon'){$('ttl').textContent='Buste';renderBuste()}
  if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();appEl().scrollTop=0}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
@@ -514,9 +534,11 @@ function playDialog(lines){return new Promise(res=>{let i=0;const d=$('dlg');
  d.onclick=step;d.classList.add('on');step()})}
 /* menu principale */
 const NEWS=['Nove nuovi personaggi da reclutare, uno per mondo: completa il capitolo con abbastanza stelle','Nuova sezione Squadra: formazione, livello, evoluzione ed equipaggiamento','Evoluzione a copie: ogni grado cambia la cornice della carta','Oltre i portali: 8 nuovi capitoli, da Roma alla stazione orbitale','Nuovi gradi di evoluzione: Mitica e Leggendaria','Ogni capitolo nuovo ha una meccanica: gemme bloccate, gemme a tempo o barriere','Capitolo 3: le Isole del Cielo sono aperte','Le eroine al livello 30 possono evolvere nella Sala delle Rune','I blocchi Super nascono a 3 e 5 combo','Ogni nemico ha una debolezza: guarda l\'esagono colorato accanto alla sua barra','Nuovi oggetti in Bottega dopo ogni capitolo completato'];
+/* barra delle novità: scorre via script (l'animazione CSS si ferma su alcuni iPhone) */
+let newsX=null,newsT=0;function newsTick(){if(newsT)return;const step=ts=>{const sp=$('newsTxt');if(!sp||!$('v-lobby').classList.contains('on')){newsT=0;return}const box=sp.parentNode,bw=box.clientWidth,sw=sp.scrollWidth;if(newsX===null||newsX<-sw)newsX=bw-60;newsX-=.7;sp.style.transform=`translate3d(${newsX}px,0,0)`;newsT=requestAnimationFrame(step)};newsT=requestAnimationFrame(step)}
 function renderLobby(){const MAIN=STAGES.filter(s=>!s.world),tot=MAIN.reduce((a,s)=>a+(S.stars[s.id]||0),0),lv=Math.round(S.team.reduce((a,id)=>a+S.heroes[id].lv,0)/4),stones=[1,2,3].filter(chDone).length;
  $('res').innerHTML=`<span><i>⚔</i>Liv. squadra ${lv}</span><span><i>★</i>${tot} / ${MAIN.length*3}</span><span><i>◆</i>Pietre ${stones} / 3</span>`;
- $('newsTxt').textContent=NEWS.join('   ·   ');requestAnimationFrame(()=>{document.querySelector('.lob').style.setProperty('--st',($('topbar').offsetHeight+18)+'px')})}
+ $('newsTxt').textContent=NEWS.join('   ·   ');newsTick();requestAnimationFrame(()=>{document.querySelector('.lob').style.setProperty('--st',($('topbar').offsetHeight+18)+'px')})}
 $('oQuest').onclick=()=>show('map');
 document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Prossimamente: nel gioco originale era una modalità online'));
 document.querySelectorAll('[data-side=missions]').forEach(b=>b.onclick=()=>{const rows=Object.entries(CHAPTERS).map(([c,ch])=>{const ss=STAGES.filter(s=>s.ch==c&&!s.world),st=ss.reduce((a,s)=>a+(S.stars[s.id]||0),0);return`<li>${esc(ch.n)}<b>${st} / ${ss.length*3} ★</b></li>`}).join('');

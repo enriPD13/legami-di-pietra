@@ -17,7 +17,7 @@ function diaRewards(prev,st){let n=0;const why=[];
  if(!prev){n+=DIA_GAIN.first;why.push('prima vittoria')}
  if(prev<3&&st===3){n+=DIA_GAIN.three;why.push('3 stelle')}
  if(!prev&&stage.boss){n+=DIA_GAIN.boss;why.push('boss')}
- const ch=stage.ch;S.chd=S.chd||{};if(!S.chd[ch]&&[1,2,3,4,5,6].every(i=>(S.stars[ch+'-'+i]||0)>=3)){S.chd[ch]=1;n+=DIA_GAIN.chapter;why.push('capitolo a 3 stelle')}
+ const ch=stage.ch;S.chd=S.chd||{};if(!S.chd[ch]&&[1,2,3,4,5,6,7].every(i=>(S.stars[ch+'-'+i]||0)>=3)){S.chd[ch]=1;n+=DIA_GAIN.chapter;why.push('capitolo a 3 stelle')}
  if(n)addDia(n);return{n,why}}
 /* rianimazione in battaglia: una sola volta per livello */
 let revived=false;

@@ -60,12 +60,17 @@ function dailyHTML(){const st=dState(),n=st.streak,ti=st.done?(n-1)%7:n%7,w=st.d
  <h4 class="dsub">Scrigni settimanali</h4>
  <div class="dweeks"><div class="dbar"><i style="width:${pct}%"></i></div>${wks}</div>
  <p class="dnote">Ogni settimana di accessi consecutivi aumenta i premi del calendario. Se salti un giorno si riparte dal Giorno 1.</p>
+ ${(()=>{const c=ensureC(),done=Object.keys(c.dm.done).length,ok=done>=3&&!c.dm.claimed;return`<h4 class="dsub">Missioni di oggi</h4><ul class="dmis">${MISS.map(([k,t])=>`<li class="${c.dm.done[k]?'ok':''}"><i>${c.dm.done[k]?'✔':'○'}</i>${esc(t)}</li>`).join('')}</ul>
+ <div class="dmrw"><span>Completane 3 su 5 · <b>${done}/5</b></span><span class="dmprize">4 ⏳ + ${DIA_GAIN.daily} 💎</span></div>
+ <button type="button" class="btn${ok?'':'2'} wide" id="dmgo"${ok?'':' disabled'}>${c.dm.claimed?'✔ Ritirato oggi':ok?'Ritira il premio delle missioni':'Completa altre '+Math.max(0,3-done)+' missioni'}</button>`})()}
+ ${(()=>{const lv=clLevel(),got=clS().got,cur=Math.floor(lv/CL_STEP),ms=[];for(let m=Math.max(1,got);m<=got+3;m++)ms.push(m);return`<h4 class="dsub">Livello Collezione · ${lv}</h4><ul class="dcl">${ms.map(m=>{const rw=clReward(m),st=m<=got?'✔ ritirato':m<=cur?'da ritirare!':'al livello '+m*CL_STEP;return`<li class="${m<=got?'ok':m<=cur?'rdy':''}">${rwIc(rw)}<b>${esc(rw.t)}</b><small>${st}</small></li>`}).join('')}</ul><button type="button" class="btn2 wide" id="clgo">Apri il Livello Collezione</button>`})()}
  </div>
  <div class="dfoot">${st.done?`<button type="button" class="btn2" disabled>Torna tra ${dLeft()}</button>`:`<button type="button" class="btn" id="dgo">Riscatta il Giorno ${ti+1}</button>`}</div></div>`}
 function openDaily(){return new Promise(res=>{const ov=$('pkov');ov.innerHTML=dailyHTML();ov.classList.add('on');ov.onclick=ov.onpointerdown=ov.onpointerup=null;dailyShown=dToday();
  const close=()=>{ov.classList.remove('on');ov.innerHTML='';dBadge();res()};
  $('dlx').onclick=close;
- if($('dgo'))$('dgo').onclick=async()=>{$('dgo').disabled=true;const t=ov.querySelector('.dday.today');if(t)t.classList.add('claim');await new Promise(r=>setTimeout(r,550));await dClaim();ov.innerHTML=dailyHTML();ov.classList.add('on');$('dlx').onclick=close}})}
+ const bindX=()=>{if($('dmgo'))$('dmgo').onclick=()=>{const c=ensureC();if(c.dm.claimed||Object.keys(c.dm.done).length<3)return;c.dm.claimed=1;c.hg+=4;addDia(DIA_GAIN.daily);save();setGold();toast('+4 Clessidre · +'+DIA_GAIN.daily+' 💎');ov.innerHTML=dailyHTML();$('dlx').onclick=close;bindX()};if($('clgo'))$('clgo').onclick=()=>{openCL().then(()=>openDaily())}};bindX();
+ if($('dgo'))$('dgo').onclick=async()=>{$('dgo').disabled=true;const t=ov.querySelector('.dday.today');if(t)t.classList.add('claim');await new Promise(r=>setTimeout(r,550));await dClaim();ov.innerHTML=dailyHTML();ov.classList.add('on');$('dlx').onclick=close;bindX()}})}
 function dBadge(){const b=document.querySelector('[data-side=login]');if(b)b.classList.toggle('dot',!dState().done)}
 document.querySelectorAll('[data-side=login]').forEach(b=>b.onclick=()=>openDaily());
 /* all'apertura del menu principale, una volta al giorno, il calendario si apre da solo */
