@@ -851,6 +851,19 @@ body.full nav{background:linear-gradient(#120b2200,#120b22cc 40%)!important;bord
 .wtag{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:900 10px Nunito;font-style:normal;padding:1px 8px;border-radius:8px;background:#2f8fff;color:#fff;z-index:3}.wtag.r2{background:linear-gradient(90deg,#ff6ad5,#ffb800)}
 .wcur .ci-img{background-size:cover}
 .orbic{width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 4px 4px #0008);pointer-events:none}
+.divine{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fff6d0 0%,#ffcf5a 22%,#7a4a10 60%,#140a02 100%);cursor:pointer}
+.drays{position:absolute;left:50%;top:35%;width:220vmax;height:220vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#fff8 0 4deg,#fff0 4deg 14deg);animation:spin 40s linear infinite;mix-blend-mode:screen;opacity:.55}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.dimg{position:absolute;inset:0 0 18% 0;background:center 20%/cover;animation:descend 1.6s cubic-bezier(.2,.8,.2,1) both;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+@keyframes descend{from{transform:translateY(-14%) scale(1.15);opacity:0;filter:brightness(3)}to{transform:none;opacity:1;filter:none}}
+.dstars{position:absolute;left:50%;top:34%;width:0;height:0}
+.dstars i{position:absolute;font-style:normal;font-size:26px;color:#ff2a2a;text-shadow:0 0 6px #fff,0 0 14px #ffb800;transform:rotate(var(--a)) translateY(-150px) rotate(calc(-1*var(--a)));animation:orb 12s linear infinite,dfade 1s .6s ease-out both}
+@keyframes dfade{from{opacity:0}to{opacity:1}}
+@keyframes orb{to{transform:rotate(calc(var(--a) + 360deg)) translateY(-150px) rotate(calc(-1*var(--a) - 360deg))}}
+.dbox{position:relative;z-index:2;margin:0 12px calc(18px + env(safe-area-inset-bottom));width:min(460px,calc(100% - 24px));background:#1b1030ee;border:2px solid #ffd36b;border-radius:16px;padding:12px 14px;text-align:left;box-shadow:0 0 30px #ffb80066;animation:pop .5s .8s both}
+.dbox b{color:#ffd36b;font-family:Cinzel,serif}.dbox p{margin:6px 0 4px;color:#fff;font-size:16px;line-height:1.35;min-height:44px}.dbox .nx{font-size:12px;opacity:.7}
+.wsub{margin:-6px 0 0;font-size:12px;color:#ffd36b;opacity:.85}
+.dsc{color:#ffd36b}.dsc.got{color:#7dff9a}
 </style>
 </head>
 <body>
@@ -2307,11 +2320,12 @@ function supCut(u){return new Promise(res=>{if(window.__NOSUPCUT){res();return}c
 function supInfo(h){const s=SUP[h.id];if(!s)return'';const ok=supOk(h);return`<div class="supinfo"><b>✦ Mossa Suprema: ${esc(s.n)}</b>${ok?'':' <span class="note">(si sblocca a Evoluzione 4)</span>'}<small>${esc(s.d)}</small></div>`}
 
 /* ================= SPLENDORE, IL DRAGO DEI DESIDERI =================
-   Drago d'oro antico, saggio e incredibilmente vanitoso. Compare alla fine di ogni capitolo (prima vittoria sul boss)
-   e concede un desiderio: si sceglie una carta fra tre coperte, con premi rari e rarissimi.
+   Drago d'oro antico, saggio e incredibilmente vanitoso. Quando un capitolo ha tre stelle in tutte e sette le tappe
+   (le "sette stelle del dragone") appare come una divinità e concede un desiderio: una carta fra tre coperte,
+   con premi rari e rarissimi bilanciati sul capitolo. Ogni tanto fa capolino anche nei dialoghi della storia (chibi).
    Nessuno sa da che parte stia: aiuta le eroine, parla con l'Eco del Collezionista, si prende il merito di tutto.
    La storia ci scherza sopra: ogni volta che gli si chiede quale sia il suo ruolo, cambia argomento parlando di sé. */
-SPK.splendore={n:'Splendore',img:'pt_splendore',side:'r'};
+SPK.splendore={n:'Splendore',img:'dlg_splendore',cut:1,side:'r'};
 addCard({id:'p:splendore',t:'npc',r:6,n:'Splendore',img:'img/pt_splendore.jpg',pack:['valle'],cat:'spec'});
 const DRAGON_TALK={
  1:[['splendore','Fermi. Inchinatevi. No, più in basso. Ecco: così si saluta il drago più splendido mai esistito.'],['aurea','E tu saresti…?'],['splendore','Splendore. Concedo un desiderio a chi sconfigge un boss. Perché? Perché sono generoso. E perché mi annoio.'],['silvana','Lavori per il Collezionista?'],['splendore','Lavoro per me stesso, tesoro. Scegli una carta, prima che cambi idea.']],
@@ -2325,22 +2339,49 @@ const DRAGON_TALK={
  9:[['splendore','Il Curatore voleva mettermi in una teca. Gli ho spiegato che nessuna teca è abbastanza grande per la mia magnificenza.'],['nerea','E lui?'],['splendore','Ha preso le misure. Scegliete in fretta, devo cambiare nascondiglio.']],
  10:[['splendore','MATRIARCA mi ha offerto un aggiornamento. Ho rifiutato: sono già la versione definitiva.'],['lumen','Ti ha offerto anche un posto nel suo consiglio?'],['splendore','Mi offrono sempre un posto. Io preferisco il centro della scena.']],
  11:[['lumen','Ultima Pietra. Ora ci dirai chi sei davvero?'],['splendore','Sono Splendore. Il resto è un dettaglio che lascio agli storici. Che, per inciso, mi adorano.'],['aurea','Quindi non lo sai nemmeno tu.'],['splendore','… Scegli una carta, ladra. È l\'ultimo desiderio della stagione.']]};
-/* premi del desiderio: rari e rarissimi */
-function wishPool(){const own=HEROES.filter(owned),c=ensureC(),pick=a=>a[Math.random()*a.length|0],out=[];
- const tries=[[5,()=>{const v=typeof v1Pick==='function'&&v1Pick();return v&&{card:v,tag:'Rarissima',r:9}}],
-  [10,()=>({card:CARD['c:'+pick(own).id],tag:'Rarissima',r:8})],
+/* camei nella storia: a metà capitolo Splendore si intromette (dopo la tappa 3 nei capitoli dispari, prima della 4 nei pari) */
+Object.entries(DRAGON_TALK).forEach(([c,l])=>{const id=c+(c%2?'-3':'-4'),st=STORY[id]=STORY[id]||{};if(c%2)st.post=[...(st.post||[]),...l];else st.pre=[...l,...(st.pre||[])]});
+/* apparizione divina: sette tappe, tre stelle ciascuna = le sette stelle del dragone */
+const DRAGON_INTRO='Sette tappe, tre stelle ciascuna. Avete raccolto le sette stelle del dragone: per antica legge, avete diritto a un desiderio.';
+const DRAGON_WISH={
+ 1:['Sì, la luce divina la emano io. No, non ci sono riflettori. Sono semplicemente fatto così.','Guardatemi bene. È gratis, per ora.'],
+ 2:['Il vulcano ha smesso di eruttare per guardarmi arrivare. Succede spesso. Anche alle stelle cadenti.'],
+ 3:['Ho fermato le nuvole per fare l\'ingresso. Le nuvole si fermano sempre, quando passo. Per rispetto. O per invidia.'],
+ 4:['Nel Colosseo mi avrebbero acclamato per ore. Voi mi state fissando a bocca aperta da quattro secondi. Accetto lo stesso.'],
+ 5:['Le piramidi sono belle, ma nessuno le ha mai costruite a forma di me. Grave errore architettonico.'],
+ 6:['Un labirinto di specchi. Finalmente un posto dove posso ammirarmi da trecentosessanta angolazioni.'],
+ 7:['I ciliegi fioriscono quando arrivo. Lo so perché gliel\'ho chiesto io.','Esprimete il desiderio. Se il desiderio è vedermi ancora, è già esaudito.'],
+ 8:['Le lanterne si accendono al mio passaggio. Alcuni lo chiamano miracolo. Io lo chiamo martedì.'],
+ 9:['Mi hanno messo in una sala del museo. Poi hanno dovuto chiuderla: la gente piangeva di bellezza.'],
+ 10:['MATRIARCA mi ha scansionato. Ha restituito un errore: \'valore fuori scala\'. Me ne vanto ancora.'],
+ 11:['Il silenzio dello spazio è perfetto: così sentite meglio quanto sono magnifico.','Ultimo desiderio della stagione. Sceglietelo come se lo scegliessi io: con gusto.']};
+const chFull=ch=>STAGES.filter(s=>s.ch===ch&&!s.world).every(s=>(S.stars[s.id]||0)>=3);
+const dragonStars=ch=>{const a=STAGES.filter(s=>s.ch===ch&&!s.world);return[a.reduce((t,s)=>t+Math.min(3,S.stars[s.id]||0),0),a.length*3]};
+function dragonDivine(ch){return new Promise(res=>{const ov=$('pkov'),lines=[DRAGON_INTRO,...(DRAGON_WISH[ch]||DRAGON_WISH[1])];let i=0;
+ ov.onclick=ov.onpointerdown=ov.onpointerup=null;
+ ov.innerHTML=`<div class="divine"><div class="drays"></div><div class="dimg" style="background-image:url(img/dragon_divine.jpg)"></div>
+  <div class="dstars">${Array.from({length:7},(_,k)=>`<i style="--a:${k*360/7}deg">★</i>`).join('')}</div>
+  <div class="dbox"><b>Splendore · il Drago dei Desideri</b><p id="dtx"></p><span class="nx" id="dnx"></span></div></div>`;
+ ov.classList.add('on');const dv=ov.querySelector('.divine'),step=()=>{if(i>=lines.length){dv.onclick=null;res();return}$('dtx').textContent=lines[i++];$('dnx').textContent=i<lines.length?'Tocca per continuare ▸':'Tocca per esprimere il desiderio ✦'};
+ setTimeout(()=>{step();dv.onclick=step},900)})}
+/* premi del desiderio: rari e rarissimi, scalati sul capitolo */
+function wishPool(ch){ch=ch||1;const own=HEROES.filter(owned),c=ensureC(),pick=a=>a[Math.random()*a.length|0],out=[];
+ const gLo=ch<=2?3:ch<=5?4:5,gHi=ch<=2?4:5,dv=m=>Math.round((50+ch*22)*m/10)*10,gd=Math.round((1500+ch*1200)/100)*100;
+ const tries=[[2+ch*.6,()=>{const v=typeof v1Pick==='function'&&v1Pick();return v&&{card:v,tag:'Rarissima',r:9}}],
+  [6+ch,()=>({card:CARD['c:'+pick(own).id],tag:'Rarissima',r:8})],
   [16,()=>({card:CARD['x:'+pick(own).id],tag:'Rara',r:7})],
-  [16,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===5)).id],tag:'Rarissima',r:8})],
-  [22,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===4)).id],tag:'Rara',r:6})],
-  [16,()=>{const v=pick([150,200,300]);return{k:'dia',v,t:v+' Diamanti',ic:'dia',tag:v>=300?'Rarissima':'Rara',r:v>=300?8:6}}],
-  [15,()=>({k:'whg',v:10,t:'10 Clessidre Scelta',ic:'whg',tag:'Rara',r:6})]];
+  [14,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===gHi)).id],tag:'Rarissima',r:8})],
+  [20,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===gLo)).id],tag:'Rara',r:6})],
+  [16,()=>{const m=pick([1,1.5,2.4]),v=dv(m);return{k:'dia',v,t:v+' Diamanti',ic:'dia',tag:m>2?'Rarissima':'Rara',r:m>2?8:6}}],
+  [12,()=>{const v=5+ch;return{k:'whg',v,t:v+' Clessidre Scelta',ic:'whg',tag:'Rara',r:6}}],
+  [10,()=>({k:'gold',v:gd,t:gd.toLocaleString('it-IT')+' Oro',ic:'gold',tag:'Rara',r:6})]];
  const tot=tries.reduce((a,t)=>a+t[0],0);let guard=0;
  while(out.length<3&&guard++<60){let x=Math.random()*tot,f=null;for(const t of tries){x-=t[0];if(x<0){f=t[1];break}}const r=f&&f();if(!r)continue;const key=r.card?r.card.id:r.k;if(out.some(o=>(o.card?o.card.id:o.k)===key))continue;out.push(r)}
  return out}
 function wishFace(o){return o.card?cardFace(o.card):`<div class="cc r${o.r} wcur"><span class="ci-img" style="background-image:url(img/rw_${o.ic}.jpg)"></span><b class="cn">${esc(o.t)}</b><span class="cr">${o.tag==='Rarissima'?'★★':'★'}</span></div>`}
-function wishGive(o){if(o.card){const g=grant(o.card);if(typeof clPts==='function'&&g.isNew){}}else if(o.k==='dia')addDia(o.v);else if(o.k==='whg')ensureC().whg+=o.v;save();setGold()}
-function dragonWish(ch){return new Promise(res=>{const ov=$('pkov'),pool=wishPool();ov.onclick=ov.onpointerdown=ov.onpointerup=null;
- ov.innerHTML=`<div class="wish"><div class="wdrag" style="background-image:url(img/pt_splendore.jpg)"></div><h2>Il desiderio di Splendore</h2><p class="note">Tre carte coperte. Ne puoi scegliere una sola: le altre le tiene lui, naturalmente.</p>
+function wishGive(o){if(o.card){const g=grant(o.card);if(typeof clPts==='function'&&g.isNew){}}else if(o.k==='dia')addDia(o.v);else if(o.k==='whg')ensureC().whg+=o.v;else if(o.k==='gold')S.gold+=o.v;save();setGold()}
+function dragonWish(ch){return new Promise(res=>{const ov=$('pkov'),pool=wishPool(ch);ov.onclick=ov.onpointerdown=ov.onpointerup=null;
+ ov.innerHTML=`<div class="wish"><div class="wdrag" style="background-image:url(img/pt_splendore.jpg)"></div><h2>Il desiderio di Splendore</h2><p class="wsub">Capitolo ${ch} · sette stelle del dragone</p><p class="note">Tre carte coperte. Ne puoi scegliere una sola: le altre le tiene lui, naturalmente.</p>
   <div class="wrow">${pool.map((o,i)=>`<button type="button" class="wc" data-i="${i}"><span class="wcin"><span class="wback"><i>✦</i></span><span class="wfront">${wishFace(o)}<em class="wtag ${o.tag==='Rarissima'?'r2':''}">${o.tag}</em></span></span></button>`).join('')}</div>
   <button type="button" class="btn" id="wok" hidden>Ottimo!</button></div>`;
  ov.classList.add('on');let done=false;
@@ -2348,10 +2389,12 @@ function dragonWish(ch){return new Promise(res=>{const ov=$('pkov'),pool=wishPoo
   b.classList.add('flip','sel');if(typeof burstFx==='function')burstFx(ov,b.getBoundingClientRect(),'#ffd36b',30,.4);
   setTimeout(()=>{ov.querySelectorAll('.wc:not(.sel)').forEach(x=>x.classList.add('flip','miss'));$('wok').hidden=false;toast((o.card?o.card.n:o.t)+' ottenuto!')},900)});
  $('wok').onclick=()=>{ov.classList.remove('on');ov.innerHTML='';res()}})}
-async function dragonScene(ch){$('over').classList.remove('on');await playDialog(DRAGON_TALK[ch]||DRAGON_TALK[1]);await dragonWish(ch);$('over').classList.add('on')}
-/* parte dopo la prima vittoria sul boss di un capitolo, quando la schermata di vittoria è pronta */
-{const fi=finish;finish=function(win,retired){const ch=stage&&stage.ch,go=win&&stage&&stage.boss&&!(S.wish&&S.wish[ch])&&!window.__NODRAGON;const r=fi(win,retired);
- if(go){const t=setInterval(()=>{if($('over').classList.contains('on')&&!$('pkov').classList.contains('on')&&!$('dlg').classList.contains('on')){clearInterval(t);setTimeout(()=>dragonScene(ch),400)}},300)}return r}}
+async function dragonScene(ch){$('over').classList.remove('on');await dragonDivine(ch);await dragonWish(ch);$('over').classList.add('on')}
+/* parte dopo una vittoria che completa le 21 stelle del capitolo, quando la schermata di vittoria è pronta */
+{const fi=finish;finish=function(win,retired){const ch=stage&&stage.ch,go=win&&stage&&!stage.world&&!(S.wish&&S.wish[ch])&&!window.__NODRAGON;const r=fi(win,retired);
+ if(go){const t=setInterval(()=>{if($('over').classList.contains('on')&&!$('pkov').classList.contains('on')&&!$('dlg').classList.contains('on')){clearInterval(t);if(chFull(ch))setTimeout(()=>dragonScene(ch),400)}},300)}return r}}
+/* sulla mappa: contatore delle stelle del dragone del capitolo */
+{const rm=renderMap;renderMap=function(){const r=rm.apply(this,arguments);const sm=document.querySelector('#maptabs .chl small');if(sm&&typeof selCh!=='undefined'){const[a,b]=dragonStars(selCh);sm.innerHTML+=` · <span class="dsc${S.wish&&S.wish[selCh]?' got':''}">🐉 ${a}/${b}</span>`}return r}}
 
 
 /* meccaniche della board (lockTurn / Ignite / door_crash del motore originale) */

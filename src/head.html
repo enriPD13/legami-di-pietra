@@ -851,6 +851,19 @@ body.full nav{background:linear-gradient(#120b2200,#120b22cc 40%)!important;bord
 .wtag{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:900 10px Nunito;font-style:normal;padding:1px 8px;border-radius:8px;background:#2f8fff;color:#fff;z-index:3}.wtag.r2{background:linear-gradient(90deg,#ff6ad5,#ffb800)}
 .wcur .ci-img{background-size:cover}
 .orbic{width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 4px 4px #0008);pointer-events:none}
+.divine{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fff6d0 0%,#ffcf5a 22%,#7a4a10 60%,#140a02 100%);cursor:pointer}
+.drays{position:absolute;left:50%;top:35%;width:220vmax;height:220vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#fff8 0 4deg,#fff0 4deg 14deg);animation:spin 40s linear infinite;mix-blend-mode:screen;opacity:.55}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.dimg{position:absolute;inset:0 0 18% 0;background:center 20%/cover;animation:descend 1.6s cubic-bezier(.2,.8,.2,1) both;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+@keyframes descend{from{transform:translateY(-14%) scale(1.15);opacity:0;filter:brightness(3)}to{transform:none;opacity:1;filter:none}}
+.dstars{position:absolute;left:50%;top:34%;width:0;height:0}
+.dstars i{position:absolute;font-style:normal;font-size:26px;color:#ff2a2a;text-shadow:0 0 6px #fff,0 0 14px #ffb800;transform:rotate(var(--a)) translateY(-150px) rotate(calc(-1*var(--a)));animation:orb 12s linear infinite,dfade 1s .6s ease-out both}
+@keyframes dfade{from{opacity:0}to{opacity:1}}
+@keyframes orb{to{transform:rotate(calc(var(--a) + 360deg)) translateY(-150px) rotate(calc(-1*var(--a) - 360deg))}}
+.dbox{position:relative;z-index:2;margin:0 12px calc(18px + env(safe-area-inset-bottom));width:min(460px,calc(100% - 24px));background:#1b1030ee;border:2px solid #ffd36b;border-radius:16px;padding:12px 14px;text-align:left;box-shadow:0 0 30px #ffb80066;animation:pop .5s .8s both}
+.dbox b{color:#ffd36b;font-family:Cinzel,serif}.dbox p{margin:6px 0 4px;color:#fff;font-size:16px;line-height:1.35;min-height:44px}.dbox .nx{font-size:12px;opacity:.7}
+.wsub{margin:-6px 0 0;font-size:12px;color:#ffd36b;opacity:.85}
+.dsc{color:#ffd36b}.dsc.got{color:#7dff9a}
 </style>
 </head>
 <body>
