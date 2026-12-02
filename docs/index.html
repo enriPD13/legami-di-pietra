@@ -728,6 +728,38 @@ nav{z-index:40!important}
 .ccount,.cc .ccount{z-index:2;min-width:22px;height:20px;padding:0 6px;border-radius:7px;background:linear-gradient(#3a2766,#1a1130);color:#ffe7a8;border:1px solid #e8b85a;font:900 11px/18px Nunito;letter-spacing:.2px;box-shadow:0 1px 4px #000a,inset 0 1px 0 #ffffff26;text-shadow:0 1px 1px #000}
 .fig .ccount{top:6px;right:6px;bottom:auto;left:auto}
 .cc.sm .ccount{min-width:18px;height:16px;line-height:14px;font-size:10px;padding:0 4px;border-radius:5px}
+.side button{position:relative}.side button.dot::after{content:'';position:absolute;top:3px;right:3px;width:11px;height:11px;border-radius:50%;background:#ff3b3b;border:2px solid #fff;box-shadow:0 0 8px #ff3b3b;animation:clglow 1s ease-in-out infinite alternate}
+.dlw{position:relative;width:min(420px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 20%,#4a2a7a,#140a26 75%);border:2px solid #e8b85a88;box-shadow:0 0 30px #e8b85a44}
+.dlh{background:linear-gradient(#2a1650,#0000)}.dlh b{text-shadow:0 0 10px #ffd36b}
+.dlbody{overflow-y:auto;overflow-x:hidden;padding:0 12px 6px;touch-action:pan-y}
+.dstreak{display:flex;align-items:center;gap:10px;background:#0006;border:1px solid #e8b85a55;border-radius:14px;padding:8px 12px}.dstreak b{display:block;font:900 16px Nunito;color:#ffe7a8}.dstreak small{color:var(--mute);font-size:12px}
+.dfl{font-size:28px;filter:drop-shadow(0 0 6px #ff8a2a)}
+.dwarn{margin:8px 0 0;padding:6px 10px;border-radius:10px;background:#7a1a1a99;border:1px solid #ff8a8a;color:#ffd6d6;font-size:12px;text-align:center}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.dday{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 3px 7px;border-radius:12px;background:linear-gradient(#2c1f4f,#1a1130);border:1px solid #e8b85a44;text-align:center;min-width:0}
+.dday small{font:800 10px Nunito;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}.dday>b{font:800 10.5px/1.15 Nunito;color:#fff}
+.dday.big{grid-column:span 2;flex-direction:column;background:linear-gradient(#5a3a10,#2a1a05);border-color:#ffd36b}
+.dics{display:flex;gap:3px}.dic{display:block;width:40px;height:40px;border-radius:10px;background:#0005 center/cover;box-shadow:0 2px 5px #0008}
+.dday.big .dic{width:46px;height:46px}
+.dday.done{opacity:.55}.dday.done .dic{filter:saturate(.4)}
+.dchk{position:absolute;inset:0;display:grid;place-items:center;font:900 30px Nunito;font-style:normal;color:#4dff9a;text-shadow:0 0 8px #000,0 0 12px #2fae4f}
+.dday.today{border:2px solid #ffd36b;background:linear-gradient(#6a4a12,#2a1a05);animation:dglow 1s ease-in-out infinite alternate}
+@keyframes dglow{from{box-shadow:0 0 6px #ffd36b88}to{box-shadow:0 0 20px #ffd36b}}
+.dday.claim{animation:dclaim .55s ease-in forwards}@keyframes dclaim{40%{transform:scale(1.12)}100%{transform:scale(.9);filter:brightness(2.2);opacity:.2}}
+.dsub{margin:14px 0 6px;font:900 15px Cinzel,serif;color:#ffe7a8;text-align:center}
+.dweeks{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dbar{position:absolute;left:12%;right:12%;top:27px;height:6px;border-radius:3px;background:#0008;z-index:0}.dbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ff8a2a,#ffd36b)}
+.dwk{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.dwk b{font:900 12px Nunito;color:#fff}.dwk small{font-size:10px;color:var(--mute)}
+.dwc{display:flex;padding:5px;border-radius:14px;background:linear-gradient(#2c1f4f,#1a1130);border:2px solid #e8b85a55}.dwc .dic{width:34px;height:34px}.dwc .dic+.dic{margin-left:-14px}
+.dwk.done .dwc{border-color:#4dff9a}.dwk.done small{color:#4dff9a}.dwk.cur .dwc{border-color:#ffd36b;box-shadow:0 0 14px #ffd36b88}
+.dnote{margin:10px 0 2px;font-size:11.5px;color:var(--mute);text-align:center}
+.dfoot{padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:grid}.dfoot .btn,.dfoot .btn2{width:100%}
+.dpop{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#08040fdd;animation:pop .3s ease-out}
+.dpin{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(360px,92%)}.dpt{margin:0;padding:10px 28px;font:italic 900 20px Cinzel,serif;color:#fff;text-align:center;background:linear-gradient(90deg,#0000,#7a3ab0 15%,#4a1a80 85%,#0000);transform:skewY(-4deg);text-shadow:0 0 10px #ffd36b;animation:pop .4s ease-out}
+.dpl{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.dpi{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:dpi .5s cubic-bezier(.3,1.6,.5,1) forwards}.dpi .dic{width:86px;height:86px;border-radius:18px;box-shadow:0 0 24px #ffd36b88}.dpi b{font:900 16px Nunito;color:#ffe7a8;text-shadow:0 1px 3px #000}
+@keyframes dpi{from{opacity:0;transform:scale(.3) translateY(30px)}to{opacity:1;transform:none}}
+@container (max-width:340px){.dic{width:34px;height:34px}}
 </style>
 </head>
 <body>
@@ -739,7 +771,7 @@ nav{z-index:40!important}
 <section id="v-lobby"><div class="lob">
  <div class="top" id="topbar"><div class="res" id="res"></div>
  <div class="news"><b>Novità</b><span id="newsTxt"></span></div></div>
- <div class="side"><button type="button" data-side="missions"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="#f3dfb0"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#7a4a10" stroke-width="2"/></svg><span>Missioni</span></button><button type="button" data-side="notice"><svg viewBox="0 0 24 24"><path d="M4 10l12-6v16L4 14z" fill="#f3dfb0"/><rect x="2" y="10" width="4" height="4" fill="#f3dfb0"/><path d="M18 9q3 3 0 6" stroke="#f3dfb0" stroke-width="2" fill="none"/></svg><span>Avvisi</span></button><button type="button" data-side="mail" data-soon=1><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="#f3dfb0"/><path d="M3 7l9 7 9-7" stroke="#7a4a10" stroke-width="2" fill="none"/></svg><span>Posta</span></button><button type="button" data-side="daily" data-soon=1><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12z" fill="#f3dfb0"/><path d="M10 21v-6h4v6" fill="#7a4a10"/></svg><span>Dungeon</span></button></div>
+ <div class="side"><button type="button" data-side="missions"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="#f3dfb0"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#7a4a10" stroke-width="2"/></svg><span>Missioni</span></button><button type="button" data-side="notice"><svg viewBox="0 0 24 24"><path d="M4 10l12-6v16L4 14z" fill="#f3dfb0"/><rect x="2" y="10" width="4" height="4" fill="#f3dfb0"/><path d="M18 9q3 3 0 6" stroke="#f3dfb0" stroke-width="2" fill="none"/></svg><span>Avvisi</span></button><button type="button" data-side="login"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="#f3dfb0"/><rect x="2" y="6" width="20" height="4" rx="1" fill="#ffd36b"/><path d="M12 6v15" stroke="#c0392b" stroke-width="3"/><path d="M12 6C9 1 5 3 8 6M12 6c3-5 7-3 4 0" stroke="#c0392b" stroke-width="2" fill="none"/></svg><span>Premi</span></button><button type="button" data-side="daily" data-soon=1><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12z" fill="#f3dfb0"/><path d="M10 21v-6h4v6" fill="#7a4a10"/></svg><span>Dungeon</span></button></div>
  <div class="orbs">
   <button type="button" class="orb o-battle soon" data-soon="1" aria-label="Battaglia, prossimamente"><svg viewBox="0 0 40 40"><path d="M8 6q2 8 7 9M32 6q-2 8-7 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 10c8 0 12 5 12 12 0 4-2 6-4 7v5h-16v-5c-2-1-4-3-4-7 0-7 4-12 12-12z" fill="#fff"/><circle cx="15" cy="22" r="3.5" fill="#a0101a"/><circle cx="25" cy="22" r="3.5" fill="#a0101a"/><path d="M17 31v3M20 31v3M23 31v3" stroke="#a0101a" stroke-width="2"/></svg><span>Battaglia</span></button>
   <button type="button" class="orb o-quest" id="oQuest" aria-label="Missione"><svg viewBox="0 0 40 40"><path d="M20 3l14 5v10c0 9-6 15-14 19C12 33 6 27 6 18V8z" fill="#fff" opacity=".95"/><path d="M20 9v22M14 15h12" stroke="#1f5fb0" stroke-width="3.5" stroke-linecap="round"/></svg><span>Missione</span></button>
@@ -1858,6 +1890,79 @@ async function clClaimUpTo(m){for(let k=clS().got+1;k<=m;k++)await clClaim(k);$(
 function clGain(n){if(!n)return Promise.resolve();clPts(n);save();return openCL(n)}
 function clBanner(){const lv=clLevel(),nx=(Math.floor(lv/CL_STEP)+1)*CL_STEP,r=clReady();return`<button type="button" class="clban" id="clban"><span class="clhex sm"><span>${lv}</span></span><span><b>Livello Collezione</b><small>${r?`${r} premi da riscattare!`:`Prossimo premio al livello ${nx}: ${esc(clReward(Math.floor(lv/CL_STEP)+1).t)}`}</small></span><i>›</i>${r?'<em class="cldot2"></em>':''}</button>`}
 {const _rt=renderTeam;renderTeam=function(){_rt();$('team').insertAdjacentHTML('afterbegin',clBanner());$('clban').onclick=()=>openCL()}}
+
+/* ===== Premi di accesso: calendario di 7 giorni (stile Archero) + scrigni settimanali (stile Snap/Pocket).
+   Ogni giorno consecutivo fa avanzare la serie; ogni settimana completata alza il livello dei premi (fino alla 4ª).
+   Saltare un giorno azzera la serie: si riparte dal Giorno 1 della Settimana 1. ===== */
+let dayOff=0,dailyShown=-1;
+const dS=()=>{if(!S.daily)S.daily={last:-9,streak:0};return S.daily};
+const dToday=()=>{const d=new Date(Date.now()+dayOff*864e5);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const DMUL=[1,1.5,2,3],dfmt=n=>Math.round(n).toLocaleString('it-IT');
+function dState(){const d=dS(),t=dToday();
+ if(d.last===t)return{done:true,streak:d.streak,broken:false};
+ if(d.last===t-1)return{done:false,streak:d.streak,broken:false};
+ return{done:false,streak:0,broken:d.streak>0}}
+/* premio del giorno i (0..6) nella settimana w (0 = prima) */
+function dayRw(i,w){const m=DMUL[Math.min(w,3)],x=Math.min(w,3);
+ return[[{k:'gold',v:Math.round(800*m),t:`${dfmt(800*m)} oro`,ic:'gold'}],
+ [{k:'hg',v:2+x,t:`${2+x} Clessidre busta`,ic:'hg'}],
+ [{k:'dia',v:Math.round(20*m),t:`${dfmt(20*m)} Diamanti`,ic:'dia'}],
+ [{k:'card',v:w<2?[3,4]:[4,5],t:w<2?'Carta misteriosa':'Carta misteriosa rara',ic:w<2?'card':'card2'}],
+ [{k:'gold',v:Math.round(1500*m),t:`${dfmt(1500*m)} oro`,ic:'gold'}],
+ [{k:'whg',v:3+x,t:`${3+x} Clessidre Scelta`,ic:'whg'}],
+ [{k:'item',v:Math.min(5,3+w),t:`Equipaggiamento ${GQ[Math.min(5,3+w)].n.toLowerCase()}`,ic:'item'},{k:'dia',v:Math.round(40*m),t:`${dfmt(40*m)} Diamanti`,ic:'dia'}]][i]}
+/* scrigno della settimana w completata */
+function weekRw(w){return[[{k:'card',v:[5,6],t:'Carta misteriosa illustrata',ic:'card2'}],
+ [{k:'dia',v:100,t:'100 Diamanti',ic:'dia'},{k:'whg',v:5,t:'5 Clessidre Scelta',ic:'whg'}],
+ [{k:'item',v:5,t:'Equipaggiamento leggendario',ic:'item'}],
+ [{k:'card',v:[6,7],t:'Carta misteriosa speciale',ic:'card2'},{k:'dia',v:150,t:'150 Diamanti',ic:'dia'}]][Math.min(w,3)]}
+const WNAME=['Scrigno di bronzo','Scrigno d\'argento','Scrigno d\'oro','Scrigno leggendario'];
+async function giveRw(rw){const cs=ensureC();
+ if(rw.k==='gold'){S.gold+=rw.v;setGold()}else if(rw.k==='hg')cs.hg+=rw.v;else if(rw.k==='whg')cs.whg+=rw.v;else if(rw.k==='dia')addDia(rw.v);
+ else if(rw.k==='card'){let pool=CARDS.filter(x=>x.r>=rw.v[0]&&x.r<=rw.v[1]&&cardOk(x)&&x.t!=='item');if(!pool.length)pool=CARDS.filter(x=>x.r>=3&&cardOk(x)&&x.t!=='item');const nw=pool.filter(x=>!cs.cards[x.id]);if(nw.length)pool=nw;const card=pool[Math.random()*pool.length|0];if(card){const gr=grant(card);save();return{card,isNew:gr.isNew,note:gr.note}}}
+ else if(rw.k==='item'){const it=giveItem(rw.v);save();return{card:CARD['i:'+it.id],isNew:S.inv.filter(x=>x.id===it.id).length===1,note:GSLOT[slotOf(it)].n}}
+ save();return null}
+const rwIc=rw=>`<span class="dic" style="background-image:url(img/rw_${rw.ic}.jpg)"></span>`;
+/* schermata di festa per i premi in valuta, poi rivelazione delle carte */
+function rwPop(list,title){return new Promise(res=>{const ov=$('pkov'),pop=document.createElement('div');pop.className='dpop';
+ pop.innerHTML=`<div class="dpin"><h3 class="dpt">${esc(title)}</h3><div class="dpl">${list.map((rw,k)=>`<div class="dpi" style="animation-delay:${.25+k*.18}s">${rwIc(rw)}<b>+${esc(rw.t)}</b></div>`).join('')}</div><button type="button" class="btn" id="dpok">Ottimo!</button></div>`;
+ ov.appendChild(pop);requestAnimationFrame(()=>{const r=pop.querySelector('.dpl').getBoundingClientRect();if(typeof burstFx==='function')burstFx(pop,r,'#ffd36b',26,.5)});
+ $('dpok').onclick=e=>{e.stopPropagation();pop.remove();res()}})}
+async function dClaim(){const st=dState();if(st.done)return;const d=dS(),t=dToday();
+ if(d.last!==t-1)d.streak=0;d.streak++;d.last=t;const n=d.streak,i=(n-1)%7,w=Math.floor((n-1)/7);
+ const list=dayRw(i,w);let wk=null;if(n%7===0)wk=weekRw(w);save();
+ const cards=[];for(const rw of list){const c=await giveRw(rw);if(c)cards.push(c)}
+ await rwPop(list,`Giorno ${i+1} · Settimana ${w+1}`);
+ if(cards.length)await cardReveal(cards,{title:`Premio del giorno ${i+1}`,chest:1}),$('pkov').classList.add('on');
+ if(wk){const wc=[];for(const rw of wk){const c=await giveRw(rw);if(c)wc.push(c)}
+  await rwPop(wk,`${WNAME[Math.min(w,3)]}: settimana ${w+1} completata!`);
+  if(wc.length)await cardReveal(wc,{title:WNAME[Math.min(w,3)],chest:1}),$('pkov').classList.add('on')}
+ save();setGold();dBadge()}
+function dLeft(){const d=new Date(Date.now()+dayOff*864e5),e=new Date(d);e.setHours(24,0,0,0);const m=Math.max(1,Math.ceil((e-d)/6e4));return`${Math.floor(m/60)} h ${m%60} min`}
+function dailyHTML(){const st=dState(),n=st.streak,ti=st.done?(n-1)%7:n%7,w=st.done?Math.floor((n-1)/7):Math.floor(n/7),base=w*7;
+ const day=k=>{const g=base+k+1,s=g<=n?'done':(!st.done&&k===ti)?'today':'lock',rw=dayRw(k,w);
+  return`<div class="dday ${s}${k===6?' big':''}"><small>Giorno ${k+1}</small><div class="dics">${rw.map(rwIc).join('')}</div><b>${rw.map(r=>esc(r.t)).join(' + ')}</b>${s==='done'?'<i class="dchk">✔</i>':''}</div>`};
+ const wks=[0,1,2,3].map(k=>{const g=(k+1)*7,s=n>=g?'done':'lock',cur=Math.floor(n/7)===k||(k===3&&n>=21);
+  return`<div class="dwk ${s}${cur&&s!=='done'?' cur':''}"><span class="dwc">${weekRw(k).map(rwIc).join('')}</span><b>Sett. ${k+1}</b><small>${s==='done'?'✔ ottenuto':g+' giorni'}</small></div>`}).join('');
+ const pct=Math.min(100,n/28*100);
+ return`<div class="dlw"><div class="clh dlh"><b>Premi di accesso</b><button type="button" class="clx" id="dlx" aria-label="Chiudi">✕</button></div>
+ <div class="dlbody">
+ <div class="dstreak"><span class="dfl">🔥</span><span><b>${n?`Serie di ${n} ${n===1?'giorno':'giorni'}`:'Nessuna serie attiva'}</b><small>Settimana ${w+1}${w>=3?' · premi al massimo':` · premi ×${DMUL[Math.min(w,3)]}`}</small></span></div>
+ ${st.broken?'<p class="dwarn">Hai saltato un giorno: la serie è ricominciata dal Giorno 1.</p>':''}
+ <div class="dgrid">${[0,1,2,3,4,5,6].map(day).join('')}</div>
+ <h4 class="dsub">Scrigni settimanali</h4>
+ <div class="dweeks"><div class="dbar"><i style="width:${pct}%"></i></div>${wks}</div>
+ <p class="dnote">Ogni settimana di accessi consecutivi aumenta i premi del calendario. Se salti un giorno si riparte dal Giorno 1.</p>
+ </div>
+ <div class="dfoot">${st.done?`<button type="button" class="btn2" disabled>Torna tra ${dLeft()}</button>`:`<button type="button" class="btn" id="dgo">Riscatta il Giorno ${ti+1}</button>`}</div></div>`}
+function openDaily(){return new Promise(res=>{const ov=$('pkov');ov.innerHTML=dailyHTML();ov.classList.add('on');ov.onclick=ov.onpointerdown=ov.onpointerup=null;dailyShown=dToday();
+ const close=()=>{ov.classList.remove('on');ov.innerHTML='';dBadge();res()};
+ $('dlx').onclick=close;
+ if($('dgo'))$('dgo').onclick=async()=>{$('dgo').disabled=true;const t=ov.querySelector('.dday.today');if(t)t.classList.add('claim');await new Promise(r=>setTimeout(r,550));await dClaim();ov.innerHTML=dailyHTML();ov.classList.add('on');$('dlx').onclick=close}})}
+function dBadge(){const b=document.querySelector('[data-side=login]');if(b)b.classList.toggle('dot',!dState().done)}
+document.querySelectorAll('[data-side=login]').forEach(b=>b.onclick=()=>openDaily());
+/* all'apertura del menu principale, una volta al giorno, il calendario si apre da solo */
+{const rl=renderLobby;renderLobby=function(){rl();dBadge();if(!window.__NODAILY&&!dState().done&&dailyShown!==dToday())setTimeout(()=>{if($('v-lobby').classList.contains('on')&&!$('pkov').classList.contains('on'))openDaily()},500)}}
 
 
 /* meccaniche della board (lockTurn / Ignite / door_crash del motore originale) */
