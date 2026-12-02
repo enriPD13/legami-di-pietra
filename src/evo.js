@@ -1,6 +1,6 @@
 /* ================= EVOLUZIONE DELLE CARTE E SOSTITUZIONI =================
    Personaggi: ogni carta (★ Illustrazione, ★★★ Immersiva, ♛ Corona) conta come copia.
-   Le copie extra si fondono per far salire il grado di evoluzione (Base → Infinita):
+   Le copie extra si fondono per far salire l'evoluzione (1 → 7):
    ogni grado aggiunge un effetto alla carta, come nei giochi di carte digitali (fuori cornice, 3D, animata, lamina, crepitio, infinita).
    La versione "in campo" è quella usata dalla squadra: una versione più rara dà più statistiche.
    Oggetti: due esemplari con le stesse stelle si fondono in uno con una stella in più (fino a 3 stelle). */
@@ -42,13 +42,13 @@ function heroCardFace(h,v){return cardFace(CARD[(v||hver(h))+':'+h.id],{count:1}
 function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id];v=v||hver(h);const sp=heroSpare(h);
  const vers=VORD.filter(x=>c.cards[x+':'+id]);
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${heroCardFace(h,v)}</div>
- <h2 style="margin:10px 0 0">${esc(h.name)}</h2><p class="note">${EL[h.el].n} · ${CLS[h.cls]} · Liv. ${st.lv} · copie possedute: ${heroCopies(h)}</p>
+ <h2 style="margin:10px 0 0">${esc(h.name)}</h2><p class="note">${EL[h.el].n} · ${CLS[h.cls]} · copie possedute: ${heroCopies(h)}</p>${potLine(h)}
  <div class="vers">${vers.map(x=>`<button type="button" class="vbtn${x===v?' on':''}" data-v="${x}">${RAR[VER[x].r].s}<small>${VER[x].n}×${c.cards[x+':'+id]}</small>${x===hver(h)?'<i>in campo</i>':''}</button>`).join('')}</div>
  ${v!==hver(h)?`<button type="button" class="btn2 wide" id="setver">Metti in campo questa versione (${VER[v].b>VER[hver(h)].b?'+':''}${Math.round((VER[v].b-VER[hver(h)].b)*100)}% statistiche)</button>`:''}
- <div class="evo2"><div class="evh"><b>Evoluzione: ${EVN[e]}</b><span>${EVFX[e]||'nessun effetto'}</span></div>
+ <div class="evo2"><div class="evh"><b>${EVN[e]} di 7</b><span class="evpips">${'●'.repeat(e+1)}${'○'.repeat(6-e)}</span></div>
  ${e<6?`<div class="evbar"><i style="width:${Math.min(100,sp/EVC[e]*100)}%"></i><span>Copie da fondere ${sp} / ${EVC[e]}</span></div>
  <button type="button" class="btn wide evbtn" id="evgo"${canEvolve(h)?'':' disabled'}>Evolvi · ${EVC[e]} copie + ${EVG[e].toLocaleString('it-IT')} oro</button>
- <p class="note">Prossimo grado: <b>${EVN[e+1]}</b> · effetto «${EVFX[e+1]}» · statistiche ×${EVM[e+1]}. Si tiene sempre una copia di ogni versione; le Immersive valgono 3 copie, le Corona 6.</p>`:'<p class="note">Grado massimo: Infinita.</p>'}</div>
+ <p class="note">Prossima: <b>${EVN[e+1]}</b> · statistiche +${Math.round((EVM[e+1]-1)*100)}% in totale · effetto carta «${EVFX[e+1]}». Si tiene sempre una copia di ogni versione; le Immersive valgono 3 copie, le Corona 6.</p>`:'<p class="note">Evoluzione massima raggiunta.</p>'}</div>
  <button type="button" class="btn2 wide" id="tosq">Gestisci in Squadra</button>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;
  $('modalBox').querySelectorAll('.vbtn').forEach(b=>b.onclick=()=>openHeroCard(id,b.dataset.v));

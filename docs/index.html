@@ -772,6 +772,10 @@ nav{z-index:40!important}
 @keyframes v1glow{to{box-shadow:0 0 0 2px #fff,0 0 30px #ff6ad5,0 0 55px #6ad0ffaa}}
 .card.v-v1{box-shadow:0 0 0 3px #ffb3f0,0 0 26px #ff6ad5}.card.v-v1 .holo{opacity:.6;animation:holo 3s linear infinite}
 .v1note{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,#5a1a7a,#1a0a3a);border:1px solid #ff8ae0;color:#ffd6f6}
+.rk{font:800 10px Nunito;letter-spacing:.3px;padding:1px 6px;border-radius:6px;background:#0007;border:1px solid #ffffff33;color:#ddd}.rk2{color:#d6dce6}.rk3{color:#ffd36a;border-color:#ffd36a66}.rk4{color:#bfefff;border-color:#bfefff66}
+.evb{display:inline-block;margin-left:5px;min-width:22px;padding:0 5px;border-radius:6px;font:900 10px/16px Nunito;text-align:center;color:#1a1130;background:var(--gc);box-shadow:0 0 8px var(--gc)}
+.evpips{letter-spacing:2px;color:#ffd36a}
+.potb{margin:8px 0;padding:8px 12px;border-radius:12px;background:#0006;border:1px solid #e8b85a55;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline}.potb span{font:800 12px Nunito;color:var(--mute);text-transform:uppercase}.potb b{font:900 22px Nunito;color:#ffe7a8;text-align:right}.potb small{grid-column:1/3;color:var(--mute);font-size:11.5px}
 </style>
 </head>
 <body>
@@ -893,7 +897,7 @@ const HERO=Object.fromEntries(HEROES.map(h=>[h.id,h]));
 const owned=h=>!!(S.heroes[h.id]&&S.heroes[h.id].own);
 const heroByEl=el=>HEROES.find(h=>h.el===el);
 /* evoluzione a duplicati (come nei giochi di carte collezionabili): copie + oro; ogni grado aumenta le statistiche e cambia la cornice */
-const EVN=['Base','Lucente','Brillante','Radiosa','Leggendaria','Ultra','Infinita'],EVC=[5,10,20,30,40,50],EVG=[2500,10000,20000,30000,40000,50000],EVM=[1,1.08,1.17,1.27,1.38,1.5,1.65];
+const EVN=[1,2,3,4,5,6,7].map(n=>'Evoluzione '+n),EVC=[5,10,20,30,40,50],EVG=[2500,10000,20000,30000,40000,50000],EVM=[1,1.08,1.17,1.27,1.38,1.5,1.65];
 const hev=h=>(S.heroes[h.id]&&S.heroes[h.id].ev)||0;
 const VER={h:{r:5,n:'Illustrazione',b:1,v:1,fx:''},x:{r:7,n:'Immersiva',b:1.1,v:3,fx:'holo'},c:{r:8,n:'Corona',b:1.2,v:6,fx:'gold'}},VORD=['h','x','c'];
 const hver=h=>(S.heroes[h.id]&&S.heroes[h.id].ver)||'h';
@@ -901,7 +905,7 @@ const evCls=n=>Array.from({length:n},(_,i)=>' e'+(i+1)).join('')+(n?' ev'+n:'');
 const ISTAR=[1,1.3,1.7,2.2];
 const TEAM_POS=['1° · in alto a sinistra','2° · in alto a destra','3° · in basso a sinistra','4° · in basso a destra'];
 /* evoluzione: ogni grado usa la fascia di curve originale successiva (card_atk/card_hp) */
-const KEYS={1:1,2:51,3:101,4:201,5:301,6:401},EVO_COST={1:3000,2:8000,3:20000,4:60000,5:150000},RNAME={1:'Bronzo',2:'Argento',3:'Oro',4:'Prismatica',5:'Mitica',6:'Leggendaria'},RMAX=6;
+const KEYS={1:1,2:51,3:101,4:201,5:301,6:401},EVO_COST={1:3000,2:8000,3:20000,4:60000,5:150000},RNAME={1:'Bronzo',2:'Argento',3:'Oro',4:'Platino',5:'Mitico',6:'Divino'},RMAX=6;
 [[301,1.45,1.3],[401,2.1,1.6]].forEach(([k,f,fe])=>{const b=CURVES[201];CURVES[k]={atk:b.atk.map(v=>Math.round(v*f)),hp:b.hp.map(v=>Math.round(v*f)),exp:b.exp.map(v=>Math.round(v*fe))}});
 const hr=h=>(S.heroes[h.id]&&S.heroes[h.id].r)||h.r,hkey=h=>KEYS[hr(h)];
 /* oggetti: valori originali di item.json (grado, classe, ATK, HP, prezzo); nomi riscritti */
@@ -1293,12 +1297,18 @@ function renderSheet(){const s=STAGES[selStage],foes={};s.waves.flat().forEach(f
  $('sheet').innerHTML=`<button type="button" class="x" id="sheetX" aria-label="Chiudi">✕</button><div class="head">${F.ill?`<img src="img/ill_${F.ill}.jpg" alt="${esc(F.n)}"${tintCSS(F)}>`:`<img class="spr" src="img/spr_${F.img}.webp" alt="${esc(F.n)}">`}<div><div class="note">${esc(chInfo(s.ch).n)}</div><h2>${s.id} · ${esc(s.n)}</h2><p>${esc(s.d)}</p></div></div><div class="chips">${Object.values(foes).map(f=>`<span class="chip">${esc(EN[f.k].n)}${f.weak?` · debole a ${EL[f.weak].n}`:''}</span>`).join('')}<span class="chip">${s.waves.length} ondate</span><span class="chip">+${s.gold} oro · +${s.exp} EXP</span><span class="chip">${typeof enCost==='function'&&enCost(selStage)?'⚡ '+enCost(selStage)+' energia':'⚡ gratis'}</span></div>${(()=>{const got=S.stars[s.id]||0;return`<ul class="sobj"><li>★ Vinci il livello</li><li>★ Vinci entro ${s.par} mosse</li>${s.obj?`<li>★ ${esc(objText(s))}</li>`:''}</ul>`})()}<div class="acts">${STORY[s.id]&&(S.seen[s.id+'p']||S.seen[s.id+'o'])?'<button class="btn2 story" id="story" type="button" aria-label="Rivedi la storia">📜</button>':''}<button class="btn" id="go" type="button">Combatti</button></div>`;
  $('sheetX').onclick=closeSheet;$('go').onclick=()=>{closeSheet();startStage(selStage)};if($('story'))$('story').onclick=()=>{const st=STORY[s.id];playDialog([...(S.seen[s.id+'p']?st.pre:[]),...(S.seen[s.id+'o']?st.post:[])])}}
 /* squadra */
-function cardHTML(h){const st=S.heroes[h.id],c=EL[h.el];return`<div class="card r${hr(h)}${evCls(hev(h))}${VER[hver(h)].fx?' v-'+VER[hver(h)].fx:''}" tabindex="0"><div class="frame"></div><div class="art">${h.card?`<img alt="Illustrazione di ${h.name}" src="${A[h.card]}">`:`<div class="soon">Illustrazione in arrivo</div>`}</div><div class="holo"></div><div class="plate"><b>${h.name}</b><div class="stars">${'★'.repeat(hr(h)+1)}${hev(h)?` <span class="evt">${EVN[hev(h)]}</span>`:''}</div></div><svg class="el" viewBox="0 0 34 34"><polygon points="17,1 31,9 31,25 17,33 3,25 3,9" fill="${c.c}" stroke="#fff" stroke-width="2"/><polygon points="17,8 25,13 25,21 17,26 9,21 9,13" fill="${c.l}" opacity=".7"/></svg></div>`}
+function cardHTML(h){const st=S.heroes[h.id],c=EL[h.el];return`<div class="card r${hr(h)}${evCls(hev(h))}${VER[hver(h)].fx?' v-'+VER[hver(h)].fx:''}" tabindex="0"><div class="frame"></div><div class="art">${h.card?`<img alt="Illustrazione di ${h.name}" src="${A[h.card]}">`:`<div class="soon">Illustrazione in arrivo</div>`}</div><div class="holo"></div><div class="plate"><b>${h.name}</b><div class="stars"><span class="rk rk${hr(h)}">${RNAME[hr(h)]}</span>${evBadge(h)}</div></div><svg class="el" viewBox="0 0 34 34"><polygon points="17,1 31,9 31,25 17,33 3,25 3,9" fill="${c.c}" stroke="#fff" stroke-width="2"/><polygon points="17,8 25,13 25,21 17,26 9,21 9,13" fill="${c.l}" opacity=".7"/></svg></div>`}
 /* album delle figurine: categorie per elemento, scheda grande, immagine a schermo intero */
 const ALBUM_SLOTS={fire:8,water:6,earth:7,light:6};
+/* vocabolario unico delle carte personaggio:
+   Livello (1-30, esperienza) · Rarità (fissa: Bronzo…Platino) · Evoluzione (1-7, si fondono copie: unica progressione della carta)
+   · Versione (Illustrazione, Immersiva, Corona, Variante 1: collezione, simboli ★ ♛ ✦) · Potenza = il risultato di tutto */
+const evBadge=h=>`<span class="evb" style="--gc:${typeof GRADEC!=='undefined'?GRADEC[Math.min(6,hev(h))]:'#fff'}">E${hev(h)+1}</span>`;
+function potenza(h){const s=stats(h);return Math.round(s.atk*5+s.hp/8)}
+function potLine(h){const p=[];if(hev(h))p.push(`${EVN[hev(h)]} +${Math.round((EVM[hev(h)]-1)*100)}%`);if(VER[hver(h)].b>1)p.push(`${VER[hver(h)].n} +${Math.round((VER[hver(h)].b-1)*100)}%`);return`<div class="potb"><span>Potenza</span><b>${potenza(h).toLocaleString('it-IT')}</b><small>Liv. ${S.heroes[h.id].lv} · Rarità ${RNAME[hr(h)]}${p.length?' · '+p.join(' · '):''}</small></div>`}
 function heroArt(h){return h.card?A[h.card]:A[h.chibi]}
 function renderTeam(){if(albCat!=='hero'){$('team').innerHTML=renderAlbumTabs()+renderAlbumCards(albCat);bindAlb();return}$('team').innerHTML=renderAlbumTabs()+`<p class="note">Tocca una carta per vederla ed evolverla fondendo le copie. Il numero nell'angolo indica quante copie possiedi.</p>`+ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),own=hs.filter(owned).length;
-  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${own} / ${hs.length}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return owned(h)?`<button type="button" class="fig r${hr(h)}${evCls(hev(h))}${canEvolve(h)?' canev':''}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})"></span><span class="ccount" aria-label="copie possedute">×${ensureC().cards[hver(h)+':'+h.id]||0}</span>${canEvolve(h)?'<span class="evready">Evolvi!</span>':''}<b>${h.name}</b><small>Liv. ${st.lv} · ${'★'.repeat(hr(h)+1)}</small></button>`:`<div class="fig empty"><span class="fimg lockimg" style="background-image:url(${A[h.chibi]})"></span><b>Da reclutare</b><small>Cap. ${h.ch} · ${h.need}★</small></div>`}).join('')}</div></div>`}).join('');
+  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${own} / ${hs.length}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return owned(h)?`<button type="button" class="fig r${hr(h)}${evCls(hev(h))}${canEvolve(h)?' canev':''}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})"></span><span class="ccount" aria-label="copie possedute">×${ensureC().cards[hver(h)+':'+h.id]||0}</span>${canEvolve(h)?'<span class="evready">Evolvi!</span>':''}<b>${h.name}</b><small>Liv. ${st.lv} · Evo ${hev(h)+1}</small></button>`:`<div class="fig empty"><span class="fimg lockimg" style="background-image:url(${A[h.chibi]})"></span><b>Da reclutare</b><small>Cap. ${h.ch} · ${h.need}★</small></div>`}).join('')}</div></div>`}).join('');
  $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHeroCard(b.dataset.h));bindAlb()}
 function bindAlb(){$('team').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{albCat=b.dataset.a;renderTeam()});$('team').querySelectorAll('.cfig[data-c],.icell[data-c]').forEach(b=>b.onclick=()=>openCard(b.dataset.c))}
 /* ===== SQUADRA: formazione, livello, evoluzione, equipaggiamento (tutto in una pagina, senza finestre sovrapposte) ===== */
@@ -1307,7 +1317,7 @@ let sqHero='brace',sqSlot=null;
 function teamSummary(){const us=S.team.map(id=>{const h=HERO[id];return{h,s:stats(h)}}),nC=us.filter(u=>u.h.ps&&u.h.ps.id==='atkbuf').length,nD=us.filter(u=>u.h.ps&&u.h.ps.id==='def').length,ab=1+.1*nC;
  const atk=Math.round(us.reduce((a,u)=>a+u.s.atk,0)*ab),hp=us.reduce((a,u)=>a+u.s.hp,0),byEl=ELS.map(el=>[el,Math.round(us.filter(u=>u.h.el===el).reduce((a,u)=>a+u.s.atk,0)*ab)]),mx=Math.max(1,...byEl.map(x=>x[1])),half=Math.round(atk/4*.5);
  const bon=[];if(nC)bon.push(`ATK di tutta la squadra +${10*nC}% (Giulio Cesare)`);if(nD)bon.push(`Danni subiti −${Math.round((1-Math.pow(.9,nD))*100)}% (Sir Bramante)`);
- us.forEach(u=>{if(u.h.ps&&!['atkbuf','def'].includes(u.h.ps.id))bon.push(u.h.ps.d.replace(/^Passiva[^:]*: /,'')+` (${u.h.name})`);if(hev(u.h))bon.push(`${u.h.name}: evoluzione ${EVN[hev(u.h)]}, statistiche ×${EVM[hev(u.h)]}`);if(VER[hver(u.h)].b>1)bon.push(`${u.h.name}: versione ${VER[hver(u.h)].n}, +${Math.round((VER[hver(u.h)].b-1)*100)}%`)});bon.push(...gearTeamLines());
+ us.forEach(u=>{if(u.h.ps&&!['atkbuf','def'].includes(u.h.ps.id))bon.push(u.h.ps.d.replace(/^Passiva[^:]*: /,'')+` (${u.h.name})`);if(hev(u.h))bon.push(`${u.h.name}: ${EVN[hev(u.h)]}, +${Math.round((EVM[hev(u.h)]-1)*100)}% statistiche`);if(VER[hver(u.h)].b>1)bon.push(`${u.h.name}: versione ${VER[hver(u.h)].n}, +${Math.round((VER[hver(u.h)].b-1)*100)}%`)});bon.push(...gearTeamLines());
  return`<div class="tsum"><h3 class="sub">Riepilogo squadra</h3><div class="tsum-top"><div><span>Attacco totale</span><b>${atk.toLocaleString('it-IT')}</b></div><div><span>Vita totale</span><b>${hp.toLocaleString('it-IT')}</b></div></div>
  <div class="tsum-el">${byEl.map(([el,v])=>`<div class="tel" style="--c:${EL[el].c}"><span>${EL[el].n}</span><i><em style="width:${v?Math.max(4,v/mx*100):0}%"></em></i><b>${v?v.toLocaleString('it-IT'):'0 · nessuno'}</b></div>`).join('')}</div>
  <div class="tsum-sk"><b>Abilità attive</b>${us.map((u,i)=>`<div class="tsk" style="--c:${EL[u.h.el].c}"><span class="n">${i+1}</span><span><b>${esc(u.h.name)} · ${esc(u.h.sk.n)}</b><small>${esc(u.h.sk.d)} Ricarica ${u.h.sk.cd} turni.</small></span></div>`).join('')}</div>
@@ -1475,7 +1485,7 @@ function openCard(id){const x=CARD[id],c=ensureC();if(x.t==='hero'&&owned(HERO[x
 
 /* ================= EVOLUZIONE DELLE CARTE E SOSTITUZIONI =================
    Personaggi: ogni carta (★ Illustrazione, ★★★ Immersiva, ♛ Corona) conta come copia.
-   Le copie extra si fondono per far salire il grado di evoluzione (Base → Infinita):
+   Le copie extra si fondono per far salire l'evoluzione (1 → 7):
    ogni grado aggiunge un effetto alla carta, come nei giochi di carte digitali (fuori cornice, 3D, animata, lamina, crepitio, infinita).
    La versione "in campo" è quella usata dalla squadra: una versione più rara dà più statistiche.
    Oggetti: due esemplari con le stesse stelle si fondono in uno con una stella in più (fino a 3 stelle). */
@@ -1517,13 +1527,13 @@ function heroCardFace(h,v){return cardFace(CARD[(v||hver(h))+':'+h.id],{count:1}
 function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id];v=v||hver(h);const sp=heroSpare(h);
  const vers=VORD.filter(x=>c.cards[x+':'+id]);
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${heroCardFace(h,v)}</div>
- <h2 style="margin:10px 0 0">${esc(h.name)}</h2><p class="note">${EL[h.el].n} · ${CLS[h.cls]} · Liv. ${st.lv} · copie possedute: ${heroCopies(h)}</p>
+ <h2 style="margin:10px 0 0">${esc(h.name)}</h2><p class="note">${EL[h.el].n} · ${CLS[h.cls]} · copie possedute: ${heroCopies(h)}</p>${potLine(h)}
  <div class="vers">${vers.map(x=>`<button type="button" class="vbtn${x===v?' on':''}" data-v="${x}">${RAR[VER[x].r].s}<small>${VER[x].n}×${c.cards[x+':'+id]}</small>${x===hver(h)?'<i>in campo</i>':''}</button>`).join('')}</div>
  ${v!==hver(h)?`<button type="button" class="btn2 wide" id="setver">Metti in campo questa versione (${VER[v].b>VER[hver(h)].b?'+':''}${Math.round((VER[v].b-VER[hver(h)].b)*100)}% statistiche)</button>`:''}
- <div class="evo2"><div class="evh"><b>Evoluzione: ${EVN[e]}</b><span>${EVFX[e]||'nessun effetto'}</span></div>
+ <div class="evo2"><div class="evh"><b>${EVN[e]} di 7</b><span class="evpips">${'●'.repeat(e+1)}${'○'.repeat(6-e)}</span></div>
  ${e<6?`<div class="evbar"><i style="width:${Math.min(100,sp/EVC[e]*100)}%"></i><span>Copie da fondere ${sp} / ${EVC[e]}</span></div>
  <button type="button" class="btn wide evbtn" id="evgo"${canEvolve(h)?'':' disabled'}>Evolvi · ${EVC[e]} copie + ${EVG[e].toLocaleString('it-IT')} oro</button>
- <p class="note">Prossimo grado: <b>${EVN[e+1]}</b> · effetto «${EVFX[e+1]}» · statistiche ×${EVM[e+1]}. Si tiene sempre una copia di ogni versione; le Immersive valgono 3 copie, le Corona 6.</p>`:'<p class="note">Grado massimo: Infinita.</p>'}</div>
+ <p class="note">Prossima: <b>${EVN[e+1]}</b> · statistiche +${Math.round((EVM[e+1]-1)*100)}% in totale · effetto carta «${EVFX[e+1]}». Si tiene sempre una copia di ogni versione; le Immersive valgono 3 copie, le Corona 6.</p>`:'<p class="note">Evoluzione massima raggiunta.</p>'}</div>
  <button type="button" class="btn2 wide" id="tosq">Gestisci in Squadra</button>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;
  $('modalBox').querySelectorAll('.vbtn').forEach(b=>b.onclick=()=>openHeroCard(id,b.dataset.v));
@@ -1723,7 +1733,7 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
   h.ps?`<div class="gak ps"><i>◆</i><div><b>Passiva dell'eroe</b><span>${esc(h.ps.d.replace(/^Passiva[^:]*: /,''))}</span></div></div>`:'',
   ...g.ab.map(a=>`<div class="gak ${a.t}"><i>${a.t==='a'?'⚡':'◆'}</i><div><b>${esc(a.n)}</b><span>${esc(abTxt(a))} <em>(${esc(ITEM[a.id].n)})</em></span></div></div>`)].join('');
  const top=`<div class="gstage" style="--c:${EL[h.el].c}">
-  <div class="ghead"><span class="glv">${st.lv}</span><div><b>${esc(h.name)}</b><small>${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}${hev(h)?' · '+EVN[hev(h)]:''}</small></div><span class="gpos">${ti>=0?TEAM_POS[ti]:'riserva'}</span></div>
+  <div class="ghead"><span class="glv">${st.lv}</span><div><b>${esc(h.name)}</b><small>${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]} · Evo ${hev(h)+1}</small></div><span class="gpos">${ti>=0?TEAM_POS[ti]:'riserva'}</span></div>
   <div class="gmain"><div class="gcol">${[0,1,2,3].map(k=>gslotHTML(h,k)).join('')}</div>
    <div class="gcen"><button type="button" class="garr l" data-act="gprev" aria-label="Eroe precedente">‹</button><div class="gring"></div><img class="gchibi" src="${heroChibi(h)}" alt="${esc(h.name)}" data-act="card"><button type="button" class="garr r" data-act="gnext" aria-label="Eroe successivo">›</button>
     <div class="gdots">${S.team.map(id=>`<i class="${id===h.id?'on':''}" style="--c:${EL[HERO[id].el].c}"></i>`).join('')}</div></div>
@@ -1740,11 +1750,11 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
   ${l.length?`<div class="igrid ginv">${l.map(it=>{const by=equippedBy(it.u),ab=ABIL[it.id],up=better(it,h);return`<button type="button" class="icell${by===h?' cur':''}${it.cls&&it.cls!==h.cls?' half':''}" data-act="gitem" data-u="${it.u}">${itemTile(it.id,{u:it.u,who:by?by.name.split(' ').pop():''})}${ab?`<i class="gab ${ab.t}">${ab.t==='a'?'⚡':'◆'}</i>`:''}${up?'<i class="gup" title="Migliore di quello equipaggiato">▲</i>':''}${it.cnt>1&&!by?`<span class="ccount">×${it.cnt}</span>`:''}<small>${esc(it.n)}</small></button>`}).join('')}</div>`:`<p class="note">${gFilt>=0?'Nessun oggetto di tipo '+GSLOT[gFilt].n.toLowerCase()+': cercalo in Negozio, nelle buste o vincendo i livelli.':'Zaino vuoto: compra qualcosa in Negozio o vinci un livello.'}</p>`}
   <p class="note">▲ = migliore di quello che ${esc(h.name)} indossa ora · ⚡ abilità attiva · ◆ abilità passiva · armi di un'altra classe valgono metà.</p>`}
  else if(gTab==='eroe'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],ev=hev(h),tc=trainCost(st.lv);
-  body=`<div class="sqd"><div class="sqcard" data-act="zoom">${cardHTML(h)}</div><div class="sqinfo"><h2>${esc(h.name)}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}</div>
+  body=`<div class="sqd"><div class="sqcard" data-act="zoom">${cardHTML(h)}</div><div class="sqinfo"><h2>${esc(h.name)}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]}</div>${potLine(h)}
   <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
   ${st.lv<30?`<button type="button" class="btn2 wide" data-act="train"${S.gold<tc?' disabled':''}>Allenamento: +${Math.round(need*.25)} EXP · ${tc.toLocaleString('it-IT')} oro</button>`:''}</div></div>
-  <div class="evo2"><div class="evh"><b>Evoluzione: ${EVN[ev]}</b><span>${'◆'.repeat(ev)}${'◇'.repeat(6-ev)}</span></div>
-  ${ev<6?`<div class="evbar"><i style="width:${Math.min(100,heroSpare(h)/EVC[ev]*100)}%"></i><span>Copie da fondere ${heroSpare(h)} / ${EVC[ev]}</span></div><button type="button" class="btn wide evbtn" data-act="evolve"${canEvolve(h)?'':' disabled'}>Evolvi a ${EVN[ev+1]} · ${EVC[ev]} copie + ${EVG[ev].toLocaleString('it-IT')} oro</button><p class="note">Prossimo effetto: «${EVFX[ev+1]}».</p>`:'<p class="note">Grado massimo raggiunto.</p>'}
+  <div class="evo2"><div class="evh"><b>${EVN[ev]} di 7</b><span class="evpips">${'●'.repeat(ev+1)}${'○'.repeat(6-ev)}</span></div>
+  ${ev<6?`<div class="evbar"><i style="width:${Math.min(100,heroSpare(h)/EVC[ev]*100)}%"></i><span>Copie da fondere ${heroSpare(h)} / ${EVC[ev]}</span></div><button type="button" class="btn wide evbtn" data-act="evolve"${canEvolve(h)?'':' disabled'}>Evolvi a ${ev+2} · ${EVC[ev]} copie + ${EVG[ev].toLocaleString('it-IT')} oro</button><p class="note">Evoluzione ${ev+2}: statistiche +${Math.round((EVM[ev+1]-1)*100)}% in totale, effetto carta «${EVFX[ev+1]}».</p>`:'<p class="note">Evoluzione massima raggiunta.</p>'}
   <p class="note">In campo: versione ${VER[hver(h)].n}${VER[hver(h)].b>1?' (+'+Math.round((VER[hver(h)].b-1)*100)+'% statistiche)':''} · <button type="button" class="linkb" data-act="card">vedi carta e versioni</button></p></div><p class="note">${esc(h.bio||'')}</p>`}
  else if(gTab==='form'){const els=S.team.map(id=>HERO[id].el),miss=ELS.filter(e=>!els.includes(e));
   const slot=i=>{const x=HERO[S.team[i]];return`<button type="button" class="fslot p${i}${sqSlot===i?' on':''}" data-act="slot" data-i="${i}" style="--c:${EL[x.el].c}"><img src="${heroChibi(x)}" alt=""><b>${esc(x.name)}</b><small>${TEAM_POS[i]}</small></button>`};
