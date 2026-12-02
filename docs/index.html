@@ -824,7 +824,14 @@ body.full #v-lobby.on{position:fixed;inset:0;margin:0;height:100%;min-height:0;b
 body.full #v-lobby.on .lob{flex:none;height:calc(100% - 66px - env(safe-area-inset-bottom));border:none;border-radius:0;box-shadow:none;background:none}
 body.full .lob .top{top:calc(10px + env(safe-area-inset-top))}
 body.full nav{background:linear-gradient(#120b2200,#120b22cc 40%)!important;border-top:none}
-.news span{animation:none!important;padding-left:0!important;will-change:transform}
+.news span{animation:none!important;padding-left:0!important;will-change:transform;position:relative;z-index:1}
+.news b{position:relative;z-index:2;box-shadow:10px 0 12px 2px #0b0718}
+.news{background:#0b0718c0}
+/* menu a tutto schermo: un solo velo sfumato su tutta l'immagine, senza bordi */
+#v-lobby.on{padding:0}
+#v-lobby.on::before{content:"";position:absolute;inset:0;background:linear-gradient(#0a061440 0%,#0a061400 22%,#0a061400 45%,#0a0614a0 75%,#0a0614e6 100%);pointer-events:none}
+#v-lobby.on>*{position:relative}
+#v-lobby.on .lob::after{display:none}
 /* mappa: tappe arancioni, numeri e stelle rossi */
 .node,.node.boss{background:radial-gradient(circle at 35% 30%,#ffe0b0,#ff9a2a 50%,#c25a05)!important;border-color:#fff1d6;color:#d4101a!important;text-shadow:0 0 3px #fff,0 0 2px #fff;box-shadow:0 4px 0 #7a3305,0 0 16px #ff9a2a88}
 .node.boss{box-shadow:0 4px 0 #7a3305,0 0 26px #ff7a1aaa!important;font-size:26px}
@@ -1447,7 +1454,10 @@ function playDialog(lines){return new Promise(res=>{let i=0;const d=$('dlg');
 /* menu principale */
 const NEWS=['Nove nuovi personaggi da reclutare, uno per mondo: completa il capitolo con abbastanza stelle','Nuova sezione Squadra: formazione, livello, evoluzione ed equipaggiamento','Evoluzione a copie: ogni grado cambia la cornice della carta','Oltre i portali: 8 nuovi capitoli, da Roma alla stazione orbitale','Nuovi gradi di evoluzione: Mitica e Leggendaria','Ogni capitolo nuovo ha una meccanica: gemme bloccate, gemme a tempo o barriere','Capitolo 3: le Isole del Cielo sono aperte','Le eroine al livello 30 possono evolvere nella Sala delle Rune','I blocchi Super nascono a 3 e 5 combo','Ogni nemico ha una debolezza: guarda l\'esagono colorato accanto alla sua barra','Nuovi oggetti in Bottega dopo ogni capitolo completato'];
 /* barra delle novità: scorre via script (l'animazione CSS si ferma su alcuni iPhone) */
-let newsX=null,newsT=0;function newsTick(){if(newsT)return;const step=ts=>{const sp=$('newsTxt');if(!sp||!$('v-lobby').classList.contains('on')){newsT=0;return}const box=sp.parentNode,bw=box.clientWidth,sw=sp.scrollWidth;if(newsX===null||newsX<-sw)newsX=bw-60;newsX-=.7;sp.style.transform=`translate3d(${newsX}px,0,0)`;newsT=requestAnimationFrame(step)};newsT=requestAnimationFrame(step)}
+let newsAn=null,newsK='';function newsTick(){const sp=$('newsTxt');if(!sp)return;const box=sp.parentNode,lab=box.querySelector('b'),bw=box.clientWidth-(lab?lab.offsetWidth:0),sw=sp.scrollWidth,k=sp.textContent+'|'+bw;
+ if(!bw||!sw)return;if(newsAn&&newsK===k&&newsAn.playState==='running')return;if(newsAn)newsAn.cancel();newsK=k;
+ /* animazione sul compositor: niente calcoli a ogni fotogramma */
+ newsAn=sp.animate([{transform:`translate3d(${bw}px,0,0)`},{transform:`translate3d(${-sw}px,0,0)`}],{duration:(bw+sw)/45*1000,iterations:Infinity})}
 function renderLobby(){const MAIN=STAGES.filter(s=>!s.world),tot=MAIN.reduce((a,s)=>a+(S.stars[s.id]||0),0),lv=Math.round(S.team.reduce((a,id)=>a+S.heroes[id].lv,0)/4),stones=[1,2,3].filter(chDone).length;
  $('res').innerHTML=`<span><i>⚔</i>Liv. squadra ${lv}</span><span><i>★</i>${tot} / ${MAIN.length*3}</span><span><i>◆</i>Pietre ${stones} / 3</span>`;
  $('newsTxt').textContent=NEWS.join('   ·   ');newsTick();requestAnimationFrame(()=>{document.querySelector('.lob').style.setProperty('--st',($('topbar').offsetHeight+18)+'px')})}
@@ -1996,7 +2006,7 @@ function openPack(i){const c=ensureC();if(c.pst<H12)return;const P=PACKS[i],arts
  ov.classList.add('on');ov.onclick=null;
  const ring=ov.querySelector('.ring'),items=[...ring.children],step=360/PKN,R=Math.round(150/(2*Math.tan(Math.PI/PKN))+46);
  let ang=0,vel=.35,drag=null,moved=0,target=null,t0=performance.now();
- const draw=()=>{if(!ring.isConnected){cancelAnimationFrame(carRAF);return}
+ const draw=()=>{if(!ring.isConnected||!ring.getClientRects().length){cancelAnimationFrame(carRAF);return}
   if(target!==null){const d=target-ang;ang+=d*.12;if(Math.abs(d)<.3){ang=target;choose()}}else if(!drag){ang+=vel;vel+=(.35-vel)*.02}
   ring.style.transform=`translateZ(${-R}px) rotateY(${-ang}deg)`;
   items.forEach((el,k)=>{let a=((k*step-ang)%360+540)%360-180;const f=Math.cos(a*Math.PI/180);el.style.transform=`rotateY(${k*step}deg) translateZ(${R}px)`;el.style.filter=`brightness(${.45+.55*Math.max(0,f)})`;el.style.zIndex=Math.round(f*100)+100});

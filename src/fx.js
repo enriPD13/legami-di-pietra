@@ -12,7 +12,7 @@ function openPack(i){const c=ensureC();if(c.pst<H12)return;const P=PACKS[i],arts
  ov.classList.add('on');ov.onclick=null;
  const ring=ov.querySelector('.ring'),items=[...ring.children],step=360/PKN,R=Math.round(150/(2*Math.tan(Math.PI/PKN))+46);
  let ang=0,vel=.35,drag=null,moved=0,target=null,t0=performance.now();
- const draw=()=>{if(!ring.isConnected){cancelAnimationFrame(carRAF);return}
+ const draw=()=>{if(!ring.isConnected||!ring.getClientRects().length){cancelAnimationFrame(carRAF);return}
   if(target!==null){const d=target-ang;ang+=d*.12;if(Math.abs(d)<.3){ang=target;choose()}}else if(!drag){ang+=vel;vel+=(.35-vel)*.02}
   ring.style.transform=`translateZ(${-R}px) rotateY(${-ang}deg)`;
   items.forEach((el,k)=>{let a=((k*step-ang)%360+540)%360-180;const f=Math.cos(a*Math.PI/180);el.style.transform=`rotateY(${k*step}deg) translateZ(${R}px)`;el.style.filter=`brightness(${.45+.55*Math.max(0,f)})`;el.style.zIndex=Math.round(f*100)+100});

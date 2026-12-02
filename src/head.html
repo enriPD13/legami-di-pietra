@@ -824,7 +824,14 @@ body.full #v-lobby.on{position:fixed;inset:0;margin:0;height:100%;min-height:0;b
 body.full #v-lobby.on .lob{flex:none;height:calc(100% - 66px - env(safe-area-inset-bottom));border:none;border-radius:0;box-shadow:none;background:none}
 body.full .lob .top{top:calc(10px + env(safe-area-inset-top))}
 body.full nav{background:linear-gradient(#120b2200,#120b22cc 40%)!important;border-top:none}
-.news span{animation:none!important;padding-left:0!important;will-change:transform}
+.news span{animation:none!important;padding-left:0!important;will-change:transform;position:relative;z-index:1}
+.news b{position:relative;z-index:2;box-shadow:10px 0 12px 2px #0b0718}
+.news{background:#0b0718c0}
+/* menu a tutto schermo: un solo velo sfumato su tutta l'immagine, senza bordi */
+#v-lobby.on{padding:0}
+#v-lobby.on::before{content:"";position:absolute;inset:0;background:linear-gradient(#0a061440 0%,#0a061400 22%,#0a061400 45%,#0a0614a0 75%,#0a0614e6 100%);pointer-events:none}
+#v-lobby.on>*{position:relative}
+#v-lobby.on .lob::after{display:none}
 /* mappa: tappe arancioni, numeri e stelle rossi */
 .node,.node.boss{background:radial-gradient(circle at 35% 30%,#ffe0b0,#ff9a2a 50%,#c25a05)!important;border-color:#fff1d6;color:#d4101a!important;text-shadow:0 0 3px #fff,0 0 2px #fff;box-shadow:0 4px 0 #7a3305,0 0 16px #ff9a2a88}
 .node.boss{box-shadow:0 4px 0 #7a3305,0 0 26px #ff7a1aaa!important;font-size:26px}
