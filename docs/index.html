@@ -766,6 +766,12 @@ nav{z-index:40!important}
 @media(max-width:400px){header .cur{gap:4px}header .cur .gold{padding:4px 8px;font-size:13px}}
 .enbig{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:6px 0 10px}.enbig .enbolt{font-size:34px}.enbig b{font:900 40px Nunito;color:#fff}.enbig small{color:var(--mute);font-size:18px}
 .dien{display:grid;place-items:center;font-size:24px;color:#ffe24a;background:radial-gradient(#3a7a3a,#0f2a14)!important;text-shadow:0 0 8px #ffb800}.dpi .dien{font-size:48px}
+.cc.r9{border-color:#ff8ae0;background:linear-gradient(160deg,#5a1a7a,#1a0a3a)}.cc.r9 .cr{color:#ffb3f0;text-shadow:0 0 6px #ff6ad5}
+.cc.fx-v1{box-shadow:0 0 0 2px #ffb3f0,0 0 22px #ff6ad5,0 0 40px #6ad0ff88;animation:v1glow 2.4s ease-in-out infinite alternate}
+.cc.fx-v1::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ff6ad555,#ffe27a55,#6ad0ff55,transparent 75%);background-size:260% 260%;mix-blend-mode:screen;animation:holo 3s linear infinite}
+@keyframes v1glow{to{box-shadow:0 0 0 2px #fff,0 0 30px #ff6ad5,0 0 55px #6ad0ffaa}}
+.card.v-v1{box-shadow:0 0 0 3px #ffb3f0,0 0 26px #ff6ad5}.card.v-v1 .holo{opacity:.6;animation:holo 3s linear infinite}
+.v1note{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,#5a1a7a,#1a0a3a);border:1px solid #ff8ae0;color:#ffd6f6}
 </style>
 </head>
 <body>
@@ -1452,7 +1458,7 @@ function ptsExchange(){const c=ensureC(),P=PACKS[packSel],list=CARDS.filter(x=>x
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;
  $('modalBox').querySelectorAll('.xc').forEach(b=>b.onclick=()=>{const x=CARD[b.dataset.id],cost=PTS_COST[x.r];if(c.pts<cost)return;c.pts-=cost;const g=grant(x);save();toast(`${x.n}${g.isNew?' (nuova)':''}`);ptsExchange()})}
 function showRates(){const row=(t,r)=>`<tr><td>${RAR[r].s}</td><td>${t[r]!=null?t[r]+'%':'—'}</td></tr>`;
- $('modalBox').innerHTML=`<h2>Probabilità</h2><p class="note">Carte 1–3: sempre ◆. Busta rara (0,05%): tutte e 5 le carte ★ o superiori.</p><div class="rtab"><table><caption>Carta 4</caption>${[2,3,4,5,6,7,8].map(r=>row(SLOT4,r)).join('')}</table><table><caption>Carta 5</caption>${[2,3,4,5,6,7,8].map(r=>row(SLOT5,r)).join('')}</table><table><caption>Busta rara</caption>${[5,6,7,8].map(r=>row(RARE_P,r)).join('')}</table></div><p class="note">Scelta del Destino: costo in cuori secondo la carta più rara (◆–◆◆ 1, ◆◆◆ 2, ◆◆◆◆/★ 3, ★★ 4, ★★★/♛ 5).</p><button type="button" class="btn" id="cls" style="width:100%">Chiudi</button>`;
+ $('modalBox').innerHTML=`<h2>Probabilità</h2><p class="note">Carte 1–3: sempre ◆. Busta rara (0,05%): tutte e 5 le carte ★ o superiori. Busta leggendaria (0,3%): la quinta carta è una ✦ Variante 1.</p><div class="rtab"><table><caption>Carta 4</caption>${[2,3,4,5,6,7,8].map(r=>row(SLOT4,r)).join('')}</table><table><caption>Carta 5</caption>${[2,3,4,5,6,7,8].map(r=>row(SLOT5,r)).join('')}</table><table><caption>Busta rara</caption>${[5,6,7,8].map(r=>row(RARE_P,r)).join('')}</table></div><p class="note">Scelta del Destino: costo in cuori secondo la carta più rara (◆–◆◆ 1, ◆◆◆ 2, ◆◆◆◆/★ 3, ★★ 4, ★★★/♛ 5).</p><button type="button" class="btn" id="cls" style="width:100%">Chiudi</button>`;
  $('modal').classList.add('on');$('cls').onclick=closeModal}
 /* ---- album: categorie extra ---- */
 const ACAT=[['hero','Eroine'],['spec','Speciali'],['best','Bestiario'],['item','Equipaggiamento']];let albCat='hero';
@@ -1460,7 +1466,7 @@ const ACAT=[['hero','Eroine'],['spec','Speciali'],['best','Bestiario'],['item','
 const hasCard=x=>(ensureC().cards[x.id]||0)>0||(x.t==='item'&&itemCopies(x.item)>0);
 function renderAlbumTabs(){const c=ensureC();return`<div class="tabs atabs">${ACAT.map(([k,n])=>{const all=CARDS.filter(x=>x.cat===k),own=all.filter(hasCard).length;return`<button type="button" data-a="${k}" aria-pressed="${albCat===k}">${n} <small>${k==='hero'?'':own+'/'+all.length}</small></button>`}).join('')}</div>`}
 function renderAlbumCards(cat){const c=ensureC(),list=CARDS.filter(x=>x.cat===cat);
- const groups=cat==='best'?Object.keys(CHAPTERS).map(Number).map(ch=>[CHAPTERS[ch].n,list.filter(x=>x.ch===ch)]):cat==='item'?[[1,'Grado 1'],[2,'Grado 2'],[3,'Grado 3'],[4,'Grado 4'],[5,'Grado 5']].map(([g,n])=>[n,list.filter(x=>ITEM[x.item].g===g)]):[['Carte speciali',list]];
+ const groups=cat==='best'?Object.keys(CHAPTERS).map(Number).map(ch=>[CHAPTERS[ch].n,list.filter(x=>x.ch===ch)]):cat==='item'?[[1,'Grado 1'],[2,'Grado 2'],[3,'Grado 3'],[4,'Grado 4'],[5,'Grado 5']].map(([g,n])=>[n,list.filter(x=>ITEM[x.item].g===g)]):[[cat==='v1'?'✦ Variante 1 · solo eventi rari':'Carte speciali',list]];
  return groups.filter(g=>g[1].length).map(([n,l],gi)=>`<div class="alb"><h3><i style="background:${cat==='item'?GQ[gi+1].c:'#e8b85a'}"></i>${esc(cat==='item'?GQ[gi+1].n:n)}<span>${l.filter(hasCard).length} / ${l.length}</span></h3>${cat==='item'?itemAlbum(l):`<div class="albgrid cgrid">${l.map(x=>hasCard(x)?`<button type="button" class="cfig" data-c="${x.id}">${cardFace(x,{small:1,count:1})}</button>`:`<div class="cfig miss"><div class="cc sm miss"><span class="ci-img">?</span><span class="cr">${RAR[x.r].s}</span></div></div>`).join('')}</div>`}</div>`).join('')}
 function openCard(id){const x=CARD[id],c=ensureC();if(x.t==='hero'&&owned(HERO[x.hero]))return openHeroCard(x.hero,id[0]);if(x.t==='item')return openItemCard(id);
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${cardFace(x)}</div><h2 style="margin:10px 0 0">${esc(x.n)}</h2><p class="note">${RAR[x.r].s} ${RAR[x.r].n} · possedute: ${c.cards[id]||0}${x.t==='item'?` · ${CLS[ITEM[x.item].cls]} · ${ITEM[x.item].atk?'ATK +'+ITEM[x.item].atk:'HP +'+ITEM[x.item].hp}`:''}</p><p class="note">Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p>`;
@@ -1719,7 +1725,7 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
  const top=`<div class="gstage" style="--c:${EL[h.el].c}">
   <div class="ghead"><span class="glv">${st.lv}</span><div><b>${esc(h.name)}</b><small>${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]}${hev(h)?' · '+EVN[hev(h)]:''}</small></div><span class="gpos">${ti>=0?TEAM_POS[ti]:'riserva'}</span></div>
   <div class="gmain"><div class="gcol">${[0,1,2,3].map(k=>gslotHTML(h,k)).join('')}</div>
-   <div class="gcen"><button type="button" class="garr l" data-act="gprev" aria-label="Eroe precedente">‹</button><div class="gring"></div><img class="gchibi" src="${A[h.chibi]}" alt="${esc(h.name)}" data-act="card"><button type="button" class="garr r" data-act="gnext" aria-label="Eroe successivo">›</button>
+   <div class="gcen"><button type="button" class="garr l" data-act="gprev" aria-label="Eroe precedente">‹</button><div class="gring"></div><img class="gchibi" src="${heroChibi(h)}" alt="${esc(h.name)}" data-act="card"><button type="button" class="garr r" data-act="gnext" aria-label="Eroe successivo">›</button>
     <div class="gdots">${S.team.map(id=>`<i class="${id===h.id?'on':''}" style="--c:${EL[HERO[id].el].c}"></i>`).join('')}</div></div>
    <div class="gcol">${[4,5,6,7].map(k=>gslotHTML(h,k)).join('')}</div></div>
   <div class="gstats"><div class="gs atk"><i>⚔</i><span>Attacco</span><b>${fmt(s.atk)}</b>${s.ea?`<em>+${fmt(s.ea)}</em>`:''}</div><div class="gs hp"><i>❤</i><span>Vita</span><b>${fmt(s.hp)}</b>${s.eh?`<em>+${fmt(s.eh)}</em>`:''}</div></div>
@@ -1741,7 +1747,7 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
   ${ev<6?`<div class="evbar"><i style="width:${Math.min(100,heroSpare(h)/EVC[ev]*100)}%"></i><span>Copie da fondere ${heroSpare(h)} / ${EVC[ev]}</span></div><button type="button" class="btn wide evbtn" data-act="evolve"${canEvolve(h)?'':' disabled'}>Evolvi a ${EVN[ev+1]} · ${EVC[ev]} copie + ${EVG[ev].toLocaleString('it-IT')} oro</button><p class="note">Prossimo effetto: «${EVFX[ev+1]}».</p>`:'<p class="note">Grado massimo raggiunto.</p>'}
   <p class="note">In campo: versione ${VER[hver(h)].n}${VER[hver(h)].b>1?' (+'+Math.round((VER[hver(h)].b-1)*100)+'% statistiche)':''} · <button type="button" class="linkb" data-act="card">vedi carta e versioni</button></p></div><p class="note">${esc(h.bio||'')}</p>`}
  else if(gTab==='form'){const els=S.team.map(id=>HERO[id].el),miss=ELS.filter(e=>!els.includes(e));
-  const slot=i=>{const x=HERO[S.team[i]];return`<button type="button" class="fslot p${i}${sqSlot===i?' on':''}" data-act="slot" data-i="${i}" style="--c:${EL[x.el].c}"><img src="${A[x.chibi]}" alt=""><b>${esc(x.name)}</b><small>${TEAM_POS[i]}</small></button>`};
+  const slot=i=>{const x=HERO[S.team[i]];return`<button type="button" class="fslot p${i}${sqSlot===i?' on':''}" data-act="slot" data-i="${i}" style="--c:${EL[x.el].c}"><img src="${heroChibi(x)}" alt=""><b>${esc(x.name)}</b><small>${TEAM_POS[i]}</small></button>`};
   body=`<p class="note">Tocca una posizione e poi un personaggio. Attacca per primo chi è in alto a sinistra, poi in alto a destra, in basso a sinistra e in basso a destra. I colori senza personaggi non fanno danni.</p><div class="form">${[0,1,2,3].map(slot).join('')}</div>
   ${sqSlot!==null?`<p class="note hint2">Scegli chi mettere in <b>${TEAM_POS[sqSlot]}</b> <button type="button" class="btn2 sm" data-act="cancel">Annulla</button></p>${rosterHTML()}`:''}
   ${miss.length?`<p class="note warn">Nessun personaggio di ${miss.map(e=>EL[e].n).join(', ')}: le gemme di quel colore non fanno danni.</p>`:''}${teamSummary()}`}
@@ -2071,6 +2077,41 @@ function openEnergy(need,then){const e=enS(),l=enLeft(),c=enBuyCost();
 {const fi=finish;finish=function(win,retired){if(!win&&enSpent){const r=retired&&moves===0?enSpent:enSpent-1;if(r>0)enAdd(r)}enSpent=0;return fi(win,retired)}}
 {const h=document.querySelector('header .cur');if(h&&!$('env')){const b=document.createElement('button');b.type='button';b.className='gold engy';b.id='enb';b.setAttribute('aria-label','Energia');b.innerHTML='<span class="enbolt">⚡</span><span id="env"></span>';h.prepend(b);b.onclick=()=>openEnergy()}}
 enDraw();setInterval(enDraw,30e3);
+
+/* ================= VARIANTE 1 =================
+   Una versione speciale per ogni personaggio: illustrazione e chibi nuove, statistiche +35%.
+   Collezione a parte nell'Album. Non esce dalle buste normali: si ottiene solo con eventi rari.
+   - Busta leggendaria: 0,3% a ogni busta aperta (la quinta carta diventa una Variante 1)
+   - Maestria del boss: 10 vittorie a 3 stelle contro lo stesso boss (una volta per boss)
+   - Premio mensile: 28 giorni di accesso consecutivi (e ogni 28 giorni dopo)
+   La Variante 1 vale 10 copie per l'evoluzione e si può mettere in campo come le altre versioni. */
+RAR[9]={s:'✦',n:'Variante 1'};PTS_COST[9]=99999;
+VER.v={r:9,n:'Variante 1',b:1.35,v:10,fx:'v1'};VORD.push('v');
+const V1_PACK=.003,V1_BOSS=10,V1_MONTH=28;
+const v1Chibi=h=>'img/v1_'+h.id+'Chibi.png',v1Card=h=>'img/v1_'+h.id+'Card.jpg';
+HEROES.forEach(h=>addCard({id:'v:'+h.id,t:'hero',r:9,n:h.name+' · Variante 1',hero:h.id,img:v1Card(h),pack:[],cat:'v1',fx:'v1'}));
+/* arte: la versione in campo decide illustrazione e chibi */
+const _ha=heroArt;heroArt=function(h){return hver(h)==='v'?v1Card(h):_ha(h)};
+function heroChibi(h){return hver(h)==='v'?v1Chibi(h):A[h.chibi]}
+/* collezione a parte */
+ACAT.splice(2,0,['v1','Variante 1']);
+/* scelta della Variante 1 da assegnare: prima i personaggi posseduti che non l'hanno ancora */
+function v1Pick(){const c=ensureC(),own=HEROES.filter(owned),miss=own.filter(h=>!c.cards['v:'+h.id]);const pool=miss.length?miss:own;return CARD['v:'+pool[Math.random()*pool.length|0].id]}
+async function v1Give(why){const card=v1Pick();if(!card)return null;const g=grant(card);save();
+ if(typeof cardReveal==='function'){await cardReveal([{card,isNew:g.isNew,note:why}],{title:'Variante 1!',chest:1});$('pkov').classList.remove('on')}
+ return card}
+/* 1) busta leggendaria */
+{const rp=rollPack;rollPack=function(pack,rng=Math.random){const r=rp(pack,rng);if(!window.__NOV1&&rng()<V1_PACK){const v=v1Pick();if(v){r.cards[4]=v;r.v1=1}}return r}}
+/* 2) maestria del boss: conta le vittorie a 3 stelle per boss */
+{const fs=finishShow;finishShow=function(win,retired,rc){const r=fs(win,retired,rc);
+ if(win&&stage.boss&&S.stars[stage.id]>=3&&BS&&moves<=stage.par&&(!stage.obj||OBJ[stage.obj[0]].ok(BS,stage.obj[1]))){S.bm=S.bm||{};const k=stage.id,n=S.bm[k]=(S.bm[k]||0)+1;save();
+  if(n===V1_BOSS){const box=$('overIn'),li=document.createElement('p');li.className='note v1note';li.innerHTML='✦ <b>Maestria del boss!</b> 10 vittorie a 3 stelle: hai ottenuto una Variante 1.';box.prepend(li);setTimeout(()=>v1Give('Maestria del boss '+k).then(()=>$('over').classList.add('on')),900)}
+  else if(n<V1_BOSS){const box=$('overIn'),li=document.createElement('p');li.className='note v1note';li.textContent=`✦ Maestria del boss: ${n} / ${V1_BOSS} vittorie a 3 stelle`;box.prepend(li)}}
+ return r}}
+/* 3) premio mensile: 28 giorni di accesso consecutivi */
+{const dc=dClaim;dClaim=async function(){const before=dS().streak,was=dState().done;await dc();const n=dS().streak;if(!was&&n>before&&n%V1_MONTH===0)await v1Give('Premio mensile: '+n+' giorni di fila')}}
+/* il bonus statistiche di VER.b vale già in stats(); qui solo le immagini */
+{const ss=startStage;startStage=function(i){const r=ss(i);if(Array.isArray(TEAM))TEAM.forEach(u=>{if(hver(u.h)==='v'){const im=new Image();im.src=heroChibi(u.h);u.img=im}});return r}}
 
 
 /* meccaniche della board (lockTurn / Ignite / door_crash del motore originale) */
