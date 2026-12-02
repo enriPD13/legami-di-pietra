@@ -3,7 +3,7 @@ Uso:  python tools/build.py          -> docs/index.html
       python tools/build.py --test   -> build/test.html con gli agganci per i test automatici"""
 import json,os,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));S=lambda f:open(os.path.join(ROOT,'src',f),encoding='utf-8').read()
-html=S('head.html')+S('game.js')+'\n'+S('cards.js')+'\n'+S('evo.js')+'\n'+S('diamonds.js')+'\n'+S('gems.js')+S('icons.js')+'\n'+S('gear.js')+'\n'+S('balance.js')+'\n'+S('fx.js')+'\n'+S('daily.js')+'\n'+S('energy.js')+'\n'+S('variant.js')+'\n'+S('battle.js')+'\n</script>\n</body>\n</html>\n'
+html=S('head.html')+S('game.js')+'\n'+S('cards.js')+'\n'+S('evo.js')+'\n'+S('diamonds.js')+'\n'+S('gems.js')+S('icons.js')+'\n'+S('gear.js')+'\n'+S('balance.js')+'\n'+S('fx.js')+'\n'+S('daily.js')+'\n'+S('energy.js')+'\n'+S('variant.js')+'\n'+S('supreme.js')+'\n'+S('battle.js')+'\n</script>\n</body>\n</html>\n'
 html=html.replace('/*ASSETS*/{}',json.dumps(json.loads(S('assets.json')))).replace('/*CURVES*/{}',json.dumps(json.loads(S('curves.json'))))
 if '--test' in sys.argv:
     hooks="""window.__NODAILY=1;window.__NOENERGY=1;window.__ev=s=>eval(s);show('home');window.__daily=()=>{openDaily()};window.__dayOff=n=>{dayOff=n};window.__dState=()=>({...dState(),d:S.daily});

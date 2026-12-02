@@ -776,6 +776,40 @@ nav{z-index:40!important}
 .evb{display:inline-block;margin-left:5px;min-width:22px;padding:0 5px;border-radius:6px;font:900 10px/16px Nunito;text-align:center;color:#1a1130;background:var(--gc);box-shadow:0 0 8px var(--gc)}
 .evpips{letter-spacing:2px;color:#ffd36a}
 .potb{margin:8px 0;padding:8px 12px;border-radius:12px;background:#0006;border:1px solid #e8b85a55;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline}.potb span{font:800 12px Nunito;color:var(--mute);text-transform:uppercase}.potb b{font:900 22px Nunito;color:#ffe7a8;text-align:right}.potb small{grid-column:1/3;color:var(--mute);font-size:11.5px}
+
+/* ---- Mossa Suprema: scena a tutto schermo ---- */
+.supov{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;--c1:#ff4a1a;--c2:#ffcf3a;animation:supIn .18s ease-out}
+.supov.out{animation:supOut .22s ease-in forwards}
+.supbg{position:absolute;inset:0;background:radial-gradient(circle at 60% 45%,color-mix(in srgb,var(--c1) 55%,#000) 0%,#05030a 75%)}
+.suplines{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff00 0deg 4deg,color-mix(in srgb,var(--c2) 35%,#0000) 4.5deg 5deg);animation:supSpin 6s linear infinite;opacity:.55;mix-blend-mode:screen}
+.supart{position:absolute;left:-6%;right:-6%;top:6%;bottom:16%;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);transform:translateX(-120%) skewX(-6deg);animation:supArt 2.7s cubic-bezier(.2,.9,.2,1) forwards;filter:drop-shadow(0 0 30px var(--c1))}
+.supart img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:supZoom 2.7s ease-out forwards}
+.supart::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#ffffffa0 48%,#fff0 60%);background-size:250% 100%;animation:supShine 1.4s .5s ease-out forwards;mix-blend-mode:overlay}
+.supban{position:absolute;left:-10%;right:-10%;bottom:8%;padding:14px 18% 16px;transform:skewY(-6deg) scaleX(0);transform-origin:left;background:linear-gradient(90deg,#0000,color-mix(in srgb,var(--c1) 85%,#000) 12%,color-mix(in srgb,var(--c1) 60%,#000) 88%,#0000);border-top:3px solid var(--c2);border-bottom:3px solid var(--c2);text-align:center;animation:supBan .45s .35s cubic-bezier(.2,1.4,.4,1) forwards}
+.supban small{display:block;font:800 12px Nunito;letter-spacing:2px;text-transform:uppercase;color:#fff;opacity:.85}
+.supban b{display:block;font:italic 900 clamp(26px,8vw,44px)/1.05 Cinzel,serif;color:#fff;text-shadow:0 0 14px var(--c2),0 3px 0 #000}
+.supflash{position:absolute;inset:0;background:#fff;opacity:0;animation:supFlash 2.7s ease-out forwards;pointer-events:none}
+.supparts{position:absolute;inset:0;pointer-events:none}
+.supparts i{position:absolute;left:var(--x);bottom:-10%;width:calc(14px*var(--s));height:calc(14px*var(--s));border-radius:50%;background:radial-gradient(var(--c2),var(--c1) 60%,#0000 72%);animation:supRise var(--d) var(--dl) ease-in infinite;opacity:0}
+.p-fire .supparts i{border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.p-leaf .supparts i{border-radius:0 80% 0 80%;background:linear-gradient(135deg,var(--c2),var(--c1))}
+.p-petal .supparts i{border-radius:80% 0 80% 0;background:linear-gradient(135deg,#fff,var(--c1));animation-name:supFall;top:-10%;bottom:auto}
+.p-water .supparts i{background:radial-gradient(circle at 35% 35%,#fff,var(--c2) 40%,#0000 70%)}
+.p-gold .supparts i{border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c8,#ffcf3a 45%,#a06a05 70%,#0000 72%)}
+.p-neon .supparts i{border-radius:2px;width:calc(26px*var(--s));height:calc(4px*var(--s));background:var(--c2);box-shadow:0 0 8px var(--c2);animation-name:supGlitch}
+.p-light .supparts i{border-radius:2px;width:calc(3px*var(--s));height:calc(60px*var(--s));background:linear-gradient(#fff0,#fff,var(--c2));animation-name:supRise}
+.supov.quick .supart,.supov.quick .supart img,.supov.quick .supflash{animation-duration:1.5s}.supov.quick .supban{animation-delay:.15s}
+@keyframes supIn{from{opacity:0}}@keyframes supOut{to{opacity:0;transform:scale(1.08)}}
+@keyframes supSpin{to{transform:rotate(360deg)}}
+@keyframes supArt{0%{transform:translateX(-120%) skewX(-6deg)}22%{transform:translateX(4%) skewX(-6deg)}30%,82%{transform:translateX(0) skewX(-6deg)}100%{transform:translateX(130%) skewX(-6deg)}}
+@keyframes supZoom{from{transform:scale(1.25)}to{transform:scale(1.02)}}
+@keyframes supShine{from{background-position:120% 0}to{background-position:-60% 0}}
+@keyframes supBan{to{transform:skewY(-6deg) scaleX(1)}}
+@keyframes supFlash{0%,80%{opacity:0}88%{opacity:.85}100%{opacity:0}}
+@keyframes supRise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-120vh) scale(1.2)}}
+@keyframes supFall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(120vh) rotate(540deg)}}
+@keyframes supGlitch{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}30%{transform:translate(-30px,-20vh)}50%{transform:translate(20px,-45vh)}70%{opacity:1;transform:translate(-10px,-70vh)}100%{opacity:0;transform:translate(0,-100vh)}}
+.supinfo{margin:8px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#3a1a5a,#1a0a2a);border:1px solid #ffb3f0}.supinfo b{color:#ffe27a}.supinfo small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
 </style>
 </head>
 <body>
