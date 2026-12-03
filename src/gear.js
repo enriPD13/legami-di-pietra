@@ -16,27 +16,40 @@ function itemSec(it){const g=it.g,k=it.k,o={crit:0,def:0,cure:0,dodge:0,rapid:0}
  else if(k==='helm')o.def=g;else if(k==='armor'||k==='shield')o.def=2*g;else if(k==='gloves')o.crit=2*g;else if(k==='necklace')o.cure=6*g;else if(k==='ring')o.crit=g;
  else if(k==='boots'){o.dodge=2*g;o.rapid=g>=5?2:g>=3?1:0}
  const m=1+.25*(it.s||0);['crit','def','cure','dodge'].forEach(q=>o[q]=Math.round(o[q]*m));return o}
-const ABIL={
- 57:{n:'Sete demoniaca',t:'p',fx:'vamp',v:.04,d:'la squadra recupera il 4% dei danni inflitti dal portatore'},
- 59:{n:'Spine infernali',t:'p',fx:'thorns',v:.2,d:"ogni attacco nemico rimbalza il 20% dell'ATK del portatore su chi attacca"},
- 90:{n:'Pioggia di frecce',t:'a',fx:'volley',cd:4,v:1.5,d:"colpisce tutti i nemici con il 150% dell'ATK del portatore"},
- 91:{n:'Sentenza del faraone',t:'p',fx:'execute',v:.5,d:'+50% di danni ai nemici sotto il 30% di vita'},
- 92:{n:'Profezia',t:'a',fx:'slow',cd:4,d:'tutti i nemici aspettano 1 turno in più prima di attaccare'},
- 93:{n:'Taglio netto',t:'p',fx:'pierce',d:'gli attacchi del portatore ignorano la difesa nemica'},
- 94:{n:'Rinascita dello scarabeo',t:'p',fx:'revive',v:.25,d:'una volta per battaglia, invece di cadere la squadra torna al 25% di vita'},
- 95:{n:'Falange',t:'p',fx:'guard',v:.1,d:'la squadra subisce il 10% di danni in meno'},
- 96:{n:'Colpo al plasma',t:'a',fx:'nova',cd:3,v:3,d:"infligge al bersaglio il 300% dell'ATK del portatore"},
- 97:{n:'Taglio molecolare',t:'p',fx:'deadly',v:2.2,d:'i colpi critici del portatore fanno ×2,2 invece di ×1,5'},
- 98:{n:'Riparazione quantica',t:'a',fx:'heal',cd:4,v:.15,d:'cura il 15% della vita della squadra'},
- 99:{n:'Assorbimento',t:'p',fx:'vamp',v:.08,d:"la squadra recupera l'8% dei danni inflitti dal portatore"},
- 100:{n:'Barriera',t:'a',fx:'ward',cd:4,v:2,d:'dimezza i 2 attacchi nemici successivi'},
- 101:{n:'Contraccolpo orbitale',t:'p',fx:'thorns',v:.4,d:"ogni attacco nemico rimbalza il 40% dell'ATK del portatore su chi attacca"},
- 114:{n:'Disciplina della legione',t:'p',fx:'regen',v:.03,d:'la squadra recupera il 3% della vita a fine turno'},
- 115:{n:'Corazza adattiva',t:'p',fx:'guard',v:.15,d:'la squadra subisce il 15% di danni in meno'},
- 124:{n:'Scatto alato',t:'a',fx:'haste',cd:5,d:"ricarica all'istante l'abilità del portatore"},
- 125:{n:'Passo nel vuoto',t:'p',fx:'evade',v:.12,d:'+12% di probabilità che la squadra schivi un attacco'}};
+/* abilità: le 4 armi del set raro di ogni mondo condividono un'abilità a tema;
+   il set completo (8 pezzi dello stesso mondo sullo stesso eroe) ne sblocca una seconda */
+const WABIL={
+ 1:{n:'Linfa della valle',t:'p',fx:'regen',v:.015,d:'la squadra recupera l\'1,5% della vita a fine turno'},
+ 2:{n:'Lama di brace',t:'a',fx:'nova',cd:4,v:1.6,d:"infligge al bersaglio il 160% dell'ATK del portatore"},
+ 3:{n:'Raffica',t:'a',fx:'volley',cd:5,v:1,d:"colpisce tutti i nemici con il 100% dell'ATK del portatore"},
+ 4:{n:'Colpo di grazia',t:'p',fx:'execute',v:.35,d:'+35% di danni ai nemici sotto il 30% di vita'},
+ 5:{n:'Maledizione della tomba',t:'a',fx:'slow',cd:5,d:'tutti i nemici aspettano 1 turno in più prima di attaccare'},
+ 6:{n:'Fulmine di Zeus',t:'a',fx:'volley',cd:4,v:1.5,d:"colpisce tutti i nemici con il 150% dell'ATK del portatore"},
+ 7:{n:'Taglio netto',t:'p',fx:'pierce',d:'gli attacchi del portatore ignorano la difesa nemica'},
+ 8:{n:'Pioggia di petali',t:'a',fx:'heal',cd:4,v:.12,d:'cura il 12% della vita della squadra'},
+ 9:{n:'Colpo eroico',t:'a',fx:'nova',cd:3,v:2.6,d:"infligge al bersaglio il 260% dell'ATK del portatore"},
+ 10:{n:'Glitch critico',t:'p',fx:'deadly',v:2.2,d:'i colpi critici del portatore fanno ×2,2 invece di ×1,5'},
+ 11:{n:'Colpo al plasma',t:'a',fx:'nova',cd:3,v:3.2,d:"infligge al bersaglio il 320% dell'ATK del portatore"}};
+const SETAB={
+ 1:{n:'Benedizione delle lucciole',t:'p',fx:'regen',v:.02,d:'la squadra recupera il 2% della vita a fine turno'},
+ 2:{n:'Pelle di brace',t:'p',fx:'thorns',v:.25,d:"ogni attacco nemico rimbalza il 25% dell'ATK del portatore su chi attacca"},
+ 3:{n:'Passo di nuvola',t:'p',fx:'evade',v:.08,d:'+8% di probabilità che la squadra schivi un attacco'},
+ 4:{n:'Disciplina della legione',t:'p',fx:'guard',v:.08,d:'la squadra subisce l\'8% di danni in meno'},
+ 5:{n:'Rinascita dello scarabeo',t:'p',fx:'revive',v:.25,d:'una volta per battaglia, invece di cadere la squadra torna al 25% di vita'},
+ 6:{n:'Falange',t:'p',fx:'guard',v:.1,d:'la squadra subisce il 10% di danni in meno'},
+ 7:{n:'Spirito del ronin',t:'a',fx:'haste',cd:5,d:"ricarica all'istante l'abilità del portatore"},
+ 8:{n:'Barriera di sakura',t:'a',fx:'ward',cd:4,v:2,d:'dimezza i 2 attacchi nemici successivi'},
+ 9:{n:'Cuore del campione',t:'p',fx:'vamp',v:.06,d:'la squadra recupera il 6% dei danni inflitti dal portatore'},
+ 10:{n:'Firewall',t:'p',fx:'guard',v:.13,d:'la squadra subisce il 13% di danni in meno'},
+ 11:{n:'Contraccolpo orbitale',t:'p',fx:'thorns',v:.4,d:"ogni attacco nemico rimbalza il 40% dell'ATK del portatore su chi attacca"}};
+const ABIL={};ITEMS.forEach(it=>{if(it.rare&&it.cls)ABIL[it.id]=WABIL[it.w]});
+/* bonus di set: 3 pezzi Difesa, 5 pezzi Critico, 8 pezzi l'abilità del mondo */
+const SETB=[[3,'def',3,'Difesa +3%'],[5,'crit',6,'Critico +6%'],[8,'ab',0,'abilità del set']];
+const setName=w=>'Set '+GWORLD[w].r.replace(/^(della |del |dello |dell'|di )/,'');
+function setCounts(h){const c={};(S.heroes[h.id].eq||[]).forEach(u=>{const it=u&&invItem(u);if(it&&it.w)c[it.w]=(c[it.w]||0)+1});return c}
 const abTxt=a=>(a.t==='a'?`Attiva, ogni ${a.cd} turni: `:'Passiva: ')+a.d;
-function gearStats(h){const st=S.heroes[h.id],o={crit:0,def:0,cure:0,dodge:0,rapid:0,ab:[]};(st.eq||[]).forEach(u=>{const it=u&&invItem(u);if(!it)return;const q=itemSec(it);for(const k in q)o[k]+=q[k];if(ABIL[it.id])o.ab.push({...ABIL[it.id],id:it.id})});o.crit=Math.min(50,o.crit);return o}
+function gearStats(h){const st=S.heroes[h.id],o={crit:0,def:0,cure:0,dodge:0,rapid:0,ab:[]};(st.eq||[]).forEach(u=>{const it=u&&invItem(u);if(!it)return;const q=itemSec(it);for(const k in q)o[k]+=q[k];if(ABIL[it.id])o.ab.push({...ABIL[it.id],id:it.id})});
+ Object.entries(setCounts(h)).forEach(([w,n])=>SETB.forEach(([k,key,v])=>{if(n<k)return;if(key==='ab')o.ab.push({...SETAB[w],src:setName(w)+' completo'});else o[key]+=v}));o.crit=Math.min(50,o.crit);return o}
 /* difesa, schivata e cure valgono per tutta la squadra (vita condivisa): media dei quattro, con un tetto */
 function teamGear(ids){const n=ids.length||1,o={def:0,dodge:0,cure:0};ids.forEach(id=>{const g=gearStats(HERO[id]);o.def+=g.def;o.dodge+=g.dodge;o.cure+=g.cure});o.def=Math.min(40,Math.round(o.def/n));o.dodge=Math.min(25,Math.round(o.dodge/n));o.cure=Math.round(o.cure/n);return o}
 function gearTeamLines(){const t=teamGear(S.team),out=[];if(t.def)out.push(`Equipaggiamento: danni subiti −${t.def}%`);if(t.dodge)out.push(`Equipaggiamento: ${t.dodge}% di schivare un attacco`);if(t.cure)out.push(`Equipaggiamento: cure +${t.cure}%`);
@@ -57,7 +70,8 @@ function better(it,h){const k=slotOf(it);if(k<0||(it.cls&&it.cls!==h.cls))return
 function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];const h=HERO[sqHero],st=S.heroes[h.id],s=stats(h),g=s.g,ti=S.team.indexOf(h.id);
  const abl=[`<div class="gak sk"><i>⚡</i><div><b>${esc(h.sk.n)}</b><span>${esc(h.sk.d)} Ricarica ${Math.max(0,h.sk.cd-g.rapid)} turni${g.rapid?` (−${g.rapid} dagli stivali)`:''}.</span></div></div>`,
   h.ps?`<div class="gak ps"><i>◆</i><div><b>Passiva dell'eroe</b><span>${esc(h.ps.d.replace(/^Passiva[^:]*: /,''))}</span></div></div>`:'',
-  ...g.ab.map(a=>`<div class="gak ${a.t}"><i>${a.t==='a'?'⚡':'◆'}</i><div><b>${esc(a.n)}</b><span>${esc(abTxt(a))} <em>(${esc(ITEM[a.id].n)})</em></span></div></div>`)].join('');
+  ...Object.entries(setCounts(h)).filter(x=>x[1]>=2).map(([w,n])=>`<div class="gak set"><i>▣</i><div><b>${esc(setName(+w))} · ${n} pezzi</b><span>${SETB.map(([c,,,t])=>`${n>=c?'✔':'○'} ${c}: ${c===8?esc(SETAB[w].n):t}`).join(' · ')}</span></div></div>`),
+  ...g.ab.map(a=>`<div class="gak ${a.t}"><i>${a.t==='a'?'⚡':'◆'}</i><div><b>${esc(a.n)}</b><span>${esc(abTxt(a))} <em>(${esc(a.src||ITEM[a.id].n)})</em></span></div></div>`)].join('');
  const top=`<div class="gstage" style="--c:${EL[h.el].c}">
   <div class="ghead"><span class="glv">${st.lv}</span><div><b>${esc(h.name)}</b><small>${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]} · Evo ${hev(h)+1}</small></div><span class="gpos">${ti>=0?TEAM_POS[ti]:'riserva'}</span></div>
   <div class="gmain"><div class="gcol">${[0,1,2,3].map(k=>gslotHTML(h,k)).join('')}</div>
@@ -96,7 +110,7 @@ function rosterHTML(){return`<div class="groster">${HEROES.map(x=>{const o=owned
 function openGear(u){const it=invItem(u);if(!it)return;const h=HERO[sqHero],st=S.heroes[h.id],k=slotOf(it),cu=st.eq[k]&&st.eq[k]!==u?invItem(st.eq[k]):null,by=equippedBy(u),q=GQ[it.g],m=it.cls===0||it.cls===h.cls?1:.5,sec=itemSec(it),cs=cu?itemSec(cu):null,ab=ABIL[it.id],cm=cu&&(cu.cls===0||cu.cls===h.cls)?1:.5;
  const row=(lab,v,cv,suf='')=>v||cv?`<div class="ist"><span>${lab}</span><b>${v?'+'+fmt(v)+suf:'—'}${cu?(()=>{const d=Math.round(v-cv);return d?` <em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${fmt(Math.abs(d))}</em>`:''})():''}</b></div>`:'';
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button>
- <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}${it.s?' '+'★'.repeat(it.s):''}</b><span>${q.n} · ${GSLOT[k].n} · ${CLS[it.cls]}</span></div>
+ <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}${it.s?' '+'★'.repeat(it.s):''}</b><span>${q.n} · ${GSLOT[k].n} · ${CLS[it.cls]}</span>${it.w?`<span class="iset">${esc(setName(it.w))} · mondo ${it.w} · ${it.rare?'set raro':'set base'}</span>`:''}</div>
  <div class="idb"><div>${itemTile(it.id,{u,big:1})}</div><div class="ids">
   ${row('Attacco',it.atk*m,cu?cu.atk*cm:0)}${row('Vita',it.hp*m,cu?cu.hp:0)}
   ${Object.keys(SECN).map(s=>row(SECN[s][0],sec[s],cs?cs[s]:0,s==='rapid'?' turni':'%')).join('')}

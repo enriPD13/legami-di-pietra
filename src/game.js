@@ -85,7 +85,60 @@ const KEYS={1:1,2:51,3:101,4:201,5:301,6:401},EVO_COST={1:3000,2:8000,3:20000,4:
 [[301,1.45,1.3],[401,2.1,1.6]].forEach(([k,f,fe])=>{const b=CURVES[201];CURVES[k]={atk:b.atk.map(v=>Math.round(v*f)),hp:b.hp.map(v=>Math.round(v*f)),exp:b.exp.map(v=>Math.round(v*fe))}});
 const hr=h=>(S.heroes[h.id]&&S.heroes[h.id].r)||h.r,hkey=h=>KEYS[hr(h)];
 /* oggetti: valori originali di item.json (grado, classe, ATK, HP, prezzo); nomi riscritti */
-const ITEMS=[
+/* ---- equipaggiamento per mondo ----
+   Ogni mondo ha due set completi con la stessa struttura (22 oggetti, 242 in tutto):
+   set base (negozio e tappe) e set raro (boss, forzieri, offerte), ciascuno con
+   4 armi (una per classe: Guerriero, Mago, Arciere, Ladro) + elmo, armatura, guanti, scudo, collana, anello, stivali.
+   Statistiche e grado crescono mondo dopo mondo; il set raro vale circa il 30% in più del base.
+   Indossare più pezzi dello stesso mondo sullo stesso eroe dà il bonus di set (3 / 5 / 8 pezzi). */
+const GSET_SLOTS=['w1','w2','w3','w4','helm','armor','gloves','shield','necklace','ring','boots'];
+const GWORLD={
+ 1:{b:'del Viandante',r:'della Lucciola',wk:['blade','staff','bow','dagger'],
+  bn:['Spada','Bastone di salice','Arco di frassino','Pugnale','Cappuccio','Giubba','Guanti','Scudo di quercia','Ciondolo di ghianda','Anello di giunco','Stivali'],
+  rn:['Lama','Lanterna','Arco','Pungiglione','Corona di foglie','Corazza','Guanti','Scudo','Collana','Anello','Calzari'],rk:['blade','orb','bow','dagger']},
+ 2:{b:'del Fabbro',r:'di Brace',wk:['mace','book','bow','dagger'],
+  bn:['Martello','Tomo','Balestra','Coltello','Elmo','Corazza','Guanti','Scudo','Collana','Anello','Stivali'],
+  rn:['Lama','Sfera','Arco','Daga','Elmo','Corazza','Manopole','Scudo','Pendente','Anello','Stivali'],rk:['blade','orb','bow','dagger']},
+ 3:{b:'del Vento',r:'della Tempesta',wk:['blade','staff','bow','star'],
+  bn:['Spada','Bastone','Arco','Stella','Cappello','Tunica','Guanti','Scudo','Amuleto','Anello','Sandali'],
+  rn:['Spadone','Scettro','Arco','Pugnale','Elmo','Corazza','Guanti','Egida','Amuleto','Anello','Calzari'],rk:['blade','staff','bow','dagger']},
+ 4:{b:'del Legionario',r:"dell'Imperatore",wk:['blade','book','bow','dagger'],
+  bn:['Gladio','Codice','Arco','Pugio','Galea','Lorica','Bracciali','Scutum','Torque','Anello','Caligae'],
+  rn:['Spatha','Scettro','Arco','Pugnale','Elmo','Corazza','Bracciali','Scudo','Medaglione','Sigillo','Calzari'],rk:['blade','staff','bow','dagger']},
+ 5:{b:'delle Sabbie',r:'del Faraone',wk:['blade','staff','bow','dagger'],
+  bn:['Khopesh','Bastone','Arco','Pugnale','Nemes','Corazza','Guanti','Scudo','Collare','Anello','Sandali'],
+  rn:['Khopesh','Scettro ankh','Arco','Pugnale','Corona','Corazza','Bracciali','Scudo','Pettorale','Anello','Sandali'],rk:['blade','staff','bow','dagger']},
+ 6:{b:"dell'Oplita",r:"dell'Olimpo",wk:['blade','orb','bow','dagger'],
+  bn:['Xiphos','Sfera','Arco','Pugnale','Elmo','Corazza','Guanti','Aspis','Collana','Anello','Sandali'],
+  rn:['Spada','Folgore','Arco','Pugnale','Elmo','Corazza','Bracciali','Egida','Collana','Anello','Calzari alati'],rk:['blade','staff','bow','dagger']},
+ 7:{b:'del Ronin',r:'dello Shogun',wk:['blade','book','bow','dagger'],
+  bn:['Katana','Rotolo','Yumi','Kunai','Kabuto','Corazza','Guanti','Scudo','Rosario','Anello','Sandali'],
+  rn:['Nodachi','Ventaglio','Arco','Wakizashi','Kabuto','Corazza','Guanti','Scudo','Talismano','Anello','Stivali'],rk:['blade','orb','bow','dagger']},
+ 8:{b:'di Hoshizora',r:'della Sakura',wk:['blade','staff','bow','star'],
+  bn:['Spada','Bacchetta','Arco','Stella','Cerchietto','Divisa','Guanti','Scudo','Ciondolo','Anello','Stivali'],
+  rn:['Katana','Scettro','Arco','Shuriken','Diadema','Abito','Guanti','Scudo','Ciondolo','Anello','Stivali'],rk:['blade','staff','bow','star']},
+ 9:{b:'del Vigilante',r:'del Campione',wk:['mace','orb','bow','dagger'],
+  bn:['Mazza','Sfera','Arco','Lama','Maschera','Tuta','Guanti','Scudo','Medaglione','Anello','Stivali'],
+  rn:['Martello','Sfera','Arco','Lama','Elmo','Armatura','Guanti','Scudo','Emblema','Anello','Stivali'],rk:['mace','orb','bow','dagger']},
+ 10:{b:'di Strada',r:'del Netrunner',wk:['blade','orb','bow','dagger'],
+  bn:['Katana','Drone','Arco a impulsi','Lama','Visore','Giacca','Guanti','Scudo','Collana','Anello','Stivali'],
+  rn:['Spada al neon','Sfera','Arco','Lama','Casco','Armatura','Guanti','Scudo','Chip','Anello','Stivali'],rk:['blade','orb','bow','dagger']},
+ 11:{b:'del Cadetto',r:'di Aurora',wk:['blade','orb','bow','dagger'],
+  bn:['Spada','Sfera','Arco','Lama','Casco','Tuta','Guanti','Scudo','Collana','Anello','Stivali'],
+  rn:['Spada al plasma','Sfera quantica','Arco','Lama monofilo','Casco','Armatura','Guanti','Scudo','Nucleo','Anello','Stivali'],rk:['blade','orb','bow','dagger']}};
+/* grado (1 Comune … 5 Leggendario) del set base e raro per mondo */
+const GGRADE={1:[1,2],2:[1,2],3:[2,3],4:[2,3],5:[3,4],6:[3,4],7:[3,4],8:[4,5],9:[4,5],10:[4,5],11:[4,5]};
+const gAtk=w=>4+76*Math.pow((w-1)/10,1.3),gHp=w=>200+2300*Math.pow((w-1)/10,1.3);
+const GHPF={helm:1,armor:1.1,gloves:.5,shield:.95,necklace:.8,ring:.6,boots:.75};
+const itemId=(w,r,i)=>1000+w*100+(r?50:0)+i;
+const ITEMS=[];
+Object.entries(GWORLD).forEach(([w,d])=>{w=+w;[0,1].forEach(r=>{const g=GGRADE[w][r],m=r?1.3:1;
+ GSET_SLOTS.forEach((sl,i)=>{const wp=i<4,k=wp?(r?d.rk:d.wk)[i]:sl,atk=wp?Math.round(gAtk(w)*m):sl==='gloves'?Math.round(gAtk(w)*m*.15):0,hp=wp?0:Math.round(gHp(w)*m*GHPF[sl]/10)*10;
+  ITEMS.push({id:itemId(w,r,i),g,cls:wp?i+1:0,atk,hp,price:Math.max(300,Math.round(150*Math.pow(Math.max(atk,hp/45),1.25)/100)*100)*(r?3:1),n:(r?d.rn:d.bn)[i]+' '+(r?d.r:d.b),k,w,rare:r})})})});
+const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+/* vecchi oggetti (prima dei set per mondo): servono solo a convertire gli zaini dei salvataggi esistenti */
+const OLD_ITEMS=[
+
  [1,1,1,2,0,500,'Spada di legno','blade'],[2,1,1,3,0,1000,'Spada corta','blade'],[3,1,1,5,0,1500,'Spada lunga','blade'],[4,2,1,10,0,2000,'Spadone','blade'],
  [5,1,2,2,0,500,"Tomo dell'apprendista",'book'],[6,1,2,3,0,1000,'Bastone di legno','staff'],[7,1,2,5,0,1500,'Sfera di vetro','orb'],[8,2,2,10,0,2000,'Sfera di cristallo','orb'],
  [9,1,3,2,0,500,'Arco di legno','bow'],[10,1,3,3,0,1000,'Arco corto','bow'],[11,1,3,5,0,1500,'Arco lungo','bow'],[12,2,3,10,0,2000,'Balestra','bow'],
@@ -108,14 +161,15 @@ const ITEMS=[
  [100,5,0,0,2500,40000,'Nucleo di scudo','necklace'],[101,5,0,0,2900,40000,'Casco orbitale','helm'],
  [110,1,0,0,200,800,'Giubba imbottita','armor'],[111,1,0,0,320,1600,'Cotta di maglia','armor'],[112,2,0,0,480,4000,'Corazza di bronzo','armor'],[113,3,0,0,760,10000,'Armatura incantata','armor'],[114,4,0,0,1600,22000,'Lorica della legione','armor'],[115,5,0,0,2700,40000,'Esoscheletro','armor'],
  [120,1,0,0,120,600,'Sandali di cuoio','boots'],[121,1,0,0,200,1400,'Stivali da viaggio','boots'],[122,2,0,0,380,3500,'Stivali rinforzati','boots'],[123,3,0,0,620,10000,'Stivali di vento','boots'],[124,4,0,0,1300,22000,'Calzari alati','boots'],[125,5,0,0,2300,40000,'Stivali gravitazionali','boots']
-].map(([id,g,cls,atk,hp,price,n,k])=>({id,g,cls,atk,hp,price,n,k}));
-const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-/* oggetti con illustrazione (le altre arriveranno a blocchi) */
-const ITEM_ART=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,25,26,29,31,33,34,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,57,58,59,60,61,62,63,64,80,81,82,83,84,85,90,91,92,93,94,95,96,97,98,99,100,101,110,111,112,113,114,115,120,121,122,123,124,125]);
-const SHOP_BY_CH={1:[1,2,3,5,6,7,9,10,11,13,14,15,17,18,33,34,37,38,39,40,41,42,110,111,120,121],2:[4,8,12,16,20,19,35,58,45,46,47,48,112,122],3:[49,50,51,52,57,59,60,61,62,63,64,113,123],4:[80,81,82,83,84,85]};
-/* gli oggetti di grado 4 e 5 non si comprano con l'oro: arrivano da forziere d'ossidiana e offerte in diamanti */
+].map(([id,g,cls,atk,hp,price,n,k])=>({id,g,cls,atk,hp,n,k}));
+/* illustrazioni disponibili (le altre usano l'icona del tipo finché non arrivano) */
+/*ITEM_ART_IDS*/
+const ITEM_ART=new Set(typeof ITEM_ART_IDS!=='undefined'?ITEM_ART_IDS:[]);
+const worldOpen=w=>w===1||(S.stars[(w-1)+'-7']||0)>0;
+/* il set raro di ogni mondo non si compra con l'oro: arriva dai boss, dai forzieri e dalle offerte in diamanti */
 const chDone=n=>(S.stars[n+'-7']||0)>0;
-const shopList=()=>Object.entries(SHOP_BY_CH).flatMap(([c,l])=>+c===1||chDone(+c-1)?l:[]);
+/* negozio: il set base dei mondi aperti, dal più recente */
+const shopList=()=>ITEMS.filter(i=>!i.rare&&worldOpen(i.w)).sort((a,b)=>b.w-a.w||a.id-b.id).map(i=>i.id);
 const ICON_P={blade:'<path d="M28 6l6 2-14 22-5-3z" fill="#e9f1ff"/><path d="M11 25l8 5-2 3-8-5z" fill="#ffcf3a"/><path d="M10 31l3 2-4 6-3-2z" fill="#8a3a12"/>',
  staff:'<path d="M12 38L30 10" stroke="#a0662a" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="9" r="6" fill="#7de3ff"/><circle cx="29" cy="7" r="2" fill="#fff"/>',
  orb:'<circle cx="22" cy="20" r="11" fill="#b06aff"/><circle cx="18" cy="16" r="4" fill="#fff8"/><path d="M13 32h18l-3 6H16z" fill="#ffcf3a"/>',
@@ -441,13 +495,17 @@ const joinStage=h=>h.ch+'-7',chStars=ch=>[1,2,3,4,5,6].reduce((a,i)=>a+(S.stars[
 const KEY='valle-lucciole-v1';
 let S;
 /* vecchi salvataggi: il boss era la tappa 6, ora è la 7 */
+/* zaini dei vecchi salvataggi: ogni oggetto diventa il pezzo dei nuovi set più simile (stesso slot e classe, valore più vicino) */
+function migItems(){if(S.it2)return;const pos=it=>['blade','staff','orb','bow','dagger','star','mace','book'].includes(it.k)?Math.max(1,it.cls)-1:GSET_SLOTS.indexOf(it.k);
+ (S.inv||[]).forEach(x=>{if(ITEM[x.id])return;const o=OLD_ITEMS.find(q=>q.id===x.id);if(!o){x.id=ITEMS[0].id;return}const p=pos(o),v=Math.max(1,o.atk||o.hp/12);
+  let best=null,bd=1e9;ITEMS.forEach(n=>{if(GSET_SLOTS.indexOf(n.k)!==p&&!(p<4&&n.cls===p+1))return;const d=Math.abs(Math.log(Math.max(1,n.k==='gloves'?n.hp/12:n.atk||n.hp/12)/v));if(d<bd){bd=d;best=n}});x.id=(best||ITEMS[0]).id});S.it2=1;save()}
 function mig7(){if(S.st7)return;S.st7=1;for(let c=1;c<=11;c++){const o=c+'-6',n=c+'-7';if(S.stars[o]!=null){S.stars[n]=S.stars[o];delete S.stars[o]}['p','o'].forEach(x=>{if(S.seen[o+x]){S.seen[n+x]=1;delete S.seen[o+x]}});if(S.bm&&S.bm[o]){S.bm[n]=S.bm[o];delete S.bm[o]}}save()}
-function fresh(){return{v:1,gold:1500,uid:3,heroes:{},inv:[{u:1,id:1},{u:2,id:9}],stars:{}}}
+function fresh(){return{v:1,gold:1500,uid:3,heroes:{},inv:[{u:1,id:1100},{u:2,id:1102}],stars:{},it2:1}}
 function migrate(){HEROES.forEach(h=>{const st=S.heroes[h.id]=S.heroes[h.id]||{lv:1,exp:0,eq:[null,null]};if(h.start)st.own=1;if(st.dup==null)st.dup=0;if(st.ev==null)st.ev=0});
  if(!Array.isArray(S.team)||S.team.length!==4||S.team.some(id=>!HERO[id]||!owned(HERO[id])))S.team=['aurea','nerea','brace','silvana']}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){S=null}if(!S||S.v!==1)S=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
-load();if(!S.seen)S.seen={};migrate();mig7();
+load();if(!S.seen)S.seen={};migrate();mig7();migItems();
 const equippedBy=u=>HEROES.find(h=>S.heroes[h.id]&&S.heroes[h.id].eq.includes(u))||null;
 const invItem=u=>{const x=S.inv.find(i=>i.u===u);if(!x)return null;const b=ITEM[x.id],m=ISTAR[x.s||0];return{...b,atk:Math.round(b.atk*m),hp:Math.round(b.hp*m),s:x.s||0,u}};
 function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)],m=EVM[hev(h)]*VER[hver(h)].b;let atk=Math.round(c.atk[st.lv-1]*m),hp=Math.round(c.hp[st.lv-1]*m),ea=0,eh=0;
@@ -463,7 +521,6 @@ function show(v){if(v!=='battle')$('over').classList.remove('on');document.query
  if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();appEl().scrollTop=0}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
-/* gli oggetti di grado 4 e 5 arrivano in Bottega dopo i capitoli 5 e 8 (vedi balance.js) */
 const unlocked=i=>i===0||(STAGES[i].world?STAGES[i].wi===0:false)||(S.stars[STAGES[i-1].id]||0)>0;
 let selStage=0,selCh=1;
 function renderMap(){

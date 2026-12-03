@@ -49,8 +49,8 @@ function wishPool(ch){ch=ch||1;const own=HEROES.filter(owned),c=ensureC(),pick=a
  const tries=[[2+ch*.6,()=>{const v=typeof v1Pick==='function'&&v1Pick();return v&&{card:v,tag:'Rarissima',r:9}}],
   [6+ch,()=>({card:CARD['c:'+pick(own).id],tag:'Rarissima',r:8})],
   [16,()=>({card:CARD['x:'+pick(own).id],tag:'Rara',r:7})],
-  [14,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===gHi)).id],tag:'Rarissima',r:8})],
-  [20,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===gLo)).id],tag:'Rara',r:6})],
+  [14,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.w===Math.min(11,ch)&&i.rare)).id],tag:'Rarissima',r:8})],
+  [20,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.w===Math.min(11,ch+1)&&!i.rare)).id],tag:'Rara',r:6})],
   [16,()=>{const m=pick([1,1.5,2.4]),v=dv(m);return{k:'dia',v,t:v+' Diamanti',ic:'dia',tag:m>2?'Rarissima':'Rara',r:m>2?8:6}}],
   [12,()=>{const v=5+ch;return{k:'whg',v,t:v+' Clessidre Scelta',ic:'whg',tag:'Rara',r:6}}],
   [10,()=>({k:'gold',v:gd,t:gd.toLocaleString('it-IT')+' Oro',ic:'gold',tag:'Rara',r:6})]];

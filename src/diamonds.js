@@ -29,14 +29,14 @@ function defeat(){if(revived||dia()<DIA_COST.revive){finish(0);return}
  $('revive').onclick=()=>{if(!spendDia(DIA_COST.revive))return;revived=true;$('over').classList.remove('on');team.hp=Math.round(team.max*.5);TEAM.forEach(o=>burst(o.pos[0],o.pos[1]-50,'#8dffb0',16,4));float(150,340,'Rianimati!','#8dffb0',1);busy=false}}
 /* forzieri */
 function rollGrade(w){let r=Math.random()*w.reduce((a,x)=>a+x[1],0);for(const[g,p]of w){if((r-=p)<0)return g}return w[0][0]}
-function giveItem(g){const top=maxCh(),pool=ITEMS.filter(i=>i.g===g);const it=pool[Math.random()*pool.length|0];S.inv.push({u:S.uid++,id:it.id});save();return it}
+function giveItem(g){const top=maxCh(),all=ITEMS.filter(i=>i.g===g),near=all.filter(i=>i.w<=Math.max(2,top+1)),pool=near.length?near:all;const it=pool[Math.random()*pool.length|0];S.inv.push({u:S.uid++,id:it.id});save();return it}
 async function openChest(kind){const d=dshop();let g;
  if(kind==='silver'){if(d.silver){if(S.gold<SILVER_GOLD)return;S.gold-=SILVER_GOLD}d.silver++;const top=Math.min(3,1+Math.floor(maxCh()/3));g=rollGrade([[Math.max(1,top-1),70],[top,30]])}
  else{if(!spendDia(DIA_COST.obsidian))return;d.pity++;g=d.pity>=OBS_PITY?rollGrade([[4,85],[5,15]]):rollGrade([[3,70],[4,25],[5,5]]);if(g>=4)d.pity=0}
  const it=giveItem(g);setGold();save();await evoAnim(itemTile(it.id,{big:1}),it.n,GQ[g].n+' · nel tuo inventario');renderShop()}
 /* offerte del giorno: 3 posti che cambiano a mezzanotte, ognuno si compra una volta */
 function rngDay(seed){let s=seed%2147483647;return()=>(s=s*16807%2147483647)/2147483647}
-function dayOffers(){const r=rngDay(dayKey()),own=HEROES.filter(owned),g5=ITEMS.filter(i=>i.g===5),g4=ITEMS.filter(i=>i.g===4);
+function dayOffers(){const r=rngDay(dayKey()),own=HEROES.filter(owned),top=Math.max(2,maxCh()+1),opn=l=>{const n=l.filter(i=>i.w<=top);return n.length?n:l},g5=opn(ITEMS.filter(i=>i.g===5&&i.rare)),g4=opn(ITEMS.filter(i=>i.g===4&&i.rare));
  const big=r()<.35&&maxCh()>=6?g5[r()*g5.length|0]:g4[r()*g4.length|0],h=own[r()*own.length|0],rest=g4.filter(i=>i.id!==big.id),g4b=rest[r()*rest.length|0];
  return[{id:'o1',t:'item',item:big.id,cost:DIA_COST.offer[big.g]},{id:'o2',t:'copies',hero:h.id,n:3,cost:DIA_COST.copies},{id:'o3',t:'item',item:g4b.id,cost:DIA_COST.offer[4]}]}
 function buyOffer(o){const d=dshop();if(d.bought[o.id]||!spendDia(o.cost))return;d.bought[o.id]=1;

@@ -64,8 +64,6 @@ function goldRef(){const i=MAIN.findIndex(s=>!S.stars[s.id]);return(MAIN[i<0?MAI
 EVC.splice(0,6,2,3,5,8,12,16);EVG.splice(0,6,1500,4000,9000,16000,25000,40000);
 /* buste: carte personaggio un po' più frequenti */
 SLOT4[5]=4;SLOT5[5]=14;SLOT5[2]=56.6;
-/* la Bottega vende gradi 4 e 5 dopo i capitoli 5 e 8 */
-SHOP_BY_CH[6]=[90,91,92,93,94,95,114,124];SHOP_BY_CH[9]=[96,97,98,99,100,101,115,125];
 /* reclute: bastano 10 stelle nei livelli 1-5 del loro capitolo (8 per Bramante) */
 HEROES.forEach(h=>{if(h.need)h.need=Math.min(h.need,10)});
 rebalance();

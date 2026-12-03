@@ -871,6 +871,8 @@ body.full nav{background:linear-gradient(#120b2200,#120b22cc 40%)!important;bord
 .dbox b{color:#ffd36b;font-family:Cinzel,serif}.dbox p{margin:6px 0 4px;color:#fff;font-size:16px;line-height:1.35;min-height:44px}.dbox .nx{font-size:12px;opacity:.7}
 .wsub{margin:-6px 0 0;font-size:12px;color:#ffd36b;opacity:.85}
 .dsc{color:#ffd36b}.dsc.got{color:#7dff9a}
+.iset{display:block;font-size:11px;color:#ffd36b;margin-top:2px}
+.gak.set i{background:#3a2a10;color:#ffd36b}
 </style>
 </head>
 <body>
@@ -1004,7 +1006,60 @@ const KEYS={1:1,2:51,3:101,4:201,5:301,6:401},EVO_COST={1:3000,2:8000,3:20000,4:
 [[301,1.45,1.3],[401,2.1,1.6]].forEach(([k,f,fe])=>{const b=CURVES[201];CURVES[k]={atk:b.atk.map(v=>Math.round(v*f)),hp:b.hp.map(v=>Math.round(v*f)),exp:b.exp.map(v=>Math.round(v*fe))}});
 const hr=h=>(S.heroes[h.id]&&S.heroes[h.id].r)||h.r,hkey=h=>KEYS[hr(h)];
 /* oggetti: valori originali di item.json (grado, classe, ATK, HP, prezzo); nomi riscritti */
-const ITEMS=[
+/* ---- equipaggiamento per mondo ----
+   Ogni mondo ha due set completi con la stessa struttura (22 oggetti, 242 in tutto):
+   set base (negozio e tappe) e set raro (boss, forzieri, offerte), ciascuno con
+   4 armi (una per classe: Guerriero, Mago, Arciere, Ladro) + elmo, armatura, guanti, scudo, collana, anello, stivali.
+   Statistiche e grado crescono mondo dopo mondo; il set raro vale circa il 30% in più del base.
+   Indossare più pezzi dello stesso mondo sullo stesso eroe dà il bonus di set (3 / 5 / 8 pezzi). */
+const GSET_SLOTS=['w1','w2','w3','w4','helm','armor','gloves','shield','necklace','ring','boots'];
+const GWORLD={
+ 1:{b:'del Viandante',r:'della Lucciola',wk:['blade','staff','bow','dagger'],
+  bn:['Spada','Bastone di salice','Arco di frassino','Pugnale','Cappuccio','Giubba','Guanti','Scudo di quercia','Ciondolo di ghianda','Anello di giunco','Stivali'],
+  rn:['Lama','Lanterna','Arco','Pungiglione','Corona di foglie','Corazza','Guanti','Scudo','Collana','Anello','Calzari'],rk:['blade','orb','bow','dagger']},
+ 2:{b:'del Fabbro',r:'di Brace',wk:['mace','book','bow','dagger'],
+  bn:['Martello','Tomo','Balestra','Coltello','Elmo','Corazza','Guanti','Scudo','Collana','Anello','Stivali'],
+  rn:['Lama','Sfera','Arco','Daga','Elmo','Corazza','Manopole','Scudo','Pendente','Anello','Stivali'],rk:['blade','orb','bow','dagger']},
+ 3:{b:'del Vento',r:'della Tempesta',wk:['blade','staff','bow','star'],
+  bn:['Spada','Bastone','Arco','Stella','Cappello','Tunica','Guanti','Scudo','Amuleto','Anello','Sandali'],
+  rn:['Spadone','Scettro','Arco','Pugnale','Elmo','Corazza','Guanti','Egida','Amuleto','Anello','Calzari'],rk:['blade','staff','bow','dagger']},
+ 4:{b:'del Legionario',r:"dell'Imperatore",wk:['blade','book','bow','dagger'],
+  bn:['Gladio','Codice','Arco','Pugio','Galea','Lorica','Bracciali','Scutum','Torque','Anello','Caligae'],
+  rn:['Spatha','Scettro','Arco','Pugnale','Elmo','Corazza','Bracciali','Scudo','Medaglione','Sigillo','Calzari'],rk:['blade','staff','bow','dagger']},
+ 5:{b:'delle Sabbie',r:'del Faraone',wk:['blade','staff','bow','dagger'],
+  bn:['Khopesh','Bastone','Arco','Pugnale','Nemes','Corazza','Guanti','Scudo','Collare','Anello','Sandali'],
+  rn:['Khopesh','Scettro ankh','Arco','Pugnale','Corona','Corazza','Bracciali','Scudo','Pettorale','Anello','Sandali'],rk:['blade','staff','bow','dagger']},
+ 6:{b:"dell'Oplita",r:"dell'Olimpo",wk:['blade','orb','bow','dagger'],
+  bn:['Xiphos','Sfera','Arco','Pugnale','Elmo','Corazza','Guanti','Aspis','Collana','Anello','Sandali'],
+  rn:['Spada','Folgore','Arco','Pugnale','Elmo','Corazza','Bracciali','Egida','Collana','Anello','Calzari alati'],rk:['blade','staff','bow','dagger']},
+ 7:{b:'del Ronin',r:'dello Shogun',wk:['blade','book','bow','dagger'],
+  bn:['Katana','Rotolo','Yumi','Kunai','Kabuto','Corazza','Guanti','Scudo','Rosario','Anello','Sandali'],
+  rn:['Nodachi','Ventaglio','Arco','Wakizashi','Kabuto','Corazza','Guanti','Scudo','Talismano','Anello','Stivali'],rk:['blade','orb','bow','dagger']},
+ 8:{b:'di Hoshizora',r:'della Sakura',wk:['blade','staff','bow','star'],
+  bn:['Spada','Bacchetta','Arco','Stella','Cerchietto','Divisa','Guanti','Scudo','Ciondolo','Anello','Stivali'],
+  rn:['Katana','Scettro','Arco','Shuriken','Diadema','Abito','Guanti','Scudo','Ciondolo','Anello','Stivali'],rk:['blade','staff','bow','star']},
+ 9:{b:'del Vigilante',r:'del Campione',wk:['mace','orb','bow','dagger'],
+  bn:['Mazza','Sfera','Arco','Lama','Maschera','Tuta','Guanti','Scudo','Medaglione','Anello','Stivali'],
+  rn:['Martello','Sfera','Arco','Lama','Elmo','Armatura','Guanti','Scudo','Emblema','Anello','Stivali'],rk:['mace','orb','bow','dagger']},
+ 10:{b:'di Strada',r:'del Netrunner',wk:['blade','orb','bow','dagger'],
+  bn:['Katana','Drone','Arco a impulsi','Lama','Visore','Giacca','Guanti','Scudo','Collana','Anello','Stivali'],
+  rn:['Spada al neon','Sfera','Arco','Lama','Casco','Armatura','Guanti','Scudo','Chip','Anello','Stivali'],rk:['blade','orb','bow','dagger']},
+ 11:{b:'del Cadetto',r:'di Aurora',wk:['blade','orb','bow','dagger'],
+  bn:['Spada','Sfera','Arco','Lama','Casco','Tuta','Guanti','Scudo','Collana','Anello','Stivali'],
+  rn:['Spada al plasma','Sfera quantica','Arco','Lama monofilo','Casco','Armatura','Guanti','Scudo','Nucleo','Anello','Stivali'],rk:['blade','orb','bow','dagger']}};
+/* grado (1 Comune … 5 Leggendario) del set base e raro per mondo */
+const GGRADE={1:[1,2],2:[1,2],3:[2,3],4:[2,3],5:[3,4],6:[3,4],7:[3,4],8:[4,5],9:[4,5],10:[4,5],11:[4,5]};
+const gAtk=w=>4+76*Math.pow((w-1)/10,1.3),gHp=w=>200+2300*Math.pow((w-1)/10,1.3);
+const GHPF={helm:1,armor:1.1,gloves:.5,shield:.95,necklace:.8,ring:.6,boots:.75};
+const itemId=(w,r,i)=>1000+w*100+(r?50:0)+i;
+const ITEMS=[];
+Object.entries(GWORLD).forEach(([w,d])=>{w=+w;[0,1].forEach(r=>{const g=GGRADE[w][r],m=r?1.3:1;
+ GSET_SLOTS.forEach((sl,i)=>{const wp=i<4,k=wp?(r?d.rk:d.wk)[i]:sl,atk=wp?Math.round(gAtk(w)*m):sl==='gloves'?Math.round(gAtk(w)*m*.15):0,hp=wp?0:Math.round(gHp(w)*m*GHPF[sl]/10)*10;
+  ITEMS.push({id:itemId(w,r,i),g,cls:wp?i+1:0,atk,hp,price:Math.max(300,Math.round(150*Math.pow(Math.max(atk,hp/45),1.25)/100)*100)*(r?3:1),n:(r?d.rn:d.bn)[i]+' '+(r?d.r:d.b),k,w,rare:r})})})});
+const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+/* vecchi oggetti (prima dei set per mondo): servono solo a convertire gli zaini dei salvataggi esistenti */
+const OLD_ITEMS=[
+
  [1,1,1,2,0,500,'Spada di legno','blade'],[2,1,1,3,0,1000,'Spada corta','blade'],[3,1,1,5,0,1500,'Spada lunga','blade'],[4,2,1,10,0,2000,'Spadone','blade'],
  [5,1,2,2,0,500,"Tomo dell'apprendista",'book'],[6,1,2,3,0,1000,'Bastone di legno','staff'],[7,1,2,5,0,1500,'Sfera di vetro','orb'],[8,2,2,10,0,2000,'Sfera di cristallo','orb'],
  [9,1,3,2,0,500,'Arco di legno','bow'],[10,1,3,3,0,1000,'Arco corto','bow'],[11,1,3,5,0,1500,'Arco lungo','bow'],[12,2,3,10,0,2000,'Balestra','bow'],
@@ -1027,14 +1082,15 @@ const ITEMS=[
  [100,5,0,0,2500,40000,'Nucleo di scudo','necklace'],[101,5,0,0,2900,40000,'Casco orbitale','helm'],
  [110,1,0,0,200,800,'Giubba imbottita','armor'],[111,1,0,0,320,1600,'Cotta di maglia','armor'],[112,2,0,0,480,4000,'Corazza di bronzo','armor'],[113,3,0,0,760,10000,'Armatura incantata','armor'],[114,4,0,0,1600,22000,'Lorica della legione','armor'],[115,5,0,0,2700,40000,'Esoscheletro','armor'],
  [120,1,0,0,120,600,'Sandali di cuoio','boots'],[121,1,0,0,200,1400,'Stivali da viaggio','boots'],[122,2,0,0,380,3500,'Stivali rinforzati','boots'],[123,3,0,0,620,10000,'Stivali di vento','boots'],[124,4,0,0,1300,22000,'Calzari alati','boots'],[125,5,0,0,2300,40000,'Stivali gravitazionali','boots']
-].map(([id,g,cls,atk,hp,price,n,k])=>({id,g,cls,atk,hp,price,n,k}));
-const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-/* oggetti con illustrazione (le altre arriveranno a blocchi) */
-const ITEM_ART=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,25,26,29,31,33,34,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,57,58,59,60,61,62,63,64,80,81,82,83,84,85,90,91,92,93,94,95,96,97,98,99,100,101,110,111,112,113,114,115,120,121,122,123,124,125]);
-const SHOP_BY_CH={1:[1,2,3,5,6,7,9,10,11,13,14,15,17,18,33,34,37,38,39,40,41,42,110,111,120,121],2:[4,8,12,16,20,19,35,58,45,46,47,48,112,122],3:[49,50,51,52,57,59,60,61,62,63,64,113,123],4:[80,81,82,83,84,85]};
-/* gli oggetti di grado 4 e 5 non si comprano con l'oro: arrivano da forziere d'ossidiana e offerte in diamanti */
+].map(([id,g,cls,atk,hp,price,n,k])=>({id,g,cls,atk,hp,n,k}));
+/* illustrazioni disponibili (le altre usano l'icona del tipo finché non arrivano) */
+const ITEM_ART_IDS=[1100, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1152, 1158, 1160, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1210, 1250, 1251, 1255, 1257, 1259, 1300, 1301, 1302, 1303, 1310, 1350, 1351, 1352, 1353, 1354, 1356, 1358, 1400, 1402, 1403, 1405, 1452, 1455, 1553, 1558, 1601, 1604, 1651, 1660, 1700, 1955, 2050, 2051, 2052, 2053, 2154, 2155, 2158, 2160];
+const ITEM_ART=new Set(typeof ITEM_ART_IDS!=='undefined'?ITEM_ART_IDS:[]);
+const worldOpen=w=>w===1||(S.stars[(w-1)+'-7']||0)>0;
+/* il set raro di ogni mondo non si compra con l'oro: arriva dai boss, dai forzieri e dalle offerte in diamanti */
 const chDone=n=>(S.stars[n+'-7']||0)>0;
-const shopList=()=>Object.entries(SHOP_BY_CH).flatMap(([c,l])=>+c===1||chDone(+c-1)?l:[]);
+/* negozio: il set base dei mondi aperti, dal più recente */
+const shopList=()=>ITEMS.filter(i=>!i.rare&&worldOpen(i.w)).sort((a,b)=>b.w-a.w||a.id-b.id).map(i=>i.id);
 const ICON_P={blade:'<path d="M28 6l6 2-14 22-5-3z" fill="#e9f1ff"/><path d="M11 25l8 5-2 3-8-5z" fill="#ffcf3a"/><path d="M10 31l3 2-4 6-3-2z" fill="#8a3a12"/>',
  staff:'<path d="M12 38L30 10" stroke="#a0662a" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="9" r="6" fill="#7de3ff"/><circle cx="29" cy="7" r="2" fill="#fff"/>',
  orb:'<circle cx="22" cy="20" r="11" fill="#b06aff"/><circle cx="18" cy="16" r="4" fill="#fff8"/><path d="M13 32h18l-3 6H16z" fill="#ffcf3a"/>',
@@ -1360,13 +1416,17 @@ const joinStage=h=>h.ch+'-7',chStars=ch=>[1,2,3,4,5,6].reduce((a,i)=>a+(S.stars[
 const KEY='valle-lucciole-v1';
 let S;
 /* vecchi salvataggi: il boss era la tappa 6, ora è la 7 */
+/* zaini dei vecchi salvataggi: ogni oggetto diventa il pezzo dei nuovi set più simile (stesso slot e classe, valore più vicino) */
+function migItems(){if(S.it2)return;const pos=it=>['blade','staff','orb','bow','dagger','star','mace','book'].includes(it.k)?Math.max(1,it.cls)-1:GSET_SLOTS.indexOf(it.k);
+ (S.inv||[]).forEach(x=>{if(ITEM[x.id])return;const o=OLD_ITEMS.find(q=>q.id===x.id);if(!o){x.id=ITEMS[0].id;return}const p=pos(o),v=Math.max(1,o.atk||o.hp/12);
+  let best=null,bd=1e9;ITEMS.forEach(n=>{if(GSET_SLOTS.indexOf(n.k)!==p&&!(p<4&&n.cls===p+1))return;const d=Math.abs(Math.log(Math.max(1,n.k==='gloves'?n.hp/12:n.atk||n.hp/12)/v));if(d<bd){bd=d;best=n}});x.id=(best||ITEMS[0]).id});S.it2=1;save()}
 function mig7(){if(S.st7)return;S.st7=1;for(let c=1;c<=11;c++){const o=c+'-6',n=c+'-7';if(S.stars[o]!=null){S.stars[n]=S.stars[o];delete S.stars[o]}['p','o'].forEach(x=>{if(S.seen[o+x]){S.seen[n+x]=1;delete S.seen[o+x]}});if(S.bm&&S.bm[o]){S.bm[n]=S.bm[o];delete S.bm[o]}}save()}
-function fresh(){return{v:1,gold:1500,uid:3,heroes:{},inv:[{u:1,id:1},{u:2,id:9}],stars:{}}}
+function fresh(){return{v:1,gold:1500,uid:3,heroes:{},inv:[{u:1,id:1100},{u:2,id:1102}],stars:{},it2:1}}
 function migrate(){HEROES.forEach(h=>{const st=S.heroes[h.id]=S.heroes[h.id]||{lv:1,exp:0,eq:[null,null]};if(h.start)st.own=1;if(st.dup==null)st.dup=0;if(st.ev==null)st.ev=0});
  if(!Array.isArray(S.team)||S.team.length!==4||S.team.some(id=>!HERO[id]||!owned(HERO[id])))S.team=['aurea','nerea','brace','silvana']}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){S=null}if(!S||S.v!==1)S=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
-load();if(!S.seen)S.seen={};migrate();mig7();
+load();if(!S.seen)S.seen={};migrate();mig7();migItems();
 const equippedBy=u=>HEROES.find(h=>S.heroes[h.id]&&S.heroes[h.id].eq.includes(u))||null;
 const invItem=u=>{const x=S.inv.find(i=>i.u===u);if(!x)return null;const b=ITEM[x.id],m=ISTAR[x.s||0];return{...b,atk:Math.round(b.atk*m),hp:Math.round(b.hp*m),s:x.s||0,u}};
 function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)],m=EVM[hev(h)]*VER[hver(h)].b;let atk=Math.round(c.atk[st.lv-1]*m),hp=Math.round(c.hp[st.lv-1]*m),ea=0,eh=0;
@@ -1382,7 +1442,6 @@ function show(v){if(v!=='battle')$('over').classList.remove('on');document.query
  if(v==='map'){pickCurrent();renderMap();closeSheet()}if(v==='team')renderTeam();if(v==='squad'){$('ttl').textContent='Squadra';renderSquad()}if(v==='shop')renderShop();setGold();appEl().scrollTop=0}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 /* mappa */
-/* gli oggetti di grado 4 e 5 arrivano in Bottega dopo i capitoli 5 e 8 (vedi balance.js) */
 const unlocked=i=>i===0||(STAGES[i].world?STAGES[i].wi===0:false)||(S.stars[STAGES[i-1].id]||0)>0;
 let selStage=0,selCh=1;
 function renderMap(){
@@ -1596,8 +1655,8 @@ const ACAT=[['hero','Eroine'],['spec','Speciali'],['best','Bestiario'],['item','
 const hasCard=x=>(ensureC().cards[x.id]||0)>0||(x.t==='item'&&itemCopies(x.item)>0);
 function renderAlbumTabs(){const c=ensureC();return`<div class="tabs atabs">${ACAT.map(([k,n])=>{const all=CARDS.filter(x=>x.cat===k),own=all.filter(hasCard).length;return`<button type="button" data-a="${k}" aria-pressed="${albCat===k}">${n} <small>${k==='hero'?'':own+'/'+all.length}</small></button>`}).join('')}</div>`}
 function renderAlbumCards(cat){const c=ensureC(),list=CARDS.filter(x=>x.cat===cat);
- const groups=cat==='best'?Object.keys(CHAPTERS).map(Number).map(ch=>[CHAPTERS[ch].n,list.filter(x=>x.ch===ch)]):cat==='item'?[[1,'Grado 1'],[2,'Grado 2'],[3,'Grado 3'],[4,'Grado 4'],[5,'Grado 5']].map(([g,n])=>[n,list.filter(x=>ITEM[x.item].g===g)]):[[cat==='v1'?'✦ Variante 1 · solo eventi rari':'Carte speciali',list]];
- return groups.filter(g=>g[1].length).map(([n,l],gi)=>`<div class="alb"><h3><i style="background:${cat==='item'?GQ[gi+1].c:'#e8b85a'}"></i>${esc(cat==='item'?GQ[gi+1].n:n)}<span>${l.filter(hasCard).length} / ${l.length}</span></h3>${cat==='item'?itemAlbum(l):`<div class="albgrid cgrid">${l.map(x=>hasCard(x)?`<button type="button" class="cfig" data-c="${x.id}">${cardFace(x,{small:1,count:1})}</button>`:`<div class="cfig miss"><div class="cc sm miss"><span class="ci-img">?</span><span class="cr">${RAR[x.r].s}</span></div></div>`).join('')}</div>`}</div>`).join('')}
+ const groups=cat==='best'?Object.keys(CHAPTERS).map(Number).map(ch=>[CHAPTERS[ch].n,list.filter(x=>x.ch===ch)]):cat==='item'?Object.keys(GWORLD).map(Number).map(w=>[`${w} · ${chInfo(w).n}`,list.filter(x=>ITEM[x.item].w===w)]):[[cat==='v1'?'✦ Variante 1 · solo eventi rari':'Carte speciali',list]];
+ return groups.filter(g=>g[1].length).map(([n,l],gi)=>`<div class="alb"><h3><i style="background:#e8b85a"></i>${esc(n)}<span>${l.filter(hasCard).length} / ${l.length}</span></h3>${cat==='item'?itemAlbum(l):`<div class="albgrid cgrid">${l.map(x=>hasCard(x)?`<button type="button" class="cfig" data-c="${x.id}">${cardFace(x,{small:1,count:1})}</button>`:`<div class="cfig miss"><div class="cc sm miss"><span class="ci-img">?</span><span class="cr">${RAR[x.r].s}</span></div></div>`).join('')}</div>`}</div>`).join('')}
 function openCard(id){const x=CARD[id],c=ensureC();if(x.t==='hero'&&owned(HERO[x.hero]))return openHeroCard(x.hero,id[0]);if(x.t==='item')return openItemCard(id);
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${cardFace(x)}</div><h2 style="margin:10px 0 0">${esc(x.n)}</h2><p class="note">${RAR[x.r].s} ${RAR[x.r].n} · possedute: ${c.cards[id]||0}${x.t==='item'?` · ${CLS[ITEM[x.item].cls]} · ${ITEM[x.item].atk?'ATK +'+ITEM[x.item].atk:'HP +'+ITEM[x.item].hp}`:''}</p><p class="note">Si trova in: ${x.pack.map(p=>PACKS.find(q=>q.id===p).n).join(', ')} · scambio ◈ ${PTS_COST[x.r]}</p>`;
  $('modal').classList.add('on','big');$('cls').onclick=closeModal;
@@ -1719,14 +1778,14 @@ function defeat(){if(revived||dia()<DIA_COST.revive){finish(0);return}
  $('revive').onclick=()=>{if(!spendDia(DIA_COST.revive))return;revived=true;$('over').classList.remove('on');team.hp=Math.round(team.max*.5);TEAM.forEach(o=>burst(o.pos[0],o.pos[1]-50,'#8dffb0',16,4));float(150,340,'Rianimati!','#8dffb0',1);busy=false}}
 /* forzieri */
 function rollGrade(w){let r=Math.random()*w.reduce((a,x)=>a+x[1],0);for(const[g,p]of w){if((r-=p)<0)return g}return w[0][0]}
-function giveItem(g){const top=maxCh(),pool=ITEMS.filter(i=>i.g===g);const it=pool[Math.random()*pool.length|0];S.inv.push({u:S.uid++,id:it.id});save();return it}
+function giveItem(g){const top=maxCh(),all=ITEMS.filter(i=>i.g===g),near=all.filter(i=>i.w<=Math.max(2,top+1)),pool=near.length?near:all;const it=pool[Math.random()*pool.length|0];S.inv.push({u:S.uid++,id:it.id});save();return it}
 async function openChest(kind){const d=dshop();let g;
  if(kind==='silver'){if(d.silver){if(S.gold<SILVER_GOLD)return;S.gold-=SILVER_GOLD}d.silver++;const top=Math.min(3,1+Math.floor(maxCh()/3));g=rollGrade([[Math.max(1,top-1),70],[top,30]])}
  else{if(!spendDia(DIA_COST.obsidian))return;d.pity++;g=d.pity>=OBS_PITY?rollGrade([[4,85],[5,15]]):rollGrade([[3,70],[4,25],[5,5]]);if(g>=4)d.pity=0}
  const it=giveItem(g);setGold();save();await evoAnim(itemTile(it.id,{big:1}),it.n,GQ[g].n+' · nel tuo inventario');renderShop()}
 /* offerte del giorno: 3 posti che cambiano a mezzanotte, ognuno si compra una volta */
 function rngDay(seed){let s=seed%2147483647;return()=>(s=s*16807%2147483647)/2147483647}
-function dayOffers(){const r=rngDay(dayKey()),own=HEROES.filter(owned),g5=ITEMS.filter(i=>i.g===5),g4=ITEMS.filter(i=>i.g===4);
+function dayOffers(){const r=rngDay(dayKey()),own=HEROES.filter(owned),top=Math.max(2,maxCh()+1),opn=l=>{const n=l.filter(i=>i.w<=top);return n.length?n:l},g5=opn(ITEMS.filter(i=>i.g===5&&i.rare)),g4=opn(ITEMS.filter(i=>i.g===4&&i.rare));
  const big=r()<.35&&maxCh()>=6?g5[r()*g5.length|0]:g4[r()*g4.length|0],h=own[r()*own.length|0],rest=g4.filter(i=>i.id!==big.id),g4b=rest[r()*rest.length|0];
  return[{id:'o1',t:'item',item:big.id,cost:DIA_COST.offer[big.g]},{id:'o2',t:'copies',hero:h.id,n:3,cost:DIA_COST.copies},{id:'o3',t:'item',item:g4b.id,cost:DIA_COST.offer[4]}]}
 function buyOffer(o){const d=dshop();if(d.bought[o.id]||!spendDia(o.cost))return;d.bought[o.id]=1;
@@ -1810,27 +1869,40 @@ function itemSec(it){const g=it.g,k=it.k,o={crit:0,def:0,cure:0,dodge:0,rapid:0}
  else if(k==='helm')o.def=g;else if(k==='armor'||k==='shield')o.def=2*g;else if(k==='gloves')o.crit=2*g;else if(k==='necklace')o.cure=6*g;else if(k==='ring')o.crit=g;
  else if(k==='boots'){o.dodge=2*g;o.rapid=g>=5?2:g>=3?1:0}
  const m=1+.25*(it.s||0);['crit','def','cure','dodge'].forEach(q=>o[q]=Math.round(o[q]*m));return o}
-const ABIL={
- 57:{n:'Sete demoniaca',t:'p',fx:'vamp',v:.04,d:'la squadra recupera il 4% dei danni inflitti dal portatore'},
- 59:{n:'Spine infernali',t:'p',fx:'thorns',v:.2,d:"ogni attacco nemico rimbalza il 20% dell'ATK del portatore su chi attacca"},
- 90:{n:'Pioggia di frecce',t:'a',fx:'volley',cd:4,v:1.5,d:"colpisce tutti i nemici con il 150% dell'ATK del portatore"},
- 91:{n:'Sentenza del faraone',t:'p',fx:'execute',v:.5,d:'+50% di danni ai nemici sotto il 30% di vita'},
- 92:{n:'Profezia',t:'a',fx:'slow',cd:4,d:'tutti i nemici aspettano 1 turno in più prima di attaccare'},
- 93:{n:'Taglio netto',t:'p',fx:'pierce',d:'gli attacchi del portatore ignorano la difesa nemica'},
- 94:{n:'Rinascita dello scarabeo',t:'p',fx:'revive',v:.25,d:'una volta per battaglia, invece di cadere la squadra torna al 25% di vita'},
- 95:{n:'Falange',t:'p',fx:'guard',v:.1,d:'la squadra subisce il 10% di danni in meno'},
- 96:{n:'Colpo al plasma',t:'a',fx:'nova',cd:3,v:3,d:"infligge al bersaglio il 300% dell'ATK del portatore"},
- 97:{n:'Taglio molecolare',t:'p',fx:'deadly',v:2.2,d:'i colpi critici del portatore fanno ×2,2 invece di ×1,5'},
- 98:{n:'Riparazione quantica',t:'a',fx:'heal',cd:4,v:.15,d:'cura il 15% della vita della squadra'},
- 99:{n:'Assorbimento',t:'p',fx:'vamp',v:.08,d:"la squadra recupera l'8% dei danni inflitti dal portatore"},
- 100:{n:'Barriera',t:'a',fx:'ward',cd:4,v:2,d:'dimezza i 2 attacchi nemici successivi'},
- 101:{n:'Contraccolpo orbitale',t:'p',fx:'thorns',v:.4,d:"ogni attacco nemico rimbalza il 40% dell'ATK del portatore su chi attacca"},
- 114:{n:'Disciplina della legione',t:'p',fx:'regen',v:.03,d:'la squadra recupera il 3% della vita a fine turno'},
- 115:{n:'Corazza adattiva',t:'p',fx:'guard',v:.15,d:'la squadra subisce il 15% di danni in meno'},
- 124:{n:'Scatto alato',t:'a',fx:'haste',cd:5,d:"ricarica all'istante l'abilità del portatore"},
- 125:{n:'Passo nel vuoto',t:'p',fx:'evade',v:.12,d:'+12% di probabilità che la squadra schivi un attacco'}};
+/* abilità: le 4 armi del set raro di ogni mondo condividono un'abilità a tema;
+   il set completo (8 pezzi dello stesso mondo sullo stesso eroe) ne sblocca una seconda */
+const WABIL={
+ 1:{n:'Linfa della valle',t:'p',fx:'regen',v:.015,d:'la squadra recupera l\'1,5% della vita a fine turno'},
+ 2:{n:'Lama di brace',t:'a',fx:'nova',cd:4,v:1.6,d:"infligge al bersaglio il 160% dell'ATK del portatore"},
+ 3:{n:'Raffica',t:'a',fx:'volley',cd:5,v:1,d:"colpisce tutti i nemici con il 100% dell'ATK del portatore"},
+ 4:{n:'Colpo di grazia',t:'p',fx:'execute',v:.35,d:'+35% di danni ai nemici sotto il 30% di vita'},
+ 5:{n:'Maledizione della tomba',t:'a',fx:'slow',cd:5,d:'tutti i nemici aspettano 1 turno in più prima di attaccare'},
+ 6:{n:'Fulmine di Zeus',t:'a',fx:'volley',cd:4,v:1.5,d:"colpisce tutti i nemici con il 150% dell'ATK del portatore"},
+ 7:{n:'Taglio netto',t:'p',fx:'pierce',d:'gli attacchi del portatore ignorano la difesa nemica'},
+ 8:{n:'Pioggia di petali',t:'a',fx:'heal',cd:4,v:.12,d:'cura il 12% della vita della squadra'},
+ 9:{n:'Colpo eroico',t:'a',fx:'nova',cd:3,v:2.6,d:"infligge al bersaglio il 260% dell'ATK del portatore"},
+ 10:{n:'Glitch critico',t:'p',fx:'deadly',v:2.2,d:'i colpi critici del portatore fanno ×2,2 invece di ×1,5'},
+ 11:{n:'Colpo al plasma',t:'a',fx:'nova',cd:3,v:3.2,d:"infligge al bersaglio il 320% dell'ATK del portatore"}};
+const SETAB={
+ 1:{n:'Benedizione delle lucciole',t:'p',fx:'regen',v:.02,d:'la squadra recupera il 2% della vita a fine turno'},
+ 2:{n:'Pelle di brace',t:'p',fx:'thorns',v:.25,d:"ogni attacco nemico rimbalza il 25% dell'ATK del portatore su chi attacca"},
+ 3:{n:'Passo di nuvola',t:'p',fx:'evade',v:.08,d:'+8% di probabilità che la squadra schivi un attacco'},
+ 4:{n:'Disciplina della legione',t:'p',fx:'guard',v:.08,d:'la squadra subisce l\'8% di danni in meno'},
+ 5:{n:'Rinascita dello scarabeo',t:'p',fx:'revive',v:.25,d:'una volta per battaglia, invece di cadere la squadra torna al 25% di vita'},
+ 6:{n:'Falange',t:'p',fx:'guard',v:.1,d:'la squadra subisce il 10% di danni in meno'},
+ 7:{n:'Spirito del ronin',t:'a',fx:'haste',cd:5,d:"ricarica all'istante l'abilità del portatore"},
+ 8:{n:'Barriera di sakura',t:'a',fx:'ward',cd:4,v:2,d:'dimezza i 2 attacchi nemici successivi'},
+ 9:{n:'Cuore del campione',t:'p',fx:'vamp',v:.06,d:'la squadra recupera il 6% dei danni inflitti dal portatore'},
+ 10:{n:'Firewall',t:'p',fx:'guard',v:.13,d:'la squadra subisce il 13% di danni in meno'},
+ 11:{n:'Contraccolpo orbitale',t:'p',fx:'thorns',v:.4,d:"ogni attacco nemico rimbalza il 40% dell'ATK del portatore su chi attacca"}};
+const ABIL={};ITEMS.forEach(it=>{if(it.rare&&it.cls)ABIL[it.id]=WABIL[it.w]});
+/* bonus di set: 3 pezzi Difesa, 5 pezzi Critico, 8 pezzi l'abilità del mondo */
+const SETB=[[3,'def',3,'Difesa +3%'],[5,'crit',6,'Critico +6%'],[8,'ab',0,'abilità del set']];
+const setName=w=>'Set '+GWORLD[w].r.replace(/^(della |del |dello |dell'|di )/,'');
+function setCounts(h){const c={};(S.heroes[h.id].eq||[]).forEach(u=>{const it=u&&invItem(u);if(it&&it.w)c[it.w]=(c[it.w]||0)+1});return c}
 const abTxt=a=>(a.t==='a'?`Attiva, ogni ${a.cd} turni: `:'Passiva: ')+a.d;
-function gearStats(h){const st=S.heroes[h.id],o={crit:0,def:0,cure:0,dodge:0,rapid:0,ab:[]};(st.eq||[]).forEach(u=>{const it=u&&invItem(u);if(!it)return;const q=itemSec(it);for(const k in q)o[k]+=q[k];if(ABIL[it.id])o.ab.push({...ABIL[it.id],id:it.id})});o.crit=Math.min(50,o.crit);return o}
+function gearStats(h){const st=S.heroes[h.id],o={crit:0,def:0,cure:0,dodge:0,rapid:0,ab:[]};(st.eq||[]).forEach(u=>{const it=u&&invItem(u);if(!it)return;const q=itemSec(it);for(const k in q)o[k]+=q[k];if(ABIL[it.id])o.ab.push({...ABIL[it.id],id:it.id})});
+ Object.entries(setCounts(h)).forEach(([w,n])=>SETB.forEach(([k,key,v])=>{if(n<k)return;if(key==='ab')o.ab.push({...SETAB[w],src:setName(w)+' completo'});else o[key]+=v}));o.crit=Math.min(50,o.crit);return o}
 /* difesa, schivata e cure valgono per tutta la squadra (vita condivisa): media dei quattro, con un tetto */
 function teamGear(ids){const n=ids.length||1,o={def:0,dodge:0,cure:0};ids.forEach(id=>{const g=gearStats(HERO[id]);o.def+=g.def;o.dodge+=g.dodge;o.cure+=g.cure});o.def=Math.min(40,Math.round(o.def/n));o.dodge=Math.min(25,Math.round(o.dodge/n));o.cure=Math.round(o.cure/n);return o}
 function gearTeamLines(){const t=teamGear(S.team),out=[];if(t.def)out.push(`Equipaggiamento: danni subiti −${t.def}%`);if(t.dodge)out.push(`Equipaggiamento: ${t.dodge}% di schivare un attacco`);if(t.cure)out.push(`Equipaggiamento: cure +${t.cure}%`);
@@ -1851,7 +1923,8 @@ function better(it,h){const k=slotOf(it);if(k<0||(it.cls&&it.cls!==h.cls))return
 function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];const h=HERO[sqHero],st=S.heroes[h.id],s=stats(h),g=s.g,ti=S.team.indexOf(h.id);
  const abl=[`<div class="gak sk"><i>⚡</i><div><b>${esc(h.sk.n)}</b><span>${esc(h.sk.d)} Ricarica ${Math.max(0,h.sk.cd-g.rapid)} turni${g.rapid?` (−${g.rapid} dagli stivali)`:''}.</span></div></div>`,
   h.ps?`<div class="gak ps"><i>◆</i><div><b>Passiva dell'eroe</b><span>${esc(h.ps.d.replace(/^Passiva[^:]*: /,''))}</span></div></div>`:'',
-  ...g.ab.map(a=>`<div class="gak ${a.t}"><i>${a.t==='a'?'⚡':'◆'}</i><div><b>${esc(a.n)}</b><span>${esc(abTxt(a))} <em>(${esc(ITEM[a.id].n)})</em></span></div></div>`)].join('');
+  ...Object.entries(setCounts(h)).filter(x=>x[1]>=2).map(([w,n])=>`<div class="gak set"><i>▣</i><div><b>${esc(setName(+w))} · ${n} pezzi</b><span>${SETB.map(([c,,,t])=>`${n>=c?'✔':'○'} ${c}: ${c===8?esc(SETAB[w].n):t}`).join(' · ')}</span></div></div>`),
+  ...g.ab.map(a=>`<div class="gak ${a.t}"><i>${a.t==='a'?'⚡':'◆'}</i><div><b>${esc(a.n)}</b><span>${esc(abTxt(a))} <em>(${esc(a.src||ITEM[a.id].n)})</em></span></div></div>`)].join('');
  const top=`<div class="gstage" style="--c:${EL[h.el].c}">
   <div class="ghead"><span class="glv">${st.lv}</span><div><b>${esc(h.name)}</b><small>${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]} · Evo ${hev(h)+1}</small></div><span class="gpos">${ti>=0?TEAM_POS[ti]:'riserva'}</span></div>
   <div class="gmain"><div class="gcol">${[0,1,2,3].map(k=>gslotHTML(h,k)).join('')}</div>
@@ -1890,7 +1963,7 @@ function rosterHTML(){return`<div class="groster">${HEROES.map(x=>{const o=owned
 function openGear(u){const it=invItem(u);if(!it)return;const h=HERO[sqHero],st=S.heroes[h.id],k=slotOf(it),cu=st.eq[k]&&st.eq[k]!==u?invItem(st.eq[k]):null,by=equippedBy(u),q=GQ[it.g],m=it.cls===0||it.cls===h.cls?1:.5,sec=itemSec(it),cs=cu?itemSec(cu):null,ab=ABIL[it.id],cm=cu&&(cu.cls===0||cu.cls===h.cls)?1:.5;
  const row=(lab,v,cv,suf='')=>v||cv?`<div class="ist"><span>${lab}</span><b>${v?'+'+fmt(v)+suf:'—'}${cu?(()=>{const d=Math.round(v-cv);return d?` <em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${fmt(Math.abs(d))}</em>`:''})():''}</b></div>`:'';
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button>
- <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}${it.s?' '+'★'.repeat(it.s):''}</b><span>${q.n} · ${GSLOT[k].n} · ${CLS[it.cls]}</span></div>
+ <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}${it.s?' '+'★'.repeat(it.s):''}</b><span>${q.n} · ${GSLOT[k].n} · ${CLS[it.cls]}</span>${it.w?`<span class="iset">${esc(setName(it.w))} · mondo ${it.w} · ${it.rare?'set raro':'set base'}</span>`:''}</div>
  <div class="idb"><div>${itemTile(it.id,{u,big:1})}</div><div class="ids">
   ${row('Attacco',it.atk*m,cu?cu.atk*cm:0)}${row('Vita',it.hp*m,cu?cu.hp:0)}
   ${Object.keys(SECN).map(s=>row(SECN[s][0],sec[s],cs?cs[s]:0,s==='rapid'?' turni':'%')).join('')}
@@ -1986,8 +2059,6 @@ function goldRef(){const i=MAIN.findIndex(s=>!S.stars[s.id]);return(MAIN[i<0?MAI
 EVC.splice(0,6,2,3,5,8,12,16);EVG.splice(0,6,1500,4000,9000,16000,25000,40000);
 /* buste: carte personaggio un po' più frequenti */
 SLOT4[5]=4;SLOT5[5]=14;SLOT5[2]=56.6;
-/* la Bottega vende gradi 4 e 5 dopo i capitoli 5 e 8 */
-SHOP_BY_CH[6]=[90,91,92,93,94,95,114,124];SHOP_BY_CH[9]=[96,97,98,99,100,101,115,125];
 /* reclute: bastano 10 stelle nei livelli 1-5 del loro capitolo (8 per Bramante) */
 HEROES.forEach(h=>{if(h.need)h.need=Math.min(h.need,10)});
 rebalance();
@@ -2380,8 +2451,8 @@ function wishPool(ch){ch=ch||1;const own=HEROES.filter(owned),c=ensureC(),pick=a
  const tries=[[2+ch*.6,()=>{const v=typeof v1Pick==='function'&&v1Pick();return v&&{card:v,tag:'Rarissima',r:9}}],
   [6+ch,()=>({card:CARD['c:'+pick(own).id],tag:'Rarissima',r:8})],
   [16,()=>({card:CARD['x:'+pick(own).id],tag:'Rara',r:7})],
-  [14,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===gHi)).id],tag:'Rarissima',r:8})],
-  [20,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.g===gLo)).id],tag:'Rara',r:6})],
+  [14,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.w===Math.min(11,ch)&&i.rare)).id],tag:'Rarissima',r:8})],
+  [20,()=>({card:CARD['i:'+pick(ITEMS.filter(i=>i.w===Math.min(11,ch+1)&&!i.rare)).id],tag:'Rara',r:6})],
   [16,()=>{const m=pick([1,1.5,2.4]),v=dv(m);return{k:'dia',v,t:v+' Diamanti',ic:'dia',tag:m>2?'Rarissima':'Rara',r:m>2?8:6}}],
   [12,()=>{const v=5+ch;return{k:'whg',v,t:v+' Clessidre Scelta',ic:'whg',tag:'Rara',r:6}}],
   [10,()=>({k:'gold',v:gd,t:gd.toLocaleString('it-IT')+' Oro',ic:'gold',tag:'Rara',r:6})]];
@@ -2594,7 +2665,7 @@ function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[]
  if(!win){box.innerHTML=`<h2>${retired?'Ritirata':'Sconfitta'}</h2><p class="note">${retired?'La squadra torna alla mappa.':'La squadra è stata sopraffatta. Prova a equipaggiarla meglio o a livellare.'}</p><div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button><button class="btn" type="button" id="again">Riprova</button></div>`}
  else{BS.hp=Math.round(team.hp/team.max*100);const okM=moves<=stage.par,okO=!stage.obj||OBJ[stage.obj[0]].ok(BS,stage.obj[1]),st=1+(okM?1:0)+(okO?1:0),prev=S.stars[stage.id]||0,first=!prev;mission('win');if(first)ensureC().hg+=1;S.stars[stage.id]=Math.max(prev,st);
   const gold=first?stage.gold:Math.round(stage.gold/2);S.gold+=gold;const dr=diaRewards(prev,st);if(rc&&rc.join){addDia(DIA_GAIN.recruit);dr.n+=DIA_GAIN.recruit;dr.why.push('nuova recluta')}const ups=[...new Set(S.team)].map(id=>[HERO[id],gainExp(HERO[id],first?stage.exp:Math.round(stage.exp/2))]).filter(x=>x[1]);
-  if(Math.random()<(stage.boss?1:.6)){const g=stage.ch<=3?Math.min(3,stage.ch+(stage.boss?1:0)):Math.min(5,(stage.ch<=5?3:stage.ch<=8?4:5)+(stage.boss&&stage.ch!==5&&stage.ch!==8?1:0)),pool=ITEMS.filter(i=>i.g===g);drop=pool[Math.random()*pool.length|0];dropNew=!S.inv.some(x=>x.id===drop.id);S.inv.push({u:S.uid++,id:drop.id})}
+  if(Math.random()<(stage.boss?1:.6)){/* oggetti del mondo della tappa: set base, set raro dai boss (12% nelle altre tappe) */const w=Math.min(11,Math.max(1,stage.ch|0)),rr=stage.boss||Math.random()<.12?1:0,pool=ITEMS.filter(i=>i.w===w&&i.rare===rr);drop=pool[Math.random()*pool.length|0];dropNew=!S.inv.some(x=>x.id===drop.id);S.inv.push({u:S.uid++,id:drop.id})}
   if(first||Math.random()<.2){const hid=S.team[Math.random()*S.team.length|0],cc=ensureC().cards;cc['h:'+hid]=(cc['h:'+hid]||0)+1;cp=HERO[hid]}
   save();setGold();const nx=STAGES[stageIdx+1],nextI=nx&&(stage.world?nx.ch===stage.ch:!nx.world)?stageIdx+1:-1;
   bOffs=drop?itemOffers(drop.id):[];
