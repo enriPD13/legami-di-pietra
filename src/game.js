@@ -19,7 +19,7 @@ HEROES.forEach(h=>{h.start=1});
 /* correzione di scala delle chibi in battaglia, perché abbiano tutte un'altezza simile */
 const HSZ={elena:1.1,tomoe:1.04,kaori:1.04,vipra:1.03};
 HEROES.push(
- {id:'bramante',name:'Sir Bramante',el:'light',cls:1,key:1,r:1,chibi:'bramanteChibi',card:'bramanteCard',ch:1,need:8,
+ {id:'bramante',name:'Sir Bramante',el:'fire',cls:1,key:1,r:1,chibi:'bramanteChibi',card:'bramanteCard',ch:1,need:8,
   sk:{id:'guard',n:'Scudo d\'onore',d:'Per i prossimi 2 attacchi nemici la squadra subisce metà danni.',cd:4},
   ps:{id:'def',d:'Passiva: la squadra subisce il 10% di danni in meno.'},
   bio:'Cavaliere errante convinto di essere il più grande eroe della Valle. Carica i mulini a vento, perde, e riparte più fiero di prima.',
@@ -49,7 +49,7 @@ HEROES.push(
   ps:{id:'lowhp',d:'Passiva: sotto il 30% di HP la sua ATK aumenta del 50%.'},
   bio:'Studentessa dell\'Accademia, urla il nome di ogni colpo, si allena sempre e mangia per dieci. Più è nei guai, più diventa forte.',
   q:['Non mi arrendo! È il mio stile di vita!','Aspettate, prima devo urlare il nome della mossa!','Dopo la battaglia: polpette di riso per tutti!']},
- {id:'rancore',name:'Rancore',el:'earth',cls:4,key:201,r:4,chibi:'rancoreChibi',card:'rancoreCard',ch:9,need:12,
+ {id:'rancore',name:'Rancore',el:'light',cls:4,key:201,r:4,chibi:'rancoreChibi',card:'rancoreCard',ch:9,need:12,
   sk:{id:'smoke',n:'Fumogeno e lame',d:'Colpisce tutti i nemici con ATK ×3; la squadra recupera il 10% di HP.',cd:5},
   ps:{id:'regen',d:'Passiva, fattore rigenerante: la squadra recupera il 3% degli HP massimi ogni turno.'},
   bio:'Vigilante notturno, ricco, scontroso e quasi immortale: le ferite si chiudono da sole, il cattivo umore mai. Ha un gadget per tutto.',
@@ -59,13 +59,13 @@ HEROES.push(
   ps:{id:'clean',d:'Passiva: a ogni turno libera una gemma bloccata, ardente o murata.'},
   bio:'Hacker di strada con un serpente digitale tatuato addosso. Ruba alle corporazioni, flirta con chiunque, non si fida di nessuno.',
   q:['Password? Me la dici tu o me la prendo io?','Sistemi violati: tre. Cuori violati: non li conto.','Il firewall era carino. Peccato.']},
- {id:'ix9',name:'IX-9',el:'light',cls:3,key:201,r:4,chibi:'ix9Chibi',card:'ix9Card',ch:11,need:12,
+ {id:'ix9',name:'IX-9',el:'earth',cls:3,key:201,r:4,chibi:'ix9Chibi',card:'ix9Card',ch:11,need:12,
   sk:{id:'barrage',n:'Raffica al plasma',d:'3 raffiche su tutti i nemici da ATK ×2.',cd:5},
   ps:{id:'multi',d:'Passiva: i suoi attacchi colpiscono due volte (il secondo colpo al 40%).'},
   bio:'Androide da combattimento venuto dal futuro, programmata per una missione che non ricorda. Impara l\'umorismo, con scarsi risultati.',
   q:['Bersaglio acquisito.','Analisi: probabilità di vittoria 99,7%. Arrotondo per eccesso.','Tornerò. È una promessa, non una minaccia.']},
  /* ---- Ospiti: eroi fuori dalla storia, si ottengono con una sfida speciale (Battaglia) ---- */
- {id:'grifo',name:'Grifo',el:'earth',cls:1,key:201,r:4,chibi:'grifoChibi',card:'grifoCard',ch:3,need:0,guest:1,join:'ev-grifo',
+ {id:'grifo',name:'Grifo',el:'fire',cls:1,key:201,r:4,chibi:'grifoChibi',card:'grifoCard',ch:3,need:0,guest:1,join:'ev-grifo',
   sk:{id:'volley',n:'Unghiate a raffica',d:'5 tagli da ATK ×1,5 su nemici a caso.',cd:4},
   ps:{id:'multi',d:'Passiva: ogni suo attacco colpisce due volte (il secondo colpo al 40%).'},
   bio:'Uomo-tasso delle montagne, basso, largo e di pessimo umore. Le Pietre Spirituali gli hanno fatto spuntare artigli di cristallo: da allora scava, ringhia e non chiede il permesso a nessuno.',
@@ -77,6 +77,8 @@ Object.assign(HEROES[2],{ps:null,bio:'Arciera della foresta, parla con gli alber
 Object.assign(HEROES[3],{ps:null,bio:'Maga studiosa, curiosa e precisa. Ha sempre una risposta, spesso anche due.',q:['Interessante.','Ho letto qualcosa a riguardo.','Brace, no.']});
 const HERO=Object.fromEntries(HEROES.map(h=>[h.id,h]));
 const owned=h=>!!(S.heroes[h.id]&&S.heroes[h.id].own);
+/* il colore (e quindi le gemme che attivano l'eroe) dipende sempre dalla classe: Guerriero rosso, Mago blu, Arciere verde, Ladro giallo */
+const CLS_EL={1:'fire',2:'water',3:'earth',4:'light'};HEROES.forEach(h=>h.el=CLS_EL[h.cls]);
 const heroByEl=el=>HEROES.find(h=>h.el===el);
 /* evoluzione a duplicati (come nei giochi di carte collezionabili): copie + oro; ogni grado aumenta le statistiche e cambia la cornice */
 const EVN=[1,2,3,4,5,6,7].map(n=>'Evoluzione '+n),EVC=[5,10,20,30,40,50],EVG=[2500,10000,20000,30000,40000,50000],EVM=[1,1.08,1.17,1.27,1.38,1.5,1.65];

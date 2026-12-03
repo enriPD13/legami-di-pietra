@@ -14,9 +14,9 @@ const SUP={
  elena:{n:'Mille Navi',k:'weak',need:5,c:['#ffd36a','#ffffff'],p:'petal',d:'Riempi colpendo 5 volte una debolezza. Pioggia di lance su tutti (ATK ×6).'},
  tomoe:{n:'Ultima Freccia',k:'long',need:3,c:['#ff2a5a','#ffd0e0'],p:'petal',d:'Riempi con 3 catene da 6 gemme o più. Un colpo che ignora la difesa (ATK ×11).'},
  kaori:{n:'Pugno del Drago',k:'low',v:.4,c:['#ff5a1a','#ffe27a'],p:'fire',d:'Si carica quando la squadra scende sotto il 40% di vita. Tre colpi (ATK ×3,5) e cura del 15%.'},
- rancore:{n:'Notte Eterna',k:'low',v:.3,c:['#1a3a1a','#7dff4a'],p:'neon',d:'Si carica quando la squadra scende sotto il 30% di vita. Per 2 turni non si può cadere, rigenera il 5% a turno, colpo (ATK ×5).'},
+ rancore:{n:'Notte Eterna',k:'low',v:.3,c:['#3a2a00','#ffd34a'],p:'neon',d:'Si carica quando la squadra scende sotto il 30% di vita. Per 2 turni non si può cadere, rigenera il 5% a turno, colpo (ATK ×5).'},
  vipra:{n:'Virus',k:'clean',need:4,c:['#ff2ad5','#2ad5ff'],p:'neon',d:'Riempi rimuovendo 4 sigilli, muri o bombe. Libera la board e avvelena tutti per 4 turni.'},
- grifo:{n:'Furia degli Artigli',k:'el',el:'earth',need:14,c:['#9a3aff','#ff8a2a'],p:'leaf',d:'Riempi con 14 gemme verdi. Raffica di 6 tagli su nemici a caso (ATK ×2,2): ogni taglio ha il 50% di probabilità di far sanguinare per 3 turni.'},
+ grifo:{n:'Furia degli Artigli',k:'el',el:'fire',need:14,c:['#9a3aff','#ff8a2a'],p:'fire',d:'Riempi con 14 gemme rosse. Raffica di 6 tagli su nemici a caso (ATK ×2,2): ogni taglio ha il 50% di probabilità di far sanguinare per 3 turni.'},
  ix9:{n:'Protocollo Omega',k:'colors',need:4,c:['#ffffff','#6ad0ff'],p:'light',d:'Riempi attaccando con tutti e 4 i colori. Cinque raffiche laser (ATK ×2,5 ciascuna).'}};
 const supOk=h=>!!SUP[h.id]&&(hr(h)>=3||hev(h)>=3);
 let SUPS={};
