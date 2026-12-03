@@ -42,13 +42,13 @@ const SETAB={
  9:{n:'Cuore del campione',t:'p',fx:'vamp',v:.06,d:'la squadra recupera il 6% dei danni inflitti dal portatore'},
  10:{n:'Firewall',t:'p',fx:'guard',v:.13,d:'la squadra subisce il 13% di danni in meno'},
  11:{n:'Contraccolpo orbitale',t:'p',fx:'thorns',v:.4,d:"ogni attacco nemico rimbalza il 40% dell'ATK del portatore su chi attacca"}};
-const ABIL={};ITEMS.forEach(it=>{if(it.rare&&it.cls)ABIL[it.id]=WABIL[it.w]});
+const ABIL={};ITEMS.forEach(it=>{if(it.rare&&GSLOT[0].k.includes(it.k))ABIL[it.id]=WABIL[it.w]});
 /* bonus di set: 3 pezzi Difesa, 5 pezzi Critico, 8 pezzi l'abilità del mondo */
 const SETB=[[3,'def',3,'Difesa +3%'],[5,'crit',6,'Critico +6%'],[8,'ab',0,'abilità del set']];
 const setName=w=>'Set '+GWORLD[w].r.replace(/^(della |del |dello |dell'|di )/,'');
-function setCounts(h){const c={};(S.heroes[h.id].eq||[]).forEach(u=>{const it=u&&invItem(u);if(it&&it.w)c[it.w]=(c[it.w]||0)+1});return c}
+function setCounts(h){const c={};(S.heroes[h.id].eq||[]).forEach(u=>{const it=u&&invItem(u);if(it&&it.w&&clsM(it,h)===1)c[it.w]=(c[it.w]||0)+1});return c}
 const abTxt=a=>(a.t==='a'?`Attiva, ogni ${a.cd} turni: `:'Passiva: ')+a.d;
-function gearStats(h){const st=S.heroes[h.id],o={crit:0,def:0,cure:0,dodge:0,rapid:0,ab:[]};(st.eq||[]).forEach(u=>{const it=u&&invItem(u);if(!it)return;const q=itemSec(it);for(const k in q)o[k]+=q[k];if(ABIL[it.id])o.ab.push({...ABIL[it.id],id:it.id})});
+function gearStats(h){const st=S.heroes[h.id],o={crit:0,def:0,cure:0,dodge:0,rapid:0,ab:[]};(st.eq||[]).forEach(u=>{const it=u&&invItem(u);if(!it)return;const q=itemSec(it),m=clsM(it,h);for(const k in q)o[k]+=k==='rapid'?(m<1?0:q[k]):Math.round(q[k]*m);if(ABIL[it.id]&&m===1)o.ab.push({...ABIL[it.id],id:it.id})});
  Object.entries(setCounts(h)).forEach(([w,n])=>SETB.forEach(([k,key,v])=>{if(n<k)return;if(key==='ab')o.ab.push({...SETAB[w],src:setName(w)+' completo'});else o[key]+=v}));o.crit=Math.min(50,o.crit);return o}
 /* difesa, schivata e cure valgono per tutta la squadra (vita condivisa): media dei quattro, con un tetto */
 function teamGear(ids){const n=ids.length||1,o={def:0,dodge:0,cure:0};ids.forEach(id=>{const g=gearStats(HERO[id]);o.def+=g.def;o.dodge+=g.dodge;o.cure+=g.cure});o.def=Math.min(40,Math.round(o.def/n));o.dodge=Math.min(25,Math.round(o.dodge/n));o.cure=Math.round(o.cure/n);return o}
@@ -60,7 +60,7 @@ HEROES.forEach(h=>{const st=S.heroes[h.id];if(!st||(st.eq&&st.eq.length===8))ret
 const migrate8=migrate;migrate=function(){migrate8();HEROES.forEach(h=>{const st=S.heroes[h.id];if(st&&(!st.eq||st.eq.length!==8))st.eq=Array(8).fill(null)})};
 
 /* ---- pagina Squadra: vetrina dell'eroe con gli 8 slot, poi schede Zaino / Eroe / Formazione / Personaggi ---- */
-let gTab='zaino',gSort='q',gFilt=-1;
+let gTab='zaino',gSort='q',gFilt=-1,gMine=0;
 function openHero(id){sqHero=id;sqSlot=null;show('squad')}
 const fmt=n=>Math.round(n).toLocaleString('it-IT');
 function gslotHTML(h,k){const u=S.heroes[h.id].eq[k],it=u&&invItem(u),ab=it&&ABIL[it.id];
@@ -70,7 +70,7 @@ function better(it,h){const k=slotOf(it);if(k<0||(it.cls&&it.cls!==h.cls))return
 function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];const h=HERO[sqHero],st=S.heroes[h.id],s=stats(h),g=s.g,ti=S.team.indexOf(h.id);
  const abl=[`<div class="gak sk"><i>⚡</i><div><b>${esc(h.sk.n)}</b><span>${esc(h.sk.d)} Ricarica ${Math.max(0,h.sk.cd-g.rapid)} turni${g.rapid?` (−${g.rapid} dagli stivali)`:''}.</span></div></div>`,
   h.ps?`<div class="gak ps"><i>◆</i><div><b>Passiva dell'eroe</b><span>${esc(h.ps.d.replace(/^Passiva[^:]*: /,''))}</span></div></div>`:'',
-  ...Object.entries(setCounts(h)).filter(x=>x[1]>=2).map(([w,n])=>`<div class="gak set"><i>▣</i><div><b>${esc(setName(+w))} · ${n} pezzi</b><span>${SETB.map(([c,,,t])=>`${n>=c?'✔':'○'} ${c}: ${c===8?esc(SETAB[w].n):t}`).join(' · ')}</span></div></div>`),
+  ...Object.entries(setCounts(h)).filter(x=>x[1]>=2).map(([w,n])=>`<div class="gak set"><i>▣</i><div><b>${esc(setName(+w))} · ${n} pezzi da ${CLS[h.cls]}</b><span>${SETB.map(([c,,,t])=>`${n>=c?'✔':'○'} ${c}: ${c===8?esc(SETAB[w].n):t}`).join(' · ')}</span></div></div>`),
   ...g.ab.map(a=>`<div class="gak ${a.t}"><i>${a.t==='a'?'⚡':'◆'}</i><div><b>${esc(a.n)}</b><span>${esc(abTxt(a))} <em>(${esc(a.src||ITEM[a.id].n)})</em></span></div></div>`)].join('');
  const top=`<div class="gstage" style="--c:${EL[h.el].c}">
   <div class="ghead"><span class="glv">${st.lv}</span><div><b>${esc(h.name)}</b><small>${EL[h.el].n} · ${CLS[h.cls]} · ${RNAME[hr(h)]} · Evo ${hev(h)+1}</small></div><span class="gpos">${ti>=0?TEAM_POS[ti]:'riserva'}</span></div>
@@ -83,12 +83,12 @@ function renderSquad(){if(!HERO[sqHero]||!owned(HERO[sqHero]))sqHero=S.team[0];c
   <details class="gabl"><summary><span class="gab2 sk">⚡ ${esc(h.sk.n)}</span>${h.ps?'<span class="gab2 p">◆ Passiva</span>':''}${g.ab.map(a=>`<span class="gab2 ${a.t}">${a.t==='a'?'⚡':'◆'} ${esc(a.n)}</span>`).join('')}<em>dettagli ▾</em></summary>${abl}</details></div>`;
  const tabs=`<div class="gtabs">${[['zaino','🎒','Zaino'],['eroe','⭐','Eroe'],['form','🛡','Formazione'],['pers','👥','Personaggi']].map(([k,ic,n])=>`<button type="button" data-act="tab" data-t="${k}" aria-pressed="${gTab===k}"><i>${ic}</i>${n}</button>`).join('')}</div>`;
  let body='';
- if(gTab==='zaino'){let l=invGroups();if(gFilt>=0)l=l.filter(it=>slotOf(it)===gFilt);
+ if(gTab==='zaino'){let l=invGroups();if(gFilt>=0)l=l.filter(it=>slotOf(it)===gFilt);if(gMine)l=l.filter(it=>clsM(it,h)===1);
   l.sort(gSort==='q'?(a,b)=>b.g-a.g||(b.s||0)-(a.s||0)||slotOf(a)-slotOf(b)||a.id-b.id:(a,b)=>slotOf(a)-slotOf(b)||b.g-a.g||(b.s||0)-(a.s||0)||a.id-b.id);
-  body=`<div class="gtool"><button type="button" class="gsort" data-act="sort">${gSort==='q'?'Per qualità':'Per tipo'}</button><b>Zaino</b><span>${S.inv.length} oggetti</span></div>
+  body=`<div class="gtool"><button type="button" class="gsort" data-act="sort">${gSort==='q'?'Per qualità':'Per tipo'}</button><b>Zaino</b><button type="button" class="gsort" data-act="mine" aria-pressed="${!!gMine}">${gMine?'Solo '+CLS[h.cls]:'Tutte le classi'}</button></div>
   <div class="gfil"><button type="button" data-act="filt" data-k="-1" aria-pressed="${gFilt<0}">Tutti</button>${GSLOT.map((x,k)=>`<button type="button" data-act="filt" data-k="${k}" aria-pressed="${gFilt===k}" aria-label="${x.n}">${icon(x.ic)}</button>`).join('')}</div>
   ${l.length?`<div class="igrid ginv">${l.map(it=>{const by=equippedBy(it.u),ab=ABIL[it.id],up=better(it,h);return`<button type="button" class="icell${by===h?' cur':''}${it.cls&&it.cls!==h.cls?' half':''}" data-act="gitem" data-u="${it.u}">${itemTile(it.id,{u:it.u,who:by?by.name.split(' ').pop():''})}${ab?`<i class="gab ${ab.t}">${ab.t==='a'?'⚡':'◆'}</i>`:''}${up?'<i class="gup" title="Migliore di quello equipaggiato">▲</i>':''}${it.cnt>1&&!by?`<span class="ccount">×${it.cnt}</span>`:''}<small>${esc(it.n)}</small></button>`}).join('')}</div>`:`<p class="note">${gFilt>=0?'Nessun oggetto di tipo '+GSLOT[gFilt].n.toLowerCase()+': cercalo in Negozio, nelle buste o vincendo i livelli.':'Zaino vuoto: compra qualcosa in Negozio o vinci un livello.'}</p>`}
-  <p class="note">▲ = migliore di quello che ${esc(h.name)} indossa ora · ⚡ abilità attiva · ◆ abilità passiva · armi di un'altra classe valgono metà.</p>`}
+  <p class="note">▲ = migliore di quello che ${esc(h.name)} indossa ora · ⚡ abilità attiva · ◆ abilità passiva · in arancio gli oggetti di un'altra classe: valori dimezzati, niente poteri né bonus di set.</p>`}
  else if(gTab==='eroe'){const c=CURVES[hkey(h)],need=c.exp[st.lv-1],ev=hev(h),tc=trainCost(st.lv);
   body=`<div class="sqd"><div class="sqcard" data-act="zoom">${cardHTML(h)}</div><div class="sqinfo"><h2>${esc(h.name)}</h2><div class="note">${EL[h.el].n} · ${CLS[h.cls]}</div>${potLine(h)}${supInfo(h)}
   <div class="lv">Liv. ${st.lv}<span class="xp"><i style="width:${st.lv>=30?100:Math.round(st.exp/need*100)}%"></i></span><span class="note">${st.lv>=30?'max':st.exp+'/'+need}</span></div>
@@ -107,16 +107,16 @@ function rosterHTML(){return`<div class="groster">${HEROES.map(x=>{const o=owned
  return o?`<button type="button" class="gro r${hr(x)}${x.id===sqHero?' sel':''}" data-act="hero" data-h="${x.id}" style="--c:${EL[x.el].c}"><span class="gro-i" style="background-image:url(${heroArt(x)})"></span>${inT?`<i class="gro-t">${S.team.indexOf(x.id)+1}°</i>`:''}${canEvolve(x)?'<span class="evready">Evolvi!</span>':''}<b>${esc(x.name)}</b><span class="gro-l"><em style="width:${st.lv/30*100}%"></em><small>Liv. ${st.lv}/30</small></span></button>`
   :`<div class="gro lock" style="--c:#555"><span class="gro-i" style="background-image:url(${heroArt(x)})"></span><b>${esc(x.name)}</b><span class="gro-l"><small>${x.guest?'Sfida in Battaglia':'Cap. '+x.ch+' · '+x.need+'★'}</small></span></div>`}).join('')}</div>`}
 /* scheda di un oggetto dello zaino, confrontato con quello che l'eroe indossa nello stesso slot */
-function openGear(u){const it=invItem(u);if(!it)return;const h=HERO[sqHero],st=S.heroes[h.id],k=slotOf(it),cu=st.eq[k]&&st.eq[k]!==u?invItem(st.eq[k]):null,by=equippedBy(u),q=GQ[it.g],m=it.cls===0||it.cls===h.cls?1:.5,sec=itemSec(it),cs=cu?itemSec(cu):null,ab=ABIL[it.id],cm=cu&&(cu.cls===0||cu.cls===h.cls)?1:.5;
+function openGear(u){const it=invItem(u);if(!it)return;const h=HERO[sqHero],st=S.heroes[h.id],k=slotOf(it),cu=st.eq[k]&&st.eq[k]!==u?invItem(st.eq[k]):null,by=equippedBy(u),q=GQ[it.g],m=clsM(it,h),sec=itemSec(it),cs=cu?itemSec(cu):null,ab=ABIL[it.id],cm=cu?clsM(cu,h):1;
  const row=(lab,v,cv,suf='')=>v||cv?`<div class="ist"><span>${lab}</span><b>${v?'+'+fmt(v)+suf:'—'}${cu?(()=>{const d=Math.round(v-cv);return d?` <em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${fmt(Math.abs(d))}</em>`:''})():''}</b></div>`:'';
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button>
- <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}${it.s?' '+'★'.repeat(it.s):''}</b><span>${q.n} · ${GSLOT[k].n} · ${CLS[it.cls]}</span>${it.w?`<span class="iset">${esc(setName(it.w))} · mondo ${it.w} · ${it.rare?'set raro':'set base'}</span>`:''}</div>
+ <div class="idet" style="--q:${q.c}"><div class="idh"><b>${esc(it.n)}${it.s?' '+'★'.repeat(it.s):''}</b><span>${q.n} · ${GSLOT[k].n} · ${CLS[it.cls]}</span>${it.w?`<span class="iset">${esc(setName(it.w))} · mondo ${it.w} · ${it.rare?'set raro':'set base'} · completo da ${CLS[setCls(it.w,it.rare)]}</span>`:''}</div>
  <div class="idb"><div>${itemTile(it.id,{u,big:1})}</div><div class="ids">
-  ${row('Attacco',it.atk*m,cu?cu.atk*cm:0)}${row('Vita',it.hp*m,cu?cu.hp:0)}
-  ${Object.keys(SECN).map(s=>row(SECN[s][0],sec[s],cs?cs[s]:0,s==='rapid'?' turni':'%')).join('')}
+  ${row('Attacco',it.atk*m,cu?cu.atk*cm:0)}${row('Vita',it.hp*m,cu?cu.hp*cm:0)}
+  ${Object.keys(SECN).map(s=>row(SECN[s][0],s==='rapid'?(m<1?0:sec[s]):Math.round(sec[s]*m),cs?(s==='rapid'?(cm<1?0:cs[s]):Math.round(cs[s]*cm)):0,s==='rapid'?' turni':'%')).join('')}
   ${by?`<div class="ist"><span>Indossato da</span><b>${esc(by.name)}</b></div>`:''}</div></div>
- ${m<1?`<p class="note warn">Arma da ${CLS[it.cls]}: su ${esc(h.name)} (${CLS[h.cls]}) l'attacco vale la metà.</p>`:''}
- ${ab?`<div class="gak ${ab.t}"><i>${ab.t==='a'?'⚡':'◆'}</i><div><b>${esc(ab.n)}</b><span>${esc(abTxt(ab))}</span></div></div>`:''}
+ ${m<1?`<p class="note warn">Oggetto da ${CLS[it.cls]}: su ${esc(h.name)} (${CLS[h.cls]}) i valori sono dimezzati, i poteri non si attivano e non conta per il bonus del set.</p>`:''}
+ ${ab?`<div class="gak ${ab.t}"><i>${ab.t==='a'?'⚡':'◆'}</i><div><b>${esc(ab.n)}${m<1?' · non attiva':''}</b><span>${esc(abTxt(ab))}</span></div></div>`:''}
  ${cu?`<p class="note">Confronto con ${esc(cu.n)} che ${esc(h.name)} indossa ora.</p>`:''}
  <div class="row2">${by===h?`<button type="button" class="btn2" id="gun">Togli</button>`:`<button type="button" class="btn" id="geq">Equipaggia su ${esc(h.name)}</button>`}<button type="button" class="btn2" id="gcard">Fusione e collezione</button></div>
  ${by&&by!==h?`<p class="note">Equipaggiandolo lo togli a ${esc(by.name)}.</p>`:''}</div>`;
@@ -130,7 +130,7 @@ $('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]')
  else if(act==='gitem'){openGear(+b.dataset.u);return}
  else if(act==='tab'){gTab=b.dataset.t;sqSlot=null}
  else if(act==='sort')gSort=gSort==='q'?'t':'q';
- else if(act==='filt')gFilt=+b.dataset.k;
+ else if(act==='filt')gFilt=+b.dataset.k;else if(act==='mine')gMine=gMine?0:1;
  else if(act==='slot'){const i=+b.dataset.i;sqSlot=sqSlot===i?null:i}
  else if(act==='cancel')sqSlot=null;
  else if(act==='hero'){const id=b.dataset.h;if(sqSlot!==null){const j=S.team.indexOf(id);if(j>=0)S.team[j]=S.team[sqSlot];S.team[sqSlot]=id;sqSlot=null;save();toast(HERO[id].name+' in '+TEAM_POS[S.team.indexOf(id)])}else{sqHero=id;appEl().scrollTo({top:0,behavior:'smooth'})}}
@@ -139,3 +139,7 @@ $('squad').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]')
  else if(act==='evolve'){const fr=cardHTML(h),nc=EVC[hev(h)];if(!doEvolve(h))return;evoAnim(cardHTML(h),EVN[hev(h)]+'!',h.name+' · effetto «'+EVFX[hev(h)]+'»',{from:fr,n:nc,grade:hev(h),cl:CLP_H[hev(h)]}).then(()=>renderSquad());return}
  else if(act==='card'){openHeroCard(h.id);return}
  const y=appEl().scrollTop;renderSquad();appEl().scrollTop=y});
+
+/* salvataggi precedenti ai completi per classe: i pezzi indossati da un'eroina di un'altra classe diventano il pezzo equivalente della sua classe */
+if(!S.it3){HEROES.forEach(h=>{const st=S.heroes[h.id];if(!st||!st.eq)return;st.eq.forEach(u=>{const x=u&&S.inv.find(i=>i.u===u),b=x&&ITEM[x.id];if(!b||!b.cls||b.cls===h.cls)return;
+ let best=null,bd=1e9;ITEMS.forEach(n=>{if(n.k!==b.k&&!(slotOf(n)===0&&slotOf(b)===0))return;if(n.cls!==h.cls)return;const d=Math.abs(Math.log(Math.max(1,n.atk+n.hp/12)/Math.max(1,b.atk+b.hp/12)))+(n.rare!==b.rare?.05:0);if(d<bd){bd=d;best=n}});if(best)x.id=best.id})});S.it3=1;save()}

@@ -136,11 +136,14 @@ const GWORLD={
 const GGRADE={1:[1,2],2:[1,2],3:[2,3],4:[2,3],5:[3,4],6:[3,4],7:[3,4],8:[4,5],9:[4,5],10:[4,5],11:[4,5]};
 const gAtk=w=>4+76*Math.pow((w-1)/10,1.3),gHp=w=>200+2300*Math.pow((w-1)/10,1.3);
 const GHPF={helm:1,armor:1.1,gloves:.5,shield:.95,necklace:.8,ring:.6,boots:.75};
+/* ogni completo (base e raro) di un mondo appartiene a una classe; le classi ruotano di mondo in mondo.
+   Le armi restano una per classe. Su un'eroina di un'altra classe un pezzo vale la metà e non attiva poteri né bonus di set. */
+const setCls=(w,r)=>r?(w+1)%4+1:(w-1)%4+1;
 const itemId=(w,r,i)=>1000+w*100+(r?50:0)+i;
 const ITEMS=[];
 Object.entries(GWORLD).forEach(([w,d])=>{w=+w;[0,1].forEach(r=>{const g=GGRADE[w][r],m=r?1.3:1;
  GSET_SLOTS.forEach((sl,i)=>{const wp=i<4,k=wp?(r?d.rk:d.wk)[i]:sl,atk=wp?Math.round(gAtk(w)*m):sl==='gloves'?Math.round(gAtk(w)*m*.15):0,hp=wp?0:Math.round(gHp(w)*m*GHPF[sl]/10)*10;
-  ITEMS.push({id:itemId(w,r,i),g,cls:wp?i+1:0,atk,hp,price:Math.max(300,Math.round(150*Math.pow(Math.max(atk,hp/45),1.25)/100)*100)*(r?3:1),n:(r?d.rn:d.bn)[i]+' '+(r?d.r:d.b),k,w,rare:r})})})});
+  ITEMS.push({id:itemId(w,r,i),g,cls:wp?i+1:setCls(w,r),atk,hp,price:Math.max(300,Math.round(150*Math.pow(Math.max(atk,hp/45),1.25)/100)*100)*(r?3:1),n:(r?d.rn:d.bn)[i]+' '+(r?d.r:d.b),k,w,rare:r})})})});
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 /* vecchi oggetti (prima dei set per mondo): servono solo a convertire gli zaini dei salvataggi esistenti */
 const OLD_ITEMS=[
@@ -512,10 +515,11 @@ function migrate(){HEROES.forEach(h=>{const st=S.heroes[h.id]=S.heroes[h.id]||{l
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){S=null}if(!S||S.v!==1)S=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
 load();if(!S.seen)S.seen={};migrate();mig7();migItems();
+const clsM=(it,h)=>!it.cls||it.cls===h.cls?1:.5;
 const equippedBy=u=>HEROES.find(h=>S.heroes[h.id]&&S.heroes[h.id].eq.includes(u))||null;
 const invItem=u=>{const x=S.inv.find(i=>i.u===u);if(!x)return null;const b=ITEM[x.id],m=ISTAR[x.s||0];return{...b,atk:Math.round(b.atk*m),hp:Math.round(b.hp*m),s:x.s||0,u}};
 function stats(h){const st=S.heroes[h.id],c=CURVES[hkey(h)],m=EVM[hev(h)]*VER[hver(h)].b;let atk=Math.round(c.atk[st.lv-1]*m),hp=Math.round(c.hp[st.lv-1]*m),ea=0,eh=0;
- st.eq.forEach(u=>{const it=u&&invItem(u);if(!it)return;const m=it.cls===0||it.cls===h.cls?1:.5;ea+=Math.round(it.atk*m);eh+=Math.round(it.hp*m)});
+ st.eq.forEach(u=>{const it=u&&invItem(u);if(!it)return;const m=clsM(it,h);ea+=Math.round(it.atk*m);eh+=Math.round(it.hp*m)});
  return{atk:atk+ea,hp:hp+eh,ea,eh,g:gearStats(h)}}
 function gainExp(h,x){const st=S.heroes[h.id],c=CURVES[hkey(h)];let up=0;st.exp+=x;while(st.lv<30&&st.exp>=c.exp[st.lv-1]){st.exp-=c.exp[st.lv-1];st.lv++;up++}if(st.lv>=30)st.exp=0;return up}
 const appEl=()=>document.querySelector('.app')||document.scrollingElement;const $=id=>document.getElementById(id);
