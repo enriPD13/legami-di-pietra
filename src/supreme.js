@@ -16,6 +16,7 @@ const SUP={
  kaori:{n:'Pugno del Drago',k:'low',v:.4,c:['#ff5a1a','#ffe27a'],p:'fire',d:'Si carica quando la squadra scende sotto il 40% di vita. Tre colpi (ATK ×3,5) e cura del 15%.'},
  rancore:{n:'Notte Eterna',k:'low',v:.3,c:['#1a3a1a','#7dff4a'],p:'neon',d:'Si carica quando la squadra scende sotto il 30% di vita. Per 2 turni non si può cadere, rigenera il 5% a turno, colpo (ATK ×5).'},
  vipra:{n:'Virus',k:'clean',need:4,c:['#ff2ad5','#2ad5ff'],p:'neon',d:'Riempi rimuovendo 4 sigilli, muri o bombe. Libera la board e avvelena tutti per 4 turni.'},
+ grifo:{n:'Furia degli Artigli',k:'el',el:'earth',need:14,c:['#9a3aff','#ff8a2a'],p:'leaf',d:'Riempi con 14 gemme verdi. Raffica di 6 tagli su nemici a caso (ATK ×2,2): ogni taglio ha il 50% di probabilità di far sanguinare per 3 turni.'},
  ix9:{n:'Protocollo Omega',k:'colors',need:4,c:['#ffffff','#6ad0ff'],p:'light',d:'Riempi attaccando con tutti e 4 i colori. Cinque raffiche laser (ATK ×2,5 ciascuna).'}};
 const supOk=h=>!!SUP[h.id]&&(hr(h)>=3||hev(h)>=3);
 let SUPS={};
@@ -61,6 +62,7 @@ async function supDo(u){const s=SUP[u.id],a=u.atk*supAtkM(),f=curTarget(),all=al
   case'kaori':for(let k=0;k<3;k++){const g=curTarget();if(!g)break;hitFoe(g,dmgVs(g,a*3.5,u.el),u.el,1);shake=12;await sleep(170)}{const v=Math.round(team.max*.15);team.hp=Math.min(team.max,team.hp+v);float(150,360,'+'+v,'#8dffb0',1)}break;
   case'rancore':SUPS.und=3;SUPS.hot=3;SUPS.hotv=.05;if(f)hitFoe(f,dmgVs(f,a*5,u.el),u.el,1);float(150,340,'Non può cadere','#7dff4a',1);break;
   case'vipra':supClean();all.forEach(q=>supDot(q,Math.round(a*1.6),4,'water','Virus'));float(240,470,'Board ripulita','#ff6ad5',1);break;
+  case'grifo':for(let k=0;k<6;k++){const l=alive();if(!l.length)break;const q=l[Math.random()*l.length|0];fx.push({t:'arrow',x0:u.pos[0],y0:u.pos[1]-40,x1:q.x,y1:q.y-q.h*.5,col:'#c07aff',l:1});hitFoe(q,dmgVs(q,a*2.2,u.el),u.el,1);if(Math.random()<.5){supDot(q,Math.round(a*.6),3,'earth','Sanguina');float(q.x,q.y-q.h-30,'Sanguina','#ff6a8a',1)}shake=8;await sleep(110)}break;
   case'ix9':for(let k=0;k<5;k++){const l=alive();if(!l.length)break;const q=l[Math.random()*l.length|0];fx.push({t:'arrow',x0:u.pos[0],y0:u.pos[1]-50,x1:q.x,y1:q.y-q.h*.5,col:'#6ad0ff',l:1});hitFoe(q,dmgVs(q,a*2.5,u.el),u.el,1);await sleep(120)}break}
  TEAM.forEach(o=>burst(o.pos[0],o.pos[1]-50,s.c[1],10,4));await sleep(450)}
 /* dopo ogni mossa: parte la Suprema di chi è carico, una alla volta */

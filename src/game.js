@@ -63,7 +63,13 @@ HEROES.push(
   sk:{id:'barrage',n:'Raffica al plasma',d:'3 raffiche su tutti i nemici da ATK ×2.',cd:5},
   ps:{id:'multi',d:'Passiva: i suoi attacchi colpiscono due volte (il secondo colpo al 40%).'},
   bio:'Androide da combattimento venuto dal futuro, programmata per una missione che non ricorda. Impara l\'umorismo, con scarsi risultati.',
-  q:['Bersaglio acquisito.','Analisi: probabilità di vittoria 99,7%. Arrotondo per eccesso.','Tornerò. È una promessa, non una minaccia.']});
+  q:['Bersaglio acquisito.','Analisi: probabilità di vittoria 99,7%. Arrotondo per eccesso.','Tornerò. È una promessa, non una minaccia.']},
+ /* ---- Ospiti: eroi fuori dalla storia, si ottengono con una sfida speciale (Battaglia) ---- */
+ {id:'grifo',name:'Grifo',el:'earth',cls:1,key:201,r:4,chibi:'grifoChibi',card:'grifoCard',ch:3,need:0,guest:1,join:'ev-grifo',
+  sk:{id:'volley',n:'Unghiate a raffica',d:'5 tagli da ATK ×1,5 su nemici a caso.',cd:4},
+  ps:{id:'multi',d:'Passiva: ogni suo attacco colpisce due volte (il secondo colpo al 40%).'},
+  bio:'Uomo-tasso delle montagne, basso, largo e di pessimo umore. Le Pietre Spirituali gli hanno fatto spuntare artigli di cristallo: da allora scava, ringhia e non chiede il permesso a nessuno.',
+  q:['Non sono burbero. Sono tasso.','Tre artigli per mano. Fate voi i conti.','Disturbate la mia tana un\'altra volta e vi scavo una fossa. Larga.']});
 HEROES.filter(h=>!h.start).forEach(h=>{A[h.chibi]='img/hero_'+h.chibi+'.png?v=3';A[h.card]='img/hero_'+h.card+'.jpg'});
 Object.assign(HEROES[0],{ps:null,bio:'Guerriera impulsiva, prima colpisce e poi chiede. Il fuoco le scorre nelle vene, e a volte anche nei capelli.',q:['Chi devo prendere a spadate?','Ancora!','Il fuoco risolve tutto.']});
 Object.assign(HEROES[1],{ps:null,bio:'Ladra elegante con un debole per l\'oro e per i piani complicati.',q:['Questo lo aggiungo al conto.','Nessuno guarda in alto. Mai.','Prendere in prestito non è rubare.']});
@@ -486,7 +492,7 @@ const RSTORY={
   wait:[['ix9','Calcolo compatibilità: insufficiente. Raccogliete più stelle e ricalcolerò.']]}};
 Object.assign(SPK,Object.fromEntries(HEROES.filter(h=>!h.start).map(h=>[h.id,{n:h.name,img:'dlg_'+h.id,cut:1,side:'r'}])));
 Object.entries(RSTORY).forEach(([id,r])=>{const st=STORY[r.meet[0]]=STORY[r.meet[0]]||{};st.pre=[...(st.pre||[]),...r.meet[1]]});
-const joinStage=h=>h.ch+'-7',chStars=ch=>[1,2,3,4,5,6].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
+const joinStage=h=>h.join||h.ch+'-7',chStars=ch=>[1,2,3,4,5,6].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
 
 
 
@@ -560,8 +566,8 @@ const evBadge=h=>`<span class="evb" style="--gc:${typeof GRADEC!=='undefined'?GR
 function potenza(h){const s=stats(h);return Math.round(s.atk*5+s.hp/8)}
 function potLine(h){const p=[];if(hev(h))p.push(`${EVN[hev(h)]} +${Math.round((EVM[hev(h)]-1)*100)}%`);if(VER[hver(h)].b>1)p.push(`${VER[hver(h)].n} +${Math.round((VER[hver(h)].b-1)*100)}%`);return`<div class="potb"><span>Potenza</span><b>${potenza(h).toLocaleString('it-IT')}</b><small>Liv. ${S.heroes[h.id].lv} · Rarità ${RNAME[hr(h)]}${p.length?' · '+p.join(' · '):''}</small></div>`}
 function heroArt(h){return h.card?A[h.card]:A[h.chibi]}
-function renderTeam(){if(albCat!=='hero'){$('team').innerHTML=renderAlbumTabs()+renderAlbumCards(albCat);bindAlb();return}$('team').innerHTML=renderAlbumTabs()+`<p class="note">Tocca una carta per vederla ed evolverla fondendo le copie. Il numero nell'angolo indica quante copie possiedi.</p>`+ELS.map(el=>{const hs=HEROES.filter(h=>h.el===el),own=hs.filter(owned).length;
-  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${own} / ${hs.length}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return owned(h)?`<button type="button" class="fig r${hr(h)}${evCls(hev(h))}${canEvolve(h)?' canev':''}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})"></span><span class="ccount" aria-label="copie possedute">×${ensureC().cards[hver(h)+':'+h.id]||0}</span>${canEvolve(h)?'<span class="evready">Evolvi!</span>':''}<b>${h.name}</b><small>Liv. ${st.lv} · Evo ${hev(h)+1}</small></button>`:`<div class="fig empty"><span class="fimg lockimg" style="background-image:url(${A[h.chibi]})"></span><b>Da reclutare</b><small>Cap. ${h.ch} · ${h.need}★</small></div>`}).join('')}</div></div>`}).join('');
+function renderTeam(){if(albCat!=='hero'&&albCat!=='guest'){$('team').innerHTML=renderAlbumTabs()+renderAlbumCards(albCat);bindAlb();return}$('team').innerHTML=renderAlbumTabs()+`<p class="note">Tocca una carta per vederla ed evolverla fondendo le copie. Il numero nell'angolo indica quante copie possiedi.</p>`+ELS.filter(el=>albCat!=='guest'||HEROES.some(h=>h.guest&&h.el===el)).map(el=>{const hs=HEROES.filter(h=>h.el===el&&!!h.guest===(albCat==='guest')),own=hs.filter(owned).length;
+  return`<div class="alb"><h3 style="--c:${EL[el].c}"><i></i>${EL[el].n}<span>${own} / ${hs.length}</span></h3><div class="albgrid">${hs.map(h=>{const st=S.heroes[h.id];return owned(h)?`<button type="button" class="fig r${hr(h)}${evCls(hev(h))}${canEvolve(h)?' canev':''}" data-h="${h.id}" aria-label="${h.name}"><span class="fimg" style="background-image:url(${heroArt(h)})"></span><span class="ccount" aria-label="copie possedute">×${ensureC().cards[hver(h)+':'+h.id]||0}</span>${canEvolve(h)?'<span class="evready">Evolvi!</span>':''}<b>${h.name}</b><small>Liv. ${st.lv} · Evo ${hev(h)+1}</small></button>`:`<div class="fig empty"><span class="fimg lockimg" style="background-image:url(${A[h.chibi]})"></span><b>Da reclutare</b><small>${h.guest?'Sfida in Battaglia':'Cap. '+h.ch+' · '+h.need+'★'}</small></div>`}).join('')}</div></div>`}).join('');
  $('team').querySelectorAll('.fig[data-h]').forEach(b=>b.onclick=()=>openHeroCard(b.dataset.h));bindAlb()}
 function bindAlb(){$('team').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{albCat=b.dataset.a;renderTeam()});$('team').querySelectorAll('.cfig[data-c],.icell[data-c]').forEach(b=>b.onclick=()=>openCard(b.dataset.c))}
 /* ===== SQUADRA: formazione, livello, evoluzione, equipaggiamento (tutto in una pagina, senza finestre sovrapposte) ===== */

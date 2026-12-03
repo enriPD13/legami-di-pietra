@@ -9,14 +9,14 @@ RAR[9]={s:'✦',n:'Variante 1'};PTS_COST[9]=99999;
 VER.v={r:9,n:'Variante 1',b:1.35,v:10,fx:'v1'};VORD.push('v');
 const V1_PACK=.003,V1_BOSS=10,V1_MONTH=28;
 const v1Chibi=h=>'img/v1_'+h.id+'Chibi.png',v1Card=h=>'img/v1_'+h.id+'Card.jpg';
-HEROES.forEach(h=>addCard({id:'v:'+h.id,t:'hero',r:9,n:h.name+' · Variante 1',hero:h.id,img:v1Card(h),pack:[],cat:'v1',fx:'v1'}));
+HEROES.filter(h=>!h.guest).forEach(h=>addCard({id:'v:'+h.id,t:'hero',r:9,n:h.name+' · Variante 1',hero:h.id,img:v1Card(h),pack:[],cat:'v1',fx:'v1'}));
 /* arte: la versione in campo decide illustrazione e chibi */
 const _ha=heroArt;heroArt=function(h){return hver(h)==='v'?v1Card(h):_ha(h)};
 function heroChibi(h){return hver(h)==='v'?v1Chibi(h):A[h.chibi]}
 /* collezione a parte */
 ACAT.splice(2,0,['v1','Variante 1']);
 /* scelta della Variante 1 da assegnare: prima i personaggi posseduti che non l'hanno ancora */
-function v1Pick(){const c=ensureC(),own=HEROES.filter(owned),miss=own.filter(h=>!c.cards['v:'+h.id]);const pool=miss.length?miss:own;return CARD['v:'+pool[Math.random()*pool.length|0].id]}
+function v1Pick(){const c=ensureC(),own=HEROES.filter(h=>owned(h)&&!h.guest),miss=own.filter(h=>!c.cards['v:'+h.id]);const pool=miss.length?miss:own;return CARD['v:'+pool[Math.random()*pool.length|0].id]}
 async function v1Give(why){const card=v1Pick();if(!card)return null;const g=grant(card);save();
  if(typeof cardReveal==='function'){await cardReveal([{card,isNew:g.isNew,note:why}],{title:'Variante 1!',chest:1});$('pkov').classList.remove('on')}
  return card}

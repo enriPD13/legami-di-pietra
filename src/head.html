@@ -878,6 +878,11 @@ html:has(body.full),body.full{background:#120b22 url(img/bg_menu.jpg) center/cov
 #verTag{position:fixed;left:0;right:0;bottom:calc(4px + env(safe-area-inset-bottom));text-align:center;font:10px/1.2 Nunito,system-ui,sans-serif;color:#fff8;letter-spacing:.3px;pointer-events:none;z-index:5;display:none;text-shadow:0 1px 2px #000a}
 body.full #verTag{display:block}
 body.full:has(#v-lobby.on) #verTag{bottom:calc(70px + env(safe-area-inset-bottom))}
+.gsf{text-align:left}.gsf h2{margin:4px 0 2px}.gsf .sub{font-size:13px;opacity:.8;margin:0 0 10px}
+.gch{display:flex;gap:12px;align-items:center;background:#1c1238;border:2px solid #ffb35a;border-radius:14px;padding:10px;margin:8px 0}
+.gch img{width:84px;height:126px;object-fit:cover;border-radius:10px;border:2px solid #ffd36b}
+.gch b{font:900 18px Cinzel,serif;color:#ffd36b}.gch p{margin:3px 0 6px;font-size:13px;line-height:1.3}.gch small{display:block;font-size:12px;opacity:.85}
+.gch.lock{filter:saturate(.3) brightness(.7)}
 </style>
 </head>
 <body>
@@ -899,7 +904,7 @@ body.full:has(#v-lobby.on) #verTag{bottom:calc(70px + env(safe-area-inset-bottom
  <div class="news"><b>Novità</b><span id="newsTxt"></span></div></div>
  <div class="side"><button type="button" data-side="missions"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="#f3dfb0"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#7a4a10" stroke-width="2"/></svg><span>Missioni</span></button><button type="button" data-side="login"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="#f3dfb0"/><rect x="2" y="6" width="20" height="4" rx="1" fill="#ffd36b"/><path d="M12 6v15" stroke="#c0392b" stroke-width="3"/><path d="M12 6C9 1 5 3 8 6M12 6c3-5 7-3 4 0" stroke="#c0392b" stroke-width="2" fill="none"/></svg><span>Premi</span></button></div>
  <div class="orbs">
-  <button type="button" class="orb o-battle soon" data-soon="1" aria-label="Battaglia, prossimamente"><img class="orbic" src="img/orb_battle.png" alt=""><span>Battaglia</span></button>
+  <button type="button" class="orb o-battle" id="orbBattle" aria-label="Battaglia: sfide speciali"><img class="orbic" src="img/orb_battle.png" alt=""><span>Battaglia</span></button>
   <button type="button" class="orb o-quest" id="oQuest" aria-label="Missione"><img class="orbic" src="img/orb_quest.png" alt=""><span>Missione</span></button>
   <button type="button" class="orb o-guild soon" data-soon="1" aria-label="Gilda, prossimamente"><img class="orbic" src="img/orb_guild.png" alt=""><span>Gilda</span></button>
   <button type="button" class="orb o-hell soon" data-soon="1" aria-label="Porta degli Inferi, prossimamente"><img class="orbic" src="img/orb_hell.png" alt=""><span>Inferi</span></button>

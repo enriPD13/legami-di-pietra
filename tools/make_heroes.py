@@ -7,9 +7,9 @@ from scipy import ndimage
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW=os.path.join(ROOT,'art-raw','heroes');OUT=os.path.join(ROOT,'docs','img')
 # riquadro del viso per il ritratto: (cx,cy,larghezza) in frazioni della carta
-HFLIP={'bramante','rancore'}
+HFLIP={'bramante','rancore','grifo'}
 FACE={'bramante':(.50,.24,.62),'cesare':(.48,.22,.62),'cleopatra':(.50,.15,.48),'elena':(.52,.15,.5),
-'tomoe':(.46,.17,.46),'kaori':(.55,.15,.46),'rancore':(.50,.12,.45),'vipra':(.50,.15,.48),'ix9':(.46,.12,.44)}
+'tomoe':(.46,.17,.46),'kaori':(.55,.15,.46),'rancore':(.50,.12,.45),'vipra':(.50,.15,.48),'ix9':(.46,.12,.44),'grifo':(.62,.2,.5)}
 def cut(im):
     a=np.asarray(im.convert('RGB')).astype(int);h,w,_=a.shape
     mn=a.min(2);sat=a.max(2)-mn
