@@ -213,10 +213,15 @@ Le scelte non sono menu con «buono» e «cattivo». Sono **dilemmi in cui la sq
 - Gli identificativi dei parlanti sono quelli di `src/story.js` (`brace`, `nerea`, `aurea`, `silvana`, `lumen`, `coll`, `gnocco`…).
 
 ## 8. Decisioni prese
+- **Prologo-tutorial (decisione dell'8 dicembre 2026).** I primi tre capitoli già presenti nel gioco (1. Valle delle Lucciole, 2. Vulcano di Brace, 3. Isole del Cielo) restano all'inizio della storia principale e svolgono due funzioni:
+  - **Tutorial:** insegnano le meccaniche una alla volta, mostrandole in gioco. Prima le catene di gemme e i colori delle classi, poi le abilità e i blocchi speciali, poi boss, ondate ed equipaggiamento. Ogni livello introduce al massimo una novità. La difficoltà è bassa e non si può perdere male.
+  - **Introduzione alla storia:** presentano le quattro eroine, il loro villaggio (la Valle delle Lucciole), il Gufo Lumen, il furto delle Pietre e le prime apparizioni del Collezionista e di Gnocco. Seminano i segreti senza svelarli: il debito di Aurea, i Custodi scomparsi di Silvana, la madre di Brace e Nerea. Alla fine del capitolo 3 si apre il primo varco verso l'epoca 1.
+  - I tre capitoli restano leggeri e ironici; hanno al massimo un piccolo dilemma, perché qui le scelte servono a insegnare come funzionano.
+  - Tutti gli altri mondi già creati (Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso) e le loro reclute restano nella sezione Bonus.
 - **Sezione Bonus (8 dicembre 2026).** Tutti i mondi già creati restano nel gioco ma escono dalla storia principale e finiscono in una sezione Bonus, da riutilizzare in altri modi.
-  - Mondi: Valle delle Lucciole, Vulcano, Isole del Cielo, Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli degli Eroi, Neon, Stazione Aurora e la Tana del Tasso di Grifo.
-  - Con i mondi passano nel Bonus anche le loro reclute: Bramante, Cesare, Cleopatra, Elena, Tomoe, Kaori, Rancore, Vipra, IX-9 e Grifo.
-  - Restano nella storia principale le quattro eroine, Lumen, Gnocco, Splendore e il Collezionista.
+  - Mondi: Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli degli Eroi, Neon, Stazione Aurora e la Tana del Tasso di Grifo.
+  - Con i mondi passano nel Bonus anche le loro reclute: Cesare, Cleopatra, Elena, Tomoe, Kaori, Rancore, Vipra, IX-9 e Grifo.
+  - Restano nella storia principale le quattro eroine, Lumen, Gnocco, Splendore e il Collezionista. Sir Bramante, recluta della Valle, resta nel prologo (da confermare).
   - Le parti delle sezioni 3 e 6 che citano questi mondi e queste reclute valgono solo come materiale Bonus finché non vengono riscritte.
 - **Struttura a «serie animata»:** la storia principale avrà molti più capitoli degli 11 attuali.
   - Il **filone principale** è il viaggio attraverso epoche e contesti storici reali: Enrico fornirà 50 epoche e 100 personaggi.

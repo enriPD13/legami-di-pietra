@@ -67,7 +67,7 @@ Legami di Pietra è un gioco per smartphone: puzzle RPG a gemme esagonali con ca
 Per ogni personaggio: ruolo, ferita (quello che gli fa male), desiderio, segreto, arco, cosa può succedergli.
 
 ### Le quattro eroine
-Sono cresciute insieme nello stesso villaggio. Sono una famiglia scelta, e proprio per questo hanno moltissimo da perdere.
+Sono cresciute insieme a Lucciole, nella Valle. Sono una famiglia scelta, e proprio per questo hanno moltissimo da perdere.
 
 **Brace** — Guerriero, rosso
 - **Ruolo:** il cuore impulsivo del gruppo; colpisce prima e chiede poi.
@@ -89,13 +89,13 @@ Sono cresciute insieme nello stesso villaggio. Sono una famiglia scelta, e propr
 - **Ruolo:** la battuta pronta, la ladra che ruba anche le scene.
 - **Ferita:** orfana di strada, sfamata dalla famiglia di Brace. Il suo debito di gratitudine verso Brace è infinito.
 - **Desiderio:** essere degna dell'amore che ha ricevuto.
-- **Segreto (il primo tradimento):** anni fa, per pagare un debito, rubò su commissione un frammento della Pietra del loro villaggio per un cliente mascherato: era il Collezionista. Senza saperlo ha avviato tutto.
+- **Segreto (il primo tradimento):** anni fa, per pagare un debito, rubò su commissione un frammento della Pietra della Valle per un cliente mascherato: era il Collezionista. Senza saperlo ha avviato tutto.
 - **Arco:** la verità esce nel primo terzo del viaggio. La squadra può perdonarla, cacciarla o usarla come esca.
 - **Legami:** amica d'infanzia di Brace; storia d'amore possibile con Silvana.
 
 **Silvana** — Arciere, verde
 - **Ruolo:** la calma, la custode della foresta; parla poco e mira giusto.
-- **Ferita:** ultima dei Custodi del villaggio. Gli altri sono stati «presi» anni fa e lei crede che siano morti.
+- **Ferita:** ultima dei Custodi della Valle. Gli altri sono stati «presi» anni fa e lei crede che siano morti.
 - **Desiderio:** che qualcosa, una volta, resti.
 - **Segreto:** i Custodi non sono morti. Sono nelle teche del Collezionista, vivi e immobili. Lo scopre a metà del viaggio.
 - **Arco:** dalla calma distante all'apertura. Al momento della scoperta deve scegliere tra liberarli (ma uscendo dalla teca invecchierebbero di colpo e morirebbero) e lasciarli dormire.
@@ -186,11 +186,19 @@ Le scelte non sono menu con «buono» e «cattivo». Sono **dilemmi in cui la sq
 - **Ogni scelta cambia qualcosa che si vede entro due capitoli.**
 - Gli identificativi dei parlanti sono quelli di `src/story.js` (`brace`, `nerea`, `aurea`, `silvana`, `lumen`, `coll`, `gnocco`…).
 
+# Prologo-tutorial
+**Prologo-tutorial (decisione dell'8 dicembre 2026).** I primi tre capitoli già presenti nel gioco (1. Valle delle Lucciole, 2. Vulcano di Brace, 3. Isole del Cielo) restano all'inizio della storia principale e svolgono due funzioni:
+- **Tutorial:** insegnano le meccaniche una alla volta, mostrandole in gioco. Prima le catene di gemme e i colori delle classi, poi le abilità e i blocchi speciali, poi boss, ondate ed equipaggiamento. Ogni livello introduce al massimo una novità. La difficoltà è bassa e non si può perdere male.
+- **Introduzione alla storia:** presentano le quattro eroine, il loro villaggio (la Valle delle Lucciole), il Gufo Lumen, il furto delle Pietre e le prime apparizioni del Collezionista e di Gnocco. Seminano i segreti senza svelarli: il debito di Aurea, i Custodi scomparsi di Silvana, la madre di Brace e Nerea. Alla fine del capitolo 3 si apre il primo varco verso l'epoca 1.
+- I tre capitoli restano leggeri e ironici; hanno al massimo un piccolo dilemma, perché qui le scelte servono a insegnare come funzionano.
+- Tutti gli altri mondi già creati (Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso) e le loro reclute restano nella sezione Bonus.
+
 # Filone principale: 50 epoche
 ## Regole
 - Il viaggio segue l'**ordine cronologico**. Ogni epoca è un capitolo del filone principale.
 - Ogni epoca ha **un personaggio reclutabile** e **un boss finale**. I 50 reclutabili sono **25 donne e 25 uomini**.
-- I mondi già presenti nel gioco (Valle, Vulcano, Isole, Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso) e le loro reclute **non fanno parte della storia principale**: sono nella sezione Bonus. Non usarli.
+- Il viaggio è preceduto dal **prologo-tutorial** dei capitoli 1-3 (Valle delle Lucciole, Vulcano di Brace, Isole del Cielo).
+- Gli altri mondi già presenti nel gioco (Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso) e le loro reclute **non fanno parte della storia principale**: sono nella sezione Bonus. Non usarli.
 - **Il boss non è un malvagio.** È una figura storica in cui si è conficcato un frammento di Pietra del Collezionista: la sua ossessione più grande diventa possesso. Batterlo significa liberarlo, e dopo la battaglia ha sempre una scena in cui torna sé stesso. Così si combattono figure storiche senza trasformarle in cattivi e senza falsare la storia.
 - **Stile per i personaggi reali:** glamour dignitoso, mai caricaturale. Per le figure religiose (sante, riformatori, mistici) lo stile deve essere sobrio.
 
@@ -264,7 +272,7 @@ Reclutabili: 25 ♀ e 25 ♂.
 2. **Anna Frank non compare come carta né come boss.** Al suo posto Nancy Wake, «Topo Bianco», agente della Resistenza.
 3. **Persone viventi: alter ego caricaturali** che alludono chiaramente all'originale con nome storpiato, tratti e oggetti simbolo. Sono caricature affettuose: si prende in giro lo stile pubblico, mai la vita privata, l'aspetto fisico in modo umiliante o le sofferenze reali (es. per Malala nessun riferimento all'attentato).
 4. **Coppie di eroi:** si tiene un eroe come recluta e il boss diventa un alter ego caricaturale del vero antagonista dell'epoca (41, 43, 45).
-5. **Giulio Cesare** e tutti i mondi già fatti: restano come sono, nella sezione Bonus.
+5. **Giulio Cesare** e i mondi già fatti, tranne i 3 del prologo: restano come sono, nella sezione Bonus.
 
 Bilancio finale delle reclute: 25 ♀ e 25 ♂.
 

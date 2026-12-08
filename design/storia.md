@@ -73,7 +73,8 @@ La storia diventa ramificata, con scelte che pesano, morti possibili e più fina
 **Struttura (8 dicembre 2026):**
 - [epoche.md](epoche.md): filone principale, 50 epoche storiche.
 - [filler.md](filler.md): 50 mondi filler di fantasia.
-- Tutti i mondi già presenti nel gioco, compresa la Tana del Tasso di Grifo, sono nella **sezione Bonus** e fuori dalla storia principale.
+- I capitoli 1-3 (Valle, Vulcano, Isole) restano come **prologo-tutorial**: insegnano il gioco e introducono la storia.
+- Gli altri mondi già presenti nel gioco, compresa la Tana del Tasso di Grifo, sono nella **sezione Bonus** e fuori dalla storia principale.
 - Nel gioco attuale i capitoli 1-11 restano giocabili finché la nuova storia non viene costruita.
 
 ## Regole dell'area

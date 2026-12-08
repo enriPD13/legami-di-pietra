@@ -36,12 +36,16 @@ REGOLE NON NEGOZIABILI
    - Anna Frank non compare come personaggio giocabile né come boss.
    - Le persone viventi compaiono solo attraverso gli alter ego indicati nel pacchetto: caricature affettuose dello stile pubblico, mai della vita privata o di sofferenze reali.
 7. Copyright: nessun personaggio, nome, scena, frase o oggetto tipico di opere protette (film, serie, fumetti, videogiochi, romanzi recenti). Usa solo i personaggi del pacchetto. Miti, leggende e classici di pubblico dominio vanno usati nella versione del testo originale. Citazioni famose: solo di pubblico dominio, al massimo una per scena, usate con ironia.
-8. I mondi e le reclute della "sezione Bonus" (Valle, Vulcano, Isole, Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso, e Bramante, Cleopatra, Tomoe, Kaori, Rancore, Vipra, IX-9, Grifo) NON fanno parte di questa storia. Non usarli.
+8. PROLOGO-TUTORIAL: la storia inizia con 3 capitoli di 7 livelli già esistenti (1. Valle delle Lucciole, 2. Vulcano di Brace, 3. Isole del Cielo). Servono da tutorial, con una meccanica nuova alla volta mostrata giocando, e da introduzione alla storia: eroine, Lumen, il furto delle Pietre, le prime apparizioni del Collezionista e di Gnocco, i segreti seminati ma non svelati. Sono leggeri e ironici, con al massimo un piccolo dilemma. Alla fine del capitolo 3 si apre il varco verso l'epoca 1.
+   I mondi e le reclute della "sezione Bonus" (Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso, e Cesare e Elena nelle versioni attuali, Cleopatra, Tomoe, Kaori, Rancore, Vipra, IX-9, Grifo) NON fanno parte di questa storia. Non usarli.
 9. Le quattro eroine (Brace, Nerea, Aurea, Silvana) sono adulte. Le relazioni sentimentali sono ammesse, anche tra donne, raccontate con delicatezza e senza contenuti espliciti.
 10. Scrivi in italiano.
 
 FASE 1 — STRUTTURA GENERALE (solo questo, niente dialoghi)
 Produci, in Markdown e con esattamente questi titoli:
+
+## 0. Prologo-tutorial
+Per i 3 capitoli del prologo, livello per livello (21 livelli): la meccanica insegnata, l'evento di storia e il segreto seminato. Niente dialoghi completi, ancora.
 
 ## 1. Le saghe
 Raggruppa le 50 epoche in 8-10 saghe, come gli archi di una serie animata. Per ogni saga:
@@ -90,7 +94,7 @@ Elenco completo di tutti i segnalini creati (nome e significato), delle coppie d
 
 ## PROMPT DI CONTINUAZIONE (uno per ogni blocco di 5 epoche)
 
-Sostituisci X e Y con i numeri delle epoche: 1-5, 6-10, e così via fino a 46-50. Allega di nuovo il pacchetto se Gemini non lo ricorda, e incolla l'ultimo Registro di continuità.
+Prima di tutto scrivi il prologo: sostituisci «le epoche da X a Y e dei loro filler» con «i 3 capitoli del prologo-tutorial (7 livelli ciascuno, con le stesse regole di formato, senza filler)». Poi sostituisci X e Y con i numeri delle epoche: 1-5, 6-10, e così via fino a 46-50. Allega di nuovo il pacchetto se Gemini non lo ricorda, e incolla l'ultimo Registro di continuità.
 
 ```
 Proseguiamo con la FASE 2: scrittura delle epoche da X a Y e dei loro filler. Rispetta la bibbia allegata, la struttura della Fase 1 e questo Registro di continuità:

@@ -5,7 +5,8 @@ Fa parte della [bibbia della storia](bibbia-storia.md). L'elenco originale di En
 ## Regole
 - Il viaggio segue l'**ordine cronologico**. Ogni epoca è un capitolo del filone principale.
 - Ogni epoca ha **un personaggio reclutabile** e **un boss finale**. I 50 reclutabili sono **25 donne e 25 uomini**.
-- I mondi già presenti nel gioco (Valle, Vulcano, Isole, Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso) e le loro reclute **non fanno parte della storia principale**: sono nella sezione Bonus (vedi bibbia, sezione 8).
+- Il viaggio è preceduto dal **prologo-tutorial** dei capitoli 1-3 (Valle delle Lucciole, Vulcano di Brace, Isole del Cielo).
+- Gli altri mondi già presenti nel gioco (Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso) e le loro reclute **non fanno parte della storia principale**: sono nella sezione Bonus (vedi bibbia, sezione 8).
 - **Il boss non è un malvagio.** È una figura storica in cui si è conficcato un frammento di Pietra del Collezionista: la sua ossessione più grande diventa possesso. Batterlo significa liberarlo, e dopo la battaglia ha sempre una scena in cui torna sé stesso. Così si combattono figure storiche senza trasformarle in cattivi e senza falsare la storia.
 - **Stile per i personaggi reali:** glamour dignitoso, mai caricaturale. Per le figure religiose (sante, riformatori, mistici) lo stile deve essere sobrio.
 
