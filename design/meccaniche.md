@@ -68,5 +68,6 @@ Come funziona il gioco: battaglia, classi, progressione, equipaggiamento, econom
 - [ ] Revisione completa del codice rispetto all'ambito 1 di `linee-guida.md`.
 
 ## Registro
+- 2026-12-08: mappa: non compare più il «Capitolo G/H» dopo Ospiti o Inferi; dopo un livello la mappa torna sul capitolo appena giocato invece che sull'ultimo aperto (test `tools/test/mappa.py`).
 - 2026-12-08: test automatici spostati in `tools/test/`.
 - 2026-12-03: completi per classe; Porta degli Inferi; colori legati alla classe.
