@@ -232,3 +232,11 @@ Le scelte non sono menu con «buono» e «cattivo». Sono **dilemmi in cui la sq
 - Il Collezionista si chiama **Teodoro**, «dono degli dèi»: lui crede di custodire doni. Il suo mondo è **Vespero**.
 - Le scelte sono definitive; si può rigiocare con il Nuovo ciclo.
 - Il menu Trama si sblocca solo giocando.
+
+## Regole aggiunte dopo la Fase 1 (8 dicembre 2026)
+- **La Storia non cambia, cambiano le persone.** I grandi fatti storici avvengono comunque. Le scelte cambiano quanto il frammento domina il boss, come i personaggi vivono i fatti, chi si unisce alla squadra e le variabili della squadra.
+- **Morti:** possono morire solo personaggi inventati (eroine, guide, Gnocco, Custodi, reclute originali dei filler). Le reclute storiche reali possono lasciare la squadra ma non muoiono.
+- **Alter ego dei viventi:** le loro ossessioni vengono dallo stile pubblico, mai da posizioni politiche inventate. Čajka vuole essere la prima nello spazio; Rautenmutti vuole il compromesso infinito.
+- **Bilancia:** sempre tra −10 e +10; si muove solo nei dilemmi importanti (±1) e nelle svolte (±2).
+- **Dilemmi:** vari (non solo libertà contro controllo), ognuno con un costo concreto; l'opzione più dura non spetta sempre a Brace.
+- **Prologo:** usa solo le meccaniche reali del gioco e i boss esistenti (Treant antico, Drago elementale, Treant di cristallo).
