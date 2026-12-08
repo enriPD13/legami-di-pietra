@@ -68,6 +68,7 @@ Come funziona il gioco: battaglia, classi, progressione, equipaggiamento, econom
 - [ ] **Storia ramificata (dalla bibbia):** variabili di affinità, segnalini e bilancia Libertà↔Custodia nel salvataggio, con migrazione. Le scelte sono definitive, non si ricarica un capitolo.
 - [ ] **Nuovo ciclo (Nuova partita+):** a storia finita si ricomincia con i nemici calibrati sul livello della squadra e con ricompense proporzionate (esperienza, oggetti, oro). Scelte e segnalini si azzerano; squadra, carte e oggetti restano.
 - [ ] **Menu Trama** sbloccato solo giocando; un personaggio morto non si può usare in Storia ma resta usabile nelle altre modalità.
+- [ ] **Budai, il Monaco Ridente:** guida spirituale del filone storico, con un ruolo di gioco marcato come il drago Splendore (es. «illuminazioni» o benedizioni periodiche). Da progettare insieme all'area Storia.
 - [ ] Revisione completa del codice rispetto all'ambito 1 di `linee-guida.md`.
 
 ## Registro

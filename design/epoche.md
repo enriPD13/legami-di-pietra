@@ -19,11 +19,11 @@ Classi: G = Guerriero (rosso), L = Ladro (giallo), M = Mago (blu), A = Arciere (
 | 2 | Rivoluzione Neolitica | Donna di Çatalhöyük ♀ | M | Ötzi ♂ | |
 | 3 | Età del Bronzo e scrittura | Enheduanna ♀ | M | Hammurabi ♂ | Il codice come possesso: tutto scritto e immutabile |
 | 4 | Minoici e Micenei | Axotas ♂ | L | Eritha ♀ | |
-| 5 | Età del Ferro, Fenici | Didone ♀ | L | Hiram I ♂ | |
-| 6 | Età Assiale | Maitreyi ♀ | M | **Ashoka** ♂ (al posto del Buddha) | Il Buddha solo come guida, senza combattimento: vedi sotto |
+| 5 | Età del Ferro, Fenici | Hiram I ♂ | L | Didone ♀ | Didone come boss: amore, abbandono, ossessione (tema pieno) |
+| 6 | Età Assiale | Maitreyi ♀ | M | Ashoka ♂ | Il Buddha non combatte; la guida spirituale è **Budai, il Monaco Ridente** (vedi sotto) |
 | 7 | Grecia di Pericle | Pericle ♂ | G | Aspasia ♀ | |
 | 8 | Alessandro ed Ellenismo | Alessandro Magno ♂ | G | Olimpiade d'Epiro ♀ | Madre possessiva: in pieno tema |
-| 9 | Repubblica Romana | Giulio Cesare ♂ | G | Cornelia ♀ | Cesare esiste già come carta e resta reclutabile |
+| 9 | Repubblica Romana | Giulio Cesare ♂ | G | Cornelia ♀ | ⏸ In standby: Cesare è già una carta e potrà diventare contenuto premium |
 | 10 | Dinastia Qin | Vedova Qing ♀ | L | Qin Shi Huang ♂ | L'imperatore che voleva l'immortalità |
 | 11 | Pax Romana | Ottaviano Augusto ♂ | G | Livia Drusilla ♀ | |
 | 12 | Dinastia Han | Zhang Qian ♂ | A | Ban Zhao ♀ | La storica che vuole «fissare» la storia per sempre |
@@ -55,25 +55,36 @@ Classi: G = Guerriero (rosso), L = Ladro (giallo), M = Mago (blu), A = Arciere (
 | 38 | Rivoluzione e Napoleone | Olympe de Gouges ♀ | L | Napoleone Bonaparte ♂ | |
 | 39 | Restaurazione e Moti | Cristina Trivulzio di Belgiojoso ♀ | A | Klemens von Metternich ♂ | |
 | 40 | Risorgimento | Camillo Benso di Cavour ♂ | L | Anita Garibaldi ♀ | Diplomazia contro rivoluzione |
-| 41 | Guerra di Secessione | Harriet Tubman ♀ | A | Abraham Lincoln ♂ | ⚠ Da decidere: vedi sotto |
+| 41 | Guerra di Secessione | Harriet Tubman ♀ | A | **Gen. Cornelius Ferrocatene** ♂ (alter ego) | Generale schiavista immaginario: caricatura dei comandanti confederati |
 | 42 | Seconda Rivoluzione Industriale | Marie Curie ♀ | M | Thomas Edison ♂ | |
-| 43 | Prima Guerra Mondiale | Edith Cavell ♀ | M | Woodrow Wilson ♂ | ⚠ Da decidere: vedi sotto |
+| 43 | Prima Guerra Mondiale | Woodrow Wilson ♂ | G | **Kaiser Baffobronzo** ♂ (alter ego) | Caricatura dell'imperatore tedesco (elmo chiodato, baffi all'insù). Edith Cavell compare nel menu Trama |
 | 44 | Rivoluzione Russa | Aleksandra Kollontaj ♀ | G | Vladimir Lenin ♂ | |
-| 45 | Depressione e Totalitarismi | Hannah Arendt ♀ | M | Franklin D. Roosevelt ♂ | ⚠ Da decidere: vedi sotto |
-| 46 | Seconda Guerra Mondiale | Winston Churchill ♂ | G | ⚠ da decidere | Anna Frank non combatte: vedi sotto |
-| 47 | Guerra Fredda | John F. Kennedy ♂ | A | **Sergej Korolëv** ♂ (al posto di Tereškova) | Persone viventi: vedi sotto |
+| 45 | Depressione e Totalitarismi | Hannah Arendt ♀ | M | **Il Grande Oratore** ♂ (alter ego) | Dittatore immaginario, caricatura dei tiranni dell'epoca: balcone, megafono, divise |
+| 46 | Seconda Guerra Mondiale | **Nancy Wake, «Topo Bianco»** ♀ | L | Winston Churchill ♂ | Nancy Wake al posto di Anna Frank; Churchill boss «non ci arrenderemo mai» portato all'ossessione |
+| 47 | Guerra Fredda | John F. Kennedy ♂ | A | **Comandante Čajka** ♀ (alter ego di Tereškova) | «Čajka», gabbiano, era il suo nome in codice |
 | 48 | Decolonizzazione | Mahatma Gandhi ♂ | M | Indira Gandhi ♀ | |
-| 49 | Muro di Berlino | Michail Gorbačëv ♂ | L | **Erich Honecker** ♂ (al posto di Merkel) | Persone viventi |
-| 50 | Rivoluzione Digitale | Tim Berners-Lee ♂ ⚠ | L | **«L'Archivio»**, IA del Collezionista | Ultima epoca: porta al finale |
+| 49 | Muro di Berlino | Michail Gorbačëv ♂ | L | **Kanzlerin Rautenmutti** ♀ (alter ego di Merkel) | Mani a rombo, giacca a tre bottoni, pazienza infinita |
+| 50 | Rivoluzione Digitale | **Malika Pennadoro** ♀ (alter ego di Malala) | M | **Sir Tim Ragnatela** ♂ (alter ego di Berners-Lee) | Sir Tim vuole collegare tutto per sempre: la sua Rete è diventata l'Archivio del Collezionista. Ultima epoca, porta al finale |
 
 Reclutabili: 25 ♀ e 25 ♂.
 
-## Punti delicati (decisioni di Enrico)
-1. **Il Buddha e Maometto non compaiono come combattenti né come immagini.**
-   - Per molti credenti raffigurare Maometto è offensivo, e un videogioco in cui lo si affronta o lo si «colleziona» rischierebbe reazioni molto serie. Lo stesso vale, in misura minore, per Khadija e per il Buddha.
-   - Proposta: nell'epoca 6 il Buddha è presente solo come voce o guida, mai combattuto, e il boss è Ashoka prima della conversione (la guerra di Kalinga).
-   - Nell'epoca 16 si raccontano l'Egira e l'espansione, ma con la regina berbera Dihya, che resistette all'avanzata, e il generale Hassan ibn al-Nu'man, che la affrontò.
-2. **Anna Frank** era una ragazza ed è una vittima della Shoah: non può essere né una carta glamour né un boss. Proposta: compare solo nel menu Trama, in una scena scritta con grande rispetto. Il boss dell'epoca 46 dovrebbe essere un antagonista di fantasia, un generale del Collezionista. Usare figure naziste reali come boss è possibile, ma porta problemi di classificazione e di legge, soprattutto in Germania.
-3. **Persone viventi** (Merkel, Malala, Berners-Lee e, per quanto ne so, Tereškova): disegnarle in stile glamour o farle combattere crea problemi di immagine e di diritti. Proposta: compaiono solo come citazioni o comparse non disegnate. Per Berners-Lee serve una scelta: tenerlo come recluta in versione rispettosa oppure sostituirlo, per esempio con Alan Turing o Ada Lovelace.
-4. **Coppie in cui entrambi sono eroi** (epoche 41, 43, 45): grazie alla regola del «frammento» si possono comunque combattere, ma affrontare Lincoln, Wilson o Roosevelt può sembrare strano. In alternativa il boss di queste epoche può essere un antagonista storico vero: un generale schiavista, il comando della guerra di trincea, un dittatore dell'epoca.
-5. **Giulio Cesare** è già una carta del gioco: resta reclutabile nell'epoca 9. Il mondo-filler «Roma» va adattato per non ripetere la sua storia.
+## Decisioni prese (8 dicembre 2026)
+1. **Buddha e Maometto non combattono e non vengono raffigurati.** Epoca 6: boss Ashoka. Epoca 16: Dihya contro Hassan ibn al-Nu'man.
+   **Guida spirituale: Budai, il Monaco Ridente.**
+   - È il personaggio comico ricorrente del filone storico, con un ruolo marcato come quello del drago Splendore.
+   - Budai (Hotei in Giappone) è una figura del folklore buddhista già rappresentata da secoli come allegra e paffuta: si presta alla caricatura senza offendere.
+   - Regole: si ride della sua allegria, della pancia, del sacco di doni e dei suoi indovinelli. Mai battute sulla fede, sul Buddha storico o sui riti, e la sua immagine non si usa per oggetti di uso basso (scarpe, tappeti).
+   - Il Siddhartha storico è citato con rispetto nel menu Trama.
+   - Tocco narrativo: Budai è tradizionalmente legato a Maitreya, e la recluta dell'epoca 6 è Maitreyi.
+2. **Anna Frank non compare come carta né come boss.** Al suo posto Nancy Wake, «Topo Bianco», agente della Resistenza.
+3. **Persone viventi: alter ego caricaturali** che alludono chiaramente all'originale con nome storpiato, tratti e oggetti simbolo. Sono caricature affettuose: si prende in giro lo stile pubblico, mai la vita privata, l'aspetto fisico in modo umiliante o le sofferenze reali (es. per Malala nessun riferimento all'attentato).
+4. **Coppie di eroi:** si tiene un eroe come recluta e il boss diventa un alter ego caricaturale del vero antagonista dell'epoca (41, 43, 45).
+5. **Giulio Cesare** e i mondi storici già fatti: restano come sono, in standby, come possibile contenuto premium.
+
+Bilancio finale delle reclute: 25 ♀ e 25 ♂.
+
+## Regole per gli alter ego
+- Nome storpiato ma riconoscibile.
+- Due o tre tratti simbolo esagerati (oggetti, gesti, frasi tipiche).
+- Nessuna somiglianza fotografica.
+- Mai attribuire agli alter ego di persone viventi crimini o fatti falsi gravi: il «frammento di Pietra» rende esagerate le loro ossessioni, non li rende criminali.

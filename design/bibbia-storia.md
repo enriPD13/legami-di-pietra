@@ -134,6 +134,7 @@ Partecipano alla trama soprattutto quando sono in squadra: le scene cambiano se 
 | **Vipra** | Maga | Fiducia zero; vende informazioni | Ha già venduto la squadra una volta (capitolo 10) | Mette a nudo i segreti degli altri | Redenzione o fuga |
 | **IX-9** | Arciere | Una macchina che impara i sentimenti in percentuali | Può fare da recipiente per una Pietra | Legame tenero con Kaori e Gnocco | Si sacrifica per riaccendere una Pietra (capitolo 11) |
 | **Grifo** (ospite) | Guerriero | Uomo-tasso mezzo pietrificato: una teca uscita male | È la prova vivente di cosa fanno le teche | Burbero con tutti | Personaggio dell'evento; i suoi Ricordi completano il mistero delle teche |
+| **Budai, il Monaco Ridente** | — | Allegria, doni, indovinelli | Guida spirituale del filone storico (vedi epoche.md) | Prende in giro tutti, Teodoro compreso | Non muore: è il comico saggio |
 | **Splendore** (drago) | — | Esaudisce desideri, ma ogni desiderio costa un legame | Era la Pietra di un mondo prima di Vespero | Commenta le scelte come un oracolo | Non muore: è il testimone |
 
 ### Personaggi futuri
