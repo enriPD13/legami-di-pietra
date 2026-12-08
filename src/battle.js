@@ -187,7 +187,8 @@ function recruitCheck(){const h=HEROES.find(x=>!x.start&&joinStage(x)===stage.id
  const cc=ensureC().cards;if(st.own){cc['h:'+h.id]=(cc['h:'+h.id]||0)+1;return{h,dup:1}}if(chStars(h.ch)>=h.need){st.own=1;{const av=Math.round(S.team.reduce((a,id)=>a+S.heroes[id].lv,0)/S.team.length);if(st.lv<av){st.lv=Math.max(1,av);st.exp=0}const ae=Math.round(S.team.reduce((a,id)=>a+(S.heroes[id].ev||0),0)/S.team.length);if((st.ev||0)<ae)st.ev=ae}cc['h:'+h.id]=(cc['h:'+h.id]||0)+1;return{h,join:1}}return{h,wait:1}}
 function finish(win,retired){busy=true;const st=STORY[stage.id];
  const after=()=>{const rc=win?recruitCheck():null;save();if(rc&&(rc.join||rc.wait))playDialog(rc.join?RSTORY[rc.h.id].join:RSTORY[rc.h.id].wait).then(()=>finishShow(win,retired,rc));else finishShow(win,retired,rc)};
- if(win&&st&&st.post&&!S.seen[stage.id+'o']){setTimeout(()=>playDialog(st.post).then(()=>{S.seen[stage.id+'o']=1;save();after()}),600);return}after()}
+ const chk=()=>win&&st&&st.choice&&typeof askChoice==='function'&&!stoS().done[stage.id]?askChoice(stage.id,st.choice).then(after):after();
+ if(win&&st&&st.post&&!S.seen[stage.id+'o']){setTimeout(()=>playDialog(st.post).then(()=>{S.seen[stage.id+'o']=1;save();chk()}),600);return}chk()}
 function finishShow(win,retired,rc){busy=true;const box=$('overIn');let bOffs=[],drop=null,dropNew=false,cp=null;
  if(!win){box.innerHTML=`<h2>${retired?'Ritirata':'Sconfitta'}</h2><p class="note">${retired?'La squadra torna alla mappa.':'La squadra è stata sopraffatta. Prova a equipaggiarla meglio o a livellare.'}</p><div class="row2"><button class="btn2" type="button" id="toMap">Mappa</button><button class="btn" type="button" id="again">Riprova</button></div>`}
  else{BS.hp=Math.round(team.hp/team.max*100);const okM=moves<=stage.par,okO=!stage.obj||OBJ[stage.obj[0]].ok(BS,stage.obj[1]),st=1+(okM?1:0)+(okO?1:0),prev=S.stars[stage.id]||0,first=!prev;mission('win');if(first)ensureC().hg+=1;S.stars[stage.id]=Math.max(prev,st);

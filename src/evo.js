@@ -42,7 +42,7 @@ function heroCardFace(h,v){return cardFace(CARD[(v||hver(h))+':'+h.id],{count:1}
 function openHeroCard(id,v){const h=HERO[id],c=ensureC(),e=hev(h),st=S.heroes[id];v=v||hver(h);const sp=heroSpare(h);
  const vers=VORD.filter(x=>c.cards[x+':'+id]);
  $('modalBox').innerHTML=`<button type="button" class="x" id="cls" aria-label="Chiudi">✕</button><div class="cbig" id="czoom">${heroCardFace(h,v)}</div>
- <h2 style="margin:10px 0 0">${esc(h.name)}</h2><p class="note">${EL[h.el].n} · ${CLS[h.cls]} · copie possedute: ${heroCopies(h)}</p>${potLine(h)}${supInfo(h)}
+ <h2 style="margin:10px 0 0">${esc(h.name)}</h2><p class="note">${EL[h.el].n} · ${CLS[h.cls]} · copie possedute: ${heroCopies(h)}</p>${potLine(h)}${supInfo(h)}${typeof ricordiHTML==='function'?ricordiHTML(h):''}
  <div class="vers">${vers.map(x=>`<button type="button" class="vbtn${x===v?' on':''}" data-v="${x}">${RAR[VER[x].r].s}<small>${VER[x].n}×${c.cards[x+':'+id]}</small>${x===hver(h)?'<i>in campo</i>':''}</button>`).join('')}</div>
  ${v!==hver(h)?`<button type="button" class="btn2 wide" id="setver">Metti in campo questa versione (${VER[v].b>VER[hver(h)].b?'+':''}${Math.round((VER[v].b-VER[hver(h)].b)*100)}% statistiche)</button>`:''}
  <div class="evo2"><div class="evh"><b>${EVN[e]} di 7</b><span class="evpips">${'●'.repeat(e+1)}${'○'.repeat(6-e)}</span></div>

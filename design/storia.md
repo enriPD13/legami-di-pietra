@@ -90,5 +90,6 @@ La storia diventa ramificata, con scelte che pesano, morti possibili e più fina
 - [ ] Rileggere tutti i dialoghi per lunghezza delle battute e ripetizioni.
 
 ## Registro
+- 2026-12-08: prologo-tutorial (capitoli 1-3) scritto con Gemini, rivisto e inserito nel gioco: 21 livelli con nuovi titoli e dialoghi, dilemma `villaggio_salutato`, 3 scene del menu Trama, 3 Ricordi per eroina. Correzioni: concordanze, e «ex allievo» al livello 1.6 è diventato «vecchio gufo», per non svelare troppo presto ciò che il 3.6 rivela.
 - 2026-12-08: scritta la prima versione della bibbia della storia (storia ramificata, temi adulti, più finali).
 - 2026-12-08: testi spostati da `game.js` a `src/story.js`, senza modifiche al contenuto (verificato identico).
