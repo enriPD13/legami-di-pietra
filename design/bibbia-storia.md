@@ -215,7 +215,8 @@ Le scelte non sono menu con «buono» e «cattivo». Sono **dilemmi in cui la sq
 - **Struttura a «serie animata»:** la storia principale avrà molti più capitoli degli 11 attuali.
   - Il **filone principale** è il viaggio attraverso epoche e contesti storici reali: Enrico fornirà 50 epoche e 100 personaggi.
   - Gli **episodi filler** sono ambientati nei mondi di fantasia (Valle, Vulcano, Isole, Hoshizora, Metropoli, Neon, Aurora…).
-  - Le sezioni 2, 3 e 6 andranno riscritte di conseguenza quando arriva l'elenco.
+  - Le 50 epoche, in ordine cronologico, con un reclutabile e un boss ciascuna (25 donne e 25 uomini tra i reclutabili), sono in **[epoche.md](epoche.md)**. I mondi già fatti sono filler.
+  - Le sezioni 2, 3 e 6 vanno riscritte quando le scelte aperte di epoche.md sono decise.
 - Il Collezionista si chiama **Teodoro**, «dono degli dèi»: lui crede di custodire doni. Il suo mondo è **Vespero**.
 - Le scelte sono definitive; si può rigiocare con il Nuovo ciclo.
 - Il menu Trama si sblocca solo giocando.
