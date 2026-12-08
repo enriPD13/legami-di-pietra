@@ -5,7 +5,7 @@ Fa parte della [bibbia della storia](bibbia-storia.md). L'elenco originale di En
 ## Regole
 - Il viaggio segue l'**ordine cronologico**. Ogni epoca è un capitolo del filone principale.
 - Ogni epoca ha **un personaggio reclutabile** e **un boss finale**. I 50 reclutabili sono **25 donne e 25 uomini**.
-- I mondi di fantasia già presenti (Valle, Vulcano, Isole, Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora) diventano **episodi filler** fra le epoche. Le loro reclute (Bramante, Cleopatra, Elena, Tomoe, Kaori, Rancore, Vipra, IX-9) restano.
+- I mondi già presenti nel gioco (Valle, Vulcano, Isole, Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli, Neon, Aurora, Tana del Tasso) e le loro reclute **non fanno parte della storia principale**: sono nella sezione Bonus (vedi bibbia, sezione 8).
 - **Il boss non è un malvagio.** È una figura storica in cui si è conficcato un frammento di Pietra del Collezionista: la sua ossessione più grande diventa possesso. Batterlo significa liberarlo, e dopo la battaglia ha sempre una scena in cui torna sé stesso. Così si combattono figure storiche senza trasformarle in cattivi e senza falsare la storia.
 - **Stile per i personaggi reali:** glamour dignitoso, mai caricaturale. Per le figure religiose (sante, riformatori, mistici) lo stile deve essere sobrio.
 
@@ -23,7 +23,7 @@ Classi: G = Guerriero (rosso), L = Ladro (giallo), M = Mago (blu), A = Arciere (
 | 6 | Età Assiale | Maitreyi ♀ | M | Ashoka ♂ | Il Buddha non combatte; la guida spirituale è **Budai, il Monaco Ridente** (vedi sotto) |
 | 7 | Grecia di Pericle | Pericle ♂ | G | Aspasia ♀ | |
 | 8 | Alessandro ed Ellenismo | Alessandro Magno ♂ | G | Olimpiade d'Epiro ♀ | Madre possessiva: in pieno tema |
-| 9 | Repubblica Romana | Giulio Cesare ♂ | G | Cornelia ♀ | ⏸ In standby: Cesare è già una carta e potrà diventare contenuto premium |
+| 9 | Repubblica Romana | Giulio Cesare ♂ | G | Cornelia ♀ | La carta Cesare attuale resta nel Bonus (possibile contenuto premium); qui serve una nuova versione di Cesare per la storia principale |
 | 10 | Dinastia Qin | Vedova Qing ♀ | L | Qin Shi Huang ♂ | L'imperatore che voleva l'immortalità |
 | 11 | Pax Romana | Ottaviano Augusto ♂ | G | Livia Drusilla ♀ | |
 | 12 | Dinastia Han | Zhang Qian ♂ | A | Ban Zhao ♀ | La storica che vuole «fissare» la storia per sempre |
@@ -79,7 +79,7 @@ Reclutabili: 25 ♀ e 25 ♂.
 2. **Anna Frank non compare come carta né come boss.** Al suo posto Nancy Wake, «Topo Bianco», agente della Resistenza.
 3. **Persone viventi: alter ego caricaturali** che alludono chiaramente all'originale con nome storpiato, tratti e oggetti simbolo. Sono caricature affettuose: si prende in giro lo stile pubblico, mai la vita privata, l'aspetto fisico in modo umiliante o le sofferenze reali (es. per Malala nessun riferimento all'attentato).
 4. **Coppie di eroi:** si tiene un eroe come recluta e il boss diventa un alter ego caricaturale del vero antagonista dell'epoca (41, 43, 45).
-5. **Giulio Cesare** e i mondi storici già fatti: restano come sono, in standby, come possibile contenuto premium.
+5. **Giulio Cesare** e tutti i mondi già fatti: restano come sono, nella sezione Bonus.
 
 Bilancio finale delle reclute: 25 ♀ e 25 ♂.
 

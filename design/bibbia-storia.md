@@ -213,6 +213,11 @@ Le scelte non sono menu con «buono» e «cattivo». Sono **dilemmi in cui la sq
 - Gli identificativi dei parlanti sono quelli di `src/story.js` (`brace`, `nerea`, `aurea`, `silvana`, `lumen`, `coll`, `gnocco`…).
 
 ## 8. Decisioni prese
+- **Sezione Bonus (8 dicembre 2026).** Tutti i mondi già creati restano nel gioco ma escono dalla storia principale e finiscono in una sezione Bonus, da riutilizzare in altri modi.
+  - Mondi: Valle delle Lucciole, Vulcano, Isole del Cielo, Roma, Egitto, Grecia, Giappone feudale, Hoshizora, Metropoli degli Eroi, Neon, Stazione Aurora e la Tana del Tasso di Grifo.
+  - Con i mondi passano nel Bonus anche le loro reclute: Bramante, Cesare, Cleopatra, Elena, Tomoe, Kaori, Rancore, Vipra, IX-9 e Grifo.
+  - Restano nella storia principale le quattro eroine, Lumen, Gnocco, Splendore e il Collezionista.
+  - Le parti delle sezioni 3 e 6 che citano questi mondi e queste reclute valgono solo come materiale Bonus finché non vengono riscritte.
 - **Struttura a «serie animata»:** la storia principale avrà molti più capitoli degli 11 attuali.
   - Il **filone principale** è il viaggio attraverso epoche e contesti storici reali: Enrico fornirà 50 epoche e 100 personaggi.
   - Gli **episodi filler** sono ambientati nei mondi di fantasia (Valle, Vulcano, Isole, Hoshizora, Metropoli, Neon, Aurora…).

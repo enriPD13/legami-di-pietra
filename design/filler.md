@@ -25,7 +25,7 @@ Legenda: 📜 = pubblico dominio o figura storica, si usa così · ✳️ = orig
 | 1 | Stonepunk, umani e dinosauri | ✳️ **Iska**, cacciatrice che ruba il fuoco alla tribù rivale ♀ | ✳️ **Brunto Pietraccia**, capotribù fanfarone ♂ |
 | 2 | Età dell'Oro e Dea Madre | ✳️ **Selvaggia**, cresciuta dagli spiriti della foresta ♀ | ✳️ **Ruk**, capotribù che vuole abbattere la foresta ♂ |
 | 3 | Sandalpunk mesopotamico | 📜 **Gilgamesh** ♂ | 📜 **Ishtar** ♀ (nel mito gli scaglia contro il Toro Celeste) |
-| 4 | Mito egeo | 📜 **Elena di Troia** ♀ (già nel gioco) | 📜 **Ulisse** ♂ (il Cavallo) |
+| 4 | Mito egeo | 📜 **Elena di Troia** ♀ (nuova versione: la carta Elena attuale resta nel Bonus) | 📜 **Ulisse** ♂ (il Cavallo) |
 | 5 | Thalassocracy fenicia | 📜 **Tanit** ♀ | 📜 **Melqart** ♂ |
 | 6 | Wuxia mitologico | 📜 **Sun Wukong**, il Re Scimmia ♂ | 📜 **Xiwangmu**, custode delle pesche dell'immortalità ♀ (lui gliele ruba) |
 | 7 | Olimpo e tragedia | 📜 **Eracle** ♂ (dal mito, non dal film Disney) | 📜 **Atena** ♀ |
@@ -76,9 +76,5 @@ Legenda: 📜 = pubblico dominio o figura storica, si usa così · ✳️ = orig
 Reclutabili: 25 ♀ e 25 ♂. Mondi con almeno un originale nuovo: 28.
 
 ## Domande aperte
-- I mondi di fantasia già presenti nel gioco si possono riassorbire nei nuovi filler:
-  - Neon → 50, Metropoli degli Eroi → 46, Hoshizora → 32;
-  - Valle, Vulcano e Isole diventano il prologo;
-  - Aurora diventa l'epilogo nel futuro.
-  Oppure restano mondi a parte?
+- Deciso: i mondi già presenti nel gioco non vengono riassorbiti nei filler. Restano nella sezione Bonus.
 - Le classi dei reclutabili filler si assegnano dopo, bilanciandole con quelle del filone principale.

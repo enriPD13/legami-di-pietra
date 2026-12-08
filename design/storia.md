@@ -70,6 +70,12 @@ La storia diventa ramificata, con scelte che pesano, morti possibili e più fina
 3. **Bozze dei dialoghi dei singoli rami** con un modello più economico (un modello Claude leggero, oppure ChatGPT o Gemini). Al modello si dà la bibbia e la scheda del ramo da scrivere.
 4. **Revisione e inserimento** (qui): coerenza con la bibbia, lunghezze, tono, inserimento nel gioco e test.
 
+**Struttura (8 dicembre 2026):**
+- [epoche.md](epoche.md): filone principale, 50 epoche storiche.
+- [filler.md](filler.md): 50 mondi filler di fantasia.
+- Tutti i mondi già presenti nel gioco, compresa la Tana del Tasso di Grifo, sono nella **sezione Bonus** e fuori dalla storia principale.
+- Nel gioco attuale i capitoli 1-11 restano giocabili finché la nuova storia non viene costruita.
+
 ## Regole dell'area
 - Ogni battuta sta in 2 righe a schermo (circa 140 caratteri) e ogni scambio ha al massimo 5-6 battute prima della battaglia.
 - Le citazioni devono essere di pubblico dominio (storiche, proverbi, classici), al massimo una per livello.
