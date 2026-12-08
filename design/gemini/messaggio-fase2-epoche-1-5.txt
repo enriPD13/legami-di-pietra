@@ -1,0 +1,26 @@
+Il prologo è approvato e già inserito nel gioco. Proseguiamo con la FASE 2: epoche da 1 a 5 e i loro filler (1-5), con il formato del prompt di continuazione.
+
+Promemoria delle regole (valgono sempre):
+- Nel capitolo storico ogni epoca ha 7 livelli, con il boss al 7°; ogni filler ha 5 livelli, con il boss al 5°.
+- Battute nel formato [id] testo, al massimo 140 caratteri; prima della battaglia al massimo 5, dopo al massimo 4.
+- Le battute che dipendono da una scelta passata vanno scritte così: *(Se scelto `segnalino` = sì/no)* `[id] testo`.
+- I dilemmi vanno scritti come nel prologo: situazione; opzioni con il nome del segnalino e il valore (sì/no); la battuta di chi la sostiene; gli effetti espliciti su affinità e bilancia oltre alla penalità automatica.
+- Le meccaniche le insegna già il prologo: da qui in poi Lumen non spiega più i comandi, al massimo commenta.
+- Entra in squadra solo la recluta dell'epoca. Il boss liberato ha la sua scena di liberazione, poi saluta o compare nel menu Trama.
+- La Storia non cambia: le scelte cambiano le persone, non i fatti storici.
+- Personaggi reali: niente caricature offensive. Le citazioni sono solo di pubblico dominio, al massimo una per scena.
+- Per ogni recluta servono 3 Ricordi; per ogni epoca e per ogni filler, una scena del menu Trama.
+
+Registro di continuità dopo il prologo:
+- villaggio_salutato: sì se nel livello 1.7 la squadra ha rassicurato gli anziani (opzione di Silvana), no se è partita subito (opzione di Brace). Puoi usarlo per una battuta di richiamo nell'epoca 1.
+- Affinità: solo brace↔silvana −1 dalla penalità automatica del dilemma 1.7. Tutte le altre a 0. Bilancia 0.
+- Nessuna morte o abbandono.
+- Fili aperti seminati nel prologo:
+  - la ricevuta nello stivale di Aurea (svelata all'epoca 12);
+  - la boccetta azzurra e i frammenti di Nerea (la dipendenza comincia davvero all'epoca 3);
+  - i Custodi che Silvana sospetta chiusi nelle teche;
+  - Lumen chiamato «vecchio gufo» (livello 1.6) e «allievo» (livello 3.6) dal Collezionista;
+  - la madre di Brace e Nerea.
+- Segnalini e struttura delle epoche: quelli della Fase 1 approvata, con le correzioni.
+
+Chiudi con il Registro di continuità aggiornato.
