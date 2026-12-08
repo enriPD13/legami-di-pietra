@@ -72,6 +72,7 @@ Come funziona il gioco: battaglia, classi, progressione, equipaggiamento, econom
 - [ ] Revisione completa del codice rispetto all'ambito 1 di `linee-guida.md`.
 
 ## Registro
+- 2026-12-08: corretto «Azzera progressi». Il salvataggio nuovo non aveva l'elenco dei dialoghi visti, quindi il primo livello non partiva. Ora l'azzeramento ricarica la pagina.
 - 2026-12-08: sistema della storia ramificata (`src/scelte.js`): stato `S.sto` (segnalini, affinità, bilancia, dilemmi fatti), battute con condizione, schermata dei dilemmi con penalità automatica di affinità, menu Trama nella barra laterale, Ricordi nella scheda delle eroine, ostacoli del tutorial nei livelli 2-1, 2-2, 2-3, 3-4, 3-6, 3-7.
 - 2026-12-08: mappa: non compare più il «Capitolo G/H» dopo Ospiti o Inferi; dopo un livello la mappa torna sul capitolo appena giocato invece che sull'ultimo aperto (test `tools/test/mappa.py`).
 - 2026-12-08: test automatici spostati in `tools/test/`.
