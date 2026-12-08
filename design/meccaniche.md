@@ -65,6 +65,9 @@ Come funziona il gioco: battaglia, classi, progressione, equipaggiamento, econom
 - [ ] **Inferi:** valutare un piccolo premio di consolazione per chi arriva lontano senza finire, e controllare che il piano 10 sia superabile in una settimana da un giocatore gratuito bravo (*"premio raggiungibile"*, ambito 4).
 - [ ] Misurare, per ogni livello, quanti tentativi servono (simulazioni) e rendere la difficoltà a dente di sega: un livello facile dopo ogni boss.
 - [ ] Probabilità delle buste e dei desideri: mostrarle nel gioco (trasparenza) e valutare una protezione contro le serie sfortunate (pity).
+- [ ] **Storia ramificata (dalla bibbia):** variabili di affinità, segnalini e bilancia Libertà↔Custodia nel salvataggio, con migrazione. Le scelte sono definitive, non si ricarica un capitolo.
+- [ ] **Nuovo ciclo (Nuova partita+):** a storia finita si ricomincia con i nemici calibrati sul livello della squadra e con ricompense proporzionate (esperienza, oggetti, oro). Scelte e segnalini si azzerano; squadra, carte e oggetti restano.
+- [ ] **Menu Trama** sbloccato solo giocando; un personaggio morto non si può usare in Storia ma resta usabile nelle altre modalità.
 - [ ] Revisione completa del codice rispetto all'ambito 1 di `linee-guida.md`.
 
 ## Registro

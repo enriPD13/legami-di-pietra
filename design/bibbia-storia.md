@@ -3,7 +3,7 @@
 Documento canonico per chiunque scriva testi del gioco: Claude, altri modelli, Enrico. Le bozze dei dialoghi devono rispettarlo.
 Se una bozza lo contraddice, ha ragione la bibbia; se la bibbia va cambiata, si cambia qui prima di scrivere.
 
-Versione 1, 8 dicembre 2026: proposta di Claude, da correggere.
+Versione 1.1, 8 dicembre 2026: proposta di Claude con le prime decisioni di Enrico.
 
 ---
 
@@ -111,7 +111,7 @@ Sono cresciute insieme a Lucciole, nella Valle. Sono una famiglia scelta, e prop
 
 ### L'antagonista
 
-**Il Collezionista** — Ilario, ultimo Custode di Vespero
+**Il Collezionista** — Teodoro, ultimo Custode di Vespero
 - **Volti:** «???», «Signore senza volto», «Eco del Collezionista». Ha ceduto pezzi di sé alle Pietre per tenerle accese: il volto è stata la prima cosa a sparire.
 - **Ferita:** ha visto il suo mondo spegnersi perché tutti si sono abbandonati a vicenda, compreso il suo allievo Lumen.
 - **Desiderio:** che nessun legame finisca più. Nella teca niente si perde.
@@ -161,7 +161,14 @@ Le scelte non sono menu con «buono» e «cattivo». Sono **dilemmi in cui la sq
 - Ogni mondo ha 1 dilemma principale, che cambia segnalini e Bilancia, e 1-2 scelte minori, che cambiano l'affinità.
 - I rami si riuniscono sempre sul boss del mondo. Mappe e livelli non cambiano.
 - Se un personaggio muore o lascia la squadra, nel modo Storia non è più selezionabile. La sua carta resta giocabile negli Inferi, negli eventi e nelle altre modalità.
-- Una scelta importante non si può rifare subito. Si può però ricominciare la storia da un salvataggio di capitolo, opzione da valutare.
+- **Le scelte sono definitive.** Non si ricarica un capitolo per cambiare una decisione.
+- **Nuovo ciclo.** Finita la storia, la si può ricominciare da capo a difficoltà aumentata:
+  - i nemici sono calibrati sul livello del giocatore;
+  - ricompense, esperienza e oggetti sono proporzionati;
+  - le scelte ripartono da zero, così si possono esplorare altri rami e altri finali;
+  - squadra, carte e oggetti restano.
+  Ogni ciclo ricalibra la storia sul livello attuale.
+- **Il menu Trama si sblocca solo giocando** (avanzando nella storia, con le scelte e l'affinità), mai con valute o oggetti.
 
 ---
 
@@ -172,7 +179,7 @@ Le scelte non sono menu con «buono» e «cattivo». Sono **dilemmi in cui la sq
 | **Il Nuovo Patto** (finale vero) | Dolceamaro e luminoso | Bilancia verso la Libertà, Lumen perdonato, Gnocco salvato, affinità alta tra le quattro eroine. Il Collezionista accetta di liberare le teche. Le Pietre vengono rifondate su un legame nuovo, quello della squadra. Qualcuno ha pagato lungo la strada. |
 | **Liberazione** | Amaro | Bilancia verso la Libertà ma pochi legami salvati. Il Collezionista è sconfitto e muore. Le reclute storiche tornano nei loro tempi, verso il loro destino. Lumen muore riaccendendo l'ultima Pietra. La squadra si separa. |
 | **La Teca** | Inquietante e dolce | Bilancia verso la Custodia. La squadra si allea col Collezionista: niente più perdite, niente più scelte. Epilogo silenzioso dentro il cristallo. |
-| **La nuova Collezionista** | Il più amaro | Brace ha perso troppo (almeno due morti, Aurea cacciata, affinità bassa). Prende il posto di Ilario. Nell'ultima scena Nerea la guarda attraverso il vetro. |
+| **La nuova Collezionista** | Il più amaro | Brace ha perso troppo (almeno due morti, Aurea cacciata, affinità bassa). Prende il posto di Teodoro. Nell'ultima scena Nerea la guarda attraverso il vetro. |
 | **Frantumi** | Tragico | La fiducia è crollata: tradimenti non perdonati, affinità molto basse. La squadra si sfalda prima della fine e il Collezionista vince senza combattere. |
 
 ---
@@ -204,7 +211,7 @@ Le scelte non sono menu con «buono» e «cattivo». Sono **dilemmi in cui la sq
 - **Ogni scelta cambia qualcosa che si vede entro due capitoli.**
 - Gli identificativi dei parlanti sono quelli di `src/story.js` (`brace`, `nerea`, `aurea`, `silvana`, `lumen`, `coll`, `gnocco`…).
 
-## 8. Domande ancora aperte
-- Nomi: «Ilario» per il Collezionista e «Vespero» per il suo mondo vanno bene?
-- Ricominciare la storia da un capitolo precedente sì o no (influenza quanto pesano le scelte)?
-- Il menu Trama si sblocca solo giocando, o anche con oggetti e valute?
+## 8. Decisioni prese
+- Il Collezionista si chiama **Teodoro**, «dono degli dèi»: lui crede di custodire doni. Il suo mondo è **Vespero**.
+- Le scelte sono definitive; si può rigiocare con il Nuovo ciclo.
+- Il menu Trama si sblocca solo giocando.
