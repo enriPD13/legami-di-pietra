@@ -136,3 +136,31 @@ Ottimo lavoro sulla Fase 1. Prima della Fase 2 correggi questi punti e rimanda S
    - Epoca 4: Eritha è sacerdotessa a Pilo; scegli un'ambientazione coerente (palazzo di Pilo, eco del crollo minoico).
 10. ACCETTATE le tue proposte di modifica 1, 2 e 3: integrale.
 ```
+
+---
+
+# Seconda revisione: le correzioni di Gemini
+
+Fonte: [fase1-correzioni-gemini.md](fase1-correzioni-gemini.md). Sostituisce le sezioni 0, 4, 5, 7 e 9 della Fase 1. Le altre sezioni restano quelle di [fase1-gemini.md](fase1-gemini.md).
+
+## Esito: approvata
+Le correzioni chieste sono state fatte:
+- il prologo usa le meccaniche reali e i boss esistenti;
+- i dilemmi coprono assi diversi;
+- la bilancia si muove solo 16 volte (massimo +17, saturato a +10; minimo −8);
+- i finali hanno un ordine di priorità con un finale di ripiego;
+- muoiono solo personaggi inventati;
+- gli alter ego sono sistemati;
+- Pilo è corretto.
+
+## Regole che applichiamo noi in fase di inserimento nel gioco
+Non serve rimandare a Gemini questi punti.
+1. **Costo delle scelte.** Ogni opzione premia solo una coppia di personaggi, quindi il costo non si vede. Regola automatica: chi sosteneva l'opzione scartata perde 1 di affinità con chi sosteneva quella scelta.
+2. **Gemme abilità.** Nel gioco non nascono dalle catene lunghe: arrivano dalla griglia secondo le sequenze di caduta. Il testo del tutorial 1.6 va adattato.
+3. **Rientro di Aurea.** Vale l'epoca 20, come nella sezione 5. La conseguenza indicata all'epoca 21 si sposta all'epoca 20.
+4. **relazione_aurea_silvana** si attiva all'epoca 34 se `aff(aurea,silvana) >= 3` e Aurea non è stata cacciata.
+5. **Filler 12** si gioca prima dell'epoca 12, perché la sezione 2 non è stata corretta.
+6. **Finale di ripiego.** Se scatta il ripiego con la bilancia negativa, si usa una variante più cupa di «Liberazione»: il Collezionista è sconfitto, ma la squadra non crede davvero in ciò che ha fatto. Da scrivere nella Fase 3.
+
+## Da far rispettare nella Fase 2
+- **I boss non entrano in squadra.** In diverse conseguenze Gemini scrive che entrano nel gruppo sia la recluta sia il boss (Anita, Rautenmutti, Čajka…). Entra solo la recluta dell'epoca; il boss liberato può comparire nel menu Trama o salutare.

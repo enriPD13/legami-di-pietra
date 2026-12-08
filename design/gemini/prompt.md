@@ -159,3 +159,27 @@ Per ogni finale:
 - destino di ogni eroina e delle guide.
 Infine, cosa cambia nel «Nuovo ciclo» (la storia ricominciata), se vuoi suggerire piccoli segreti per chi rigioca.
 ```
+
+---
+
+## PROMPT PER PARTIRE CON LA FASE 2 (prologo)
+
+```
+La Fase 1, con le tue correzioni, è approvata. Iniziamo la FASE 2 con il PROLOGO-TUTORIAL: scrivi i 3 capitoli (7 livelli ciascuno) seguendo la struttura approvata e il formato del prompt di continuazione:
+- titolo e situazione di ogni livello;
+- dialogo prima (al massimo 5 battute) e dopo (al massimo 4 battute);
+- formato [id] testo, al massimo 140 caratteri a battuta.
+Niente filler per il prologo.
+
+Regole in più valide da ora:
+- Le gemme abilità (spada, bomba, frecce, pozione) non nascono dalle catene lunghe: arrivano sulla griglia da sole. Nel tutorial si insegna a usarle, non a crearle.
+- Il tutorial deve spiegare le meccaniche dentro i dialoghi, in modo naturale e ironico (Lumen pedante, Brace impaziente), mai con frasi da manuale. Una meccanica per livello, come da struttura.
+- I boss liberati non entrano mai in squadra: entra solo la recluta dell'epoca. Nel prologo non si recluta nessuno.
+- Il dilemma del livello 1.7 (villaggio_salutato) va scritto con le due opzioni, le battute di chi le sostiene e una battuta di conseguenza per ciascuna all'inizio del capitolo 2.
+
+Per ciascun capitolo aggiungi anche:
+- la scena del menu Trama del capitolo (150-400 parole);
+- 3 Ricordi per ciascuna delle 4 eroine, da distribuire nei tre capitoli (60-120 parole l'uno, dal più leggero al più intimo, senza svelare i segreti).
+
+Chiudi con il Registro di continuità aggiornato.
+```
