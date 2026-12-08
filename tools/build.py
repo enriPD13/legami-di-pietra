@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 NC=int(subprocess.run(['git','-C',ROOT,'rev-list','--count','HEAD'],capture_output=True,text=True).stdout.strip() or 0)+1
 NOW=datetime.datetime.now(ZoneInfo('Europe/Rome'))
 VER='1.%d'%NC;BUILD=NOW.strftime('%Y%m%d%H%M%S');VDATE=NOW.strftime('%d/%m/%Y %H:%M')
-html=S('head.html').replace('__VER__',VER).replace('__BUILD__',BUILD).replace('__VDATE__',VDATE)+S('game.js').replace('/*ITEM_ART_IDS*/','const ITEM_ART_IDS=%s;'%ART,1)+'\n'+S('cards.js')+'\n'+S('evo.js')+'\n'+S('diamonds.js')+'\n'+S('gems.js')+S('icons.js')+'\n'+S('gear.js')+'\n'+S('balance.js')+'\n'+S('fx.js')+'\n'+S('daily.js')+'\n'+S('energy.js')+'\n'+S('variant.js')+'\n'+S('supreme.js')+'\n'+S('dragon.js')+'\n'+S('guest.js')+'\n'+S('hell.js')+'\n'+S('battle.js')+'\n</script>\n</body>\n</html>\n'
+html=S('head.html').replace('/*@STYLE*/',S('style.css'),1).replace('__VER__',VER).replace('__BUILD__',BUILD).replace('__VDATE__',VDATE)+S('game.js').replace('/*@STORY*/',S('story.js'),1).replace('/*ITEM_ART_IDS*/','const ITEM_ART_IDS=%s;'%ART,1)+'\n'+S('cards.js')+'\n'+S('evo.js')+'\n'+S('diamonds.js')+'\n'+S('gems.js')+S('icons.js')+'\n'+S('gear.js')+'\n'+S('balance.js')+'\n'+S('fx.js')+'\n'+S('daily.js')+'\n'+S('energy.js')+'\n'+S('variant.js')+'\n'+S('supreme.js')+'\n'+S('dragon.js')+'\n'+S('guest.js')+'\n'+S('hell.js')+'\n'+S('battle.js')+'\n</script>\n</body>\n</html>\n'
 html=html.replace('/*ASSETS*/{}',json.dumps(json.loads(S('assets.json')))).replace('/*CURVES*/{}',json.dumps(json.loads(S('curves.json'))))
 if '--test' in sys.argv:
     hooks="""window.__NODAILY=1;window.__NODRAGON=1;window.__NOENERGY=1;window.__ev=s=>eval(s);show('home');window.__daily=()=>{openDaily()};window.__dayOff=n=>{dayOff=n};window.__dState=()=>({...dState(),d:S.daily});

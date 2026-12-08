@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* ===== GRAFICA: tutto lo stile dell'interfaccia (inserito da tools/build.py dentro <style> di head.html) ===== */
 /* VOICE: fiaba eroica notturna, giocosa ma preziosa
    IDEA: l'astuccio di un gioco di carte: velluto viola, oro inciso, gemme vere
    PICTURE: il gioco stesso: mappa illustrata, battaglia, carte olografiche
@@ -888,13 +889,14 @@ body.full:has(#v-lobby.on) #verTag{bottom:calc(58px + var(--sb));text-align:left
 .hrow{display:grid;grid-template-columns:34px 70px 1fr;align-items:center;gap:8px;background:#22102e;border:1px solid #5a2a7a;border-radius:10px;padding:6px 8px;font-size:13px}
 .hrow .hf{font:900 18px Cinzel,serif;color:#ff8a3a;text-align:center}.hrow .hw{opacity:.75;font-size:12px}.hrow.ok{border-color:#7dff9a;background:#163020}.hrow.top{border:2px solid #ff3a6a;background:linear-gradient(90deg,#4a0a2a,#22102e)}
 .hellp h2{color:#ff8a3a}.hcards{display:flex;gap:8px;justify-content:center;margin:8px 0}.hcards .cc{width:96px}
+
 </style>
 </head>
 <body>
-<div id="verTag">v1.68 · aggiornato il 03/12/2026 17:45</div>
+<div id="verTag">v1.69 · aggiornato il 08/12/2026 16:42</div>
 <script>
 /* all'apertura (e quando si torna sull'app) controlla che sia caricata l'ultima versione pubblicata */
-(function(){var B='20261203174525';if(location.protocol==='file:')return;
+(function(){var B='20261208164248';if(location.protocol==='file:')return;
  function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d{14})'/);
   if(m&&m[1]>B){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
@@ -1177,6 +1179,11 @@ const STAGES=[
  {ch:3,id:'3-6',at:[48,37],n:'Palazzo Sospeso',d:'Il Treant di cristallo è nato dai semi del primo Treant, portati dal vento fin quassù. Custodisce la terza Pietra.',par:16,gold:6000,exp:720,boss:1,foe:'treantC',waves:[[e('orcS',8000,1200,3,100,'light'),e('mudS',5200,1060,3,0,'light')],[e('treantC',42000,2100,3,200,'light'),e('goblinS',3800,1080,2,0,'earth')]]}];
 Object.entries(EN).forEach(([k,f])=>{if(!IMG[f.img]){IMG[f.img]=new Image();IMG[f.img].src='img/spr_'+f.img+'.webp'}});
 function spriteOf(f){const b=IMG[f.img];return b&&b.complete&&b.naturalWidth?b:null}
+/* ===== STORIA =====
+   Tutti i testi narrativi del gioco: chi parla (SPK), dialoghi dei capitoli 1-3 (STORY), dei mondi 4-11 (WSTORY, CH_EXTRA),
+   citazioni (QUOTES), nomi e descrizioni delle tappe 7 (ST7), gag di Gnocco (GNOCCO), incontri e ingressi delle reclute (RSTORY).
+   Questo file viene inserito da tools/build.py dentro game.js al posto del segnaposto STORY: qui solo dati, nessuna logica.
+   Altri testi narrativi: dragon.js (DRAGON_TALK, Splendore), guest.js (Grifo), game.js (NEWS, frasi q degli eroi in HEROES). */
 /* storia: dialoghi prima e dopo ogni livello (mostrati la prima volta, rivedibili dalla scheda del livello) */
 const SPK={brace:{n:'Brace',img:'dlg_brace',cut:1,side:'l'},aurea:{n:'Aurea',img:'dlg_aurea',cut:1,side:'l'},silvana:{n:'Silvana',img:'dlg_silvana',cut:1,side:'l'},nerea:{n:'Nerea',img:'dlg_nerea',cut:1,side:'l'},
  lumen:{n:'Gufo Lumen',img:'pt_lumen',cut:1,side:'r'},coll:{n:'???',img:'pt_collezionista',cut:1,side:'r'},coll2:{n:'Il Collezionista',img:'pt_collezionista',cut:1,side:'r'},gnocco:{n:'Gnocco',img:'pt_gnocco',cut:1,side:'r'},
@@ -1236,35 +1243,6 @@ const STORY={
  ['aurea','Altri mondi, altre collezioni. Mi sta sempre più simpatico.'],['brace','Prepariamo gli zaini.']]}};
 
 
-/* mondi oltre i portali: ogni mondo è un episodio di 3 livelli con nemici e scenario propri */
-const GIM={lock:{d:'non si possono collegare finché il contatore non scade, oppure finché una catena le tocca'},
- burn:{d:'se non le distruggi prima che il contatore arrivi a zero, esplodono e feriscono la squadra'},
- block:{d:'non si collegano: si rompono con catene vicine o con i blocchi abilità'}};
-const WCH={
- neon:{n:'Megalopoli di Neon',t:'Cyberpunk',tint:['#ff2a8a',.42],gim:'lock',gn:'Gemme hackerate',ga:'alle gemme hackerate',wk:'water',g:'linear-gradient(135deg,#0a0a2a,#ff2a8a 55%,#2af0ff)',
-  d:'Grattacieli, pioggia acida e mega-corporazioni. Il Collezionista ha venduto una scheggia di Pietra a un\'IA che vuole controllare la città.',foes:'droni, gang di cyborg, torrette; boss: l\'IA in un corpo robotico',
-  mob:['Drone di pattuglia','Cyborg di strada','Glitch vivente','Torretta corazzata'],boss:'MATRIARCA.exe'},
- heroes:{n:'Metropoli degli Eroi',t:'Supereroi',tint:['#2a5aff',.38],gim:'burn',gn:'Bombe a tempo',ga:'alle bombe a tempo',wk:'light',g:'linear-gradient(135deg,#1a3aff,#ff3a2a 60%,#ffd23a)',
-  d:'Una città protetta da vigilanti in mantello. Qui il Collezionista si fa chiamare "il Curatore" e ruba i poteri agli eroi.',foes:'scagnozzi in tuta, robot sentinella, supercriminali originali',
-  mob:['Scagnozzo in tuta','Sentinella a molla','Clone di gelatina','Gorilla meccanico'],boss:'Il Curatore'},
- orbit:{n:'Stazione Orbitale Aurora',t:'Futuro',tint:['#2a8aff',.45],gim:'block',gn:'Detriti spaziali',ga:'ai detriti spaziali',wk:'earth',g:'linear-gradient(135deg,#02081a,#2a6aff 50%,#c8f0ff)',
-  d:'Una stazione spaziale alla deriva, robot ribelli e creature del vuoto. La Pietra della Luce alimenta il reattore principale.',foes:'robot ribelli, alieni del vuoto, mech da carico',
-  mob:['Robot di manutenzione','Medusa del vuoto','Larva stellare','Mech da carico'],boss:'Nucleo Ribelle'},
- roma:{n:'Roma imperiale',t:'Epoche storiche',tint:['#e8a03a',.35],gim:'block',gn:'Cancelli dell\'arena',ga:'ai cancelli dell\'arena',wk:'fire',g:'linear-gradient(135deg,#5a1a10,#c8402a 45%,#e8b85a)',
-  d:'Il Corridoio del Tempo si apre sul Colosseo. Il Collezionista vuole la corona d\'alloro dell\'imperatore per la sua teca.',foes:'gladiatori, leoni, legionari; boss: il Centurione',
-  mob:['Gladiatore','Leone dell\'arena','Fango delle terme','Legionario'],boss:'Centurione d\'Ombra'},
- egitto:{n:'Egitto dei faraoni',t:'Epoche storiche',tint:['#ffcf3a',.4],gim:'burn',gn:'Sabbie ardenti',ga:'alle sabbie ardenti',wk:'water',g:'linear-gradient(135deg,#5a3a10,#e8b85a 50%,#3ad0c8)',
-  d:'Sabbia, piramidi e tombe sigillate. Il Collezionista cerca lo scarabeo d\'oro di un faraone dimenticato.',foes:'mummie, scarabei, sciacalli; boss: la Sfinge',
-  mob:['Mummia sbendata','Sciacallo','Scarabeo di sabbia','Guardiano di pietra'],boss:'Sfinge degli Enigmi'},
- anime:{n:'Città di Hoshizora',t:'Anime e manga',tint:['#ff8ad0',.38],gim:'lock',gn:'Sigilli ofuda',ga:'ai sigilli ofuda',wk:'fire',g:'linear-gradient(135deg,#ff8ad0,#8a6aff 55%,#ffe08a)',
-  d:'Una metropoli da manga dove ciliegi e grattacieli convivono. Il Collezionista si è iscritto all\'Accademia degli Spiriti per rubarne i talismani.',foes:'yokai, oni, ninja d\'ombra, mecha giganti; boss: il Re degli Oni',
-  mob:['Ninja d\'ombra','Kappa','Spirito lanterna','Oni del cancello'],boss:'Re degli Oni'},
- grecia:{n:'Grecia antica',t:'Epoche storiche',tint:['#3ac8ff',.3],gim:'block',gn:'Muri del labirinto',ga:'ai muri del labirinto',wk:'light',g:'linear-gradient(135deg,#0a2a5a,#3ac8ff 50%,#f0f0e0)',
-  d:'Templi di marmo e un labirinto sotto l\'isola. Il Collezionista vuole il gomitolo d\'oro che porta sempre all\'uscita.',foes:'opliti, arpie, un ciclope; boss: il Minotauro',
-  mob:['Oplita','Arpia','Serpe del tempio','Ciclope'],boss:'Minotauro'},
- sengoku:{n:'Giappone feudale',t:'Epoche storiche',tint:['#c83a3a',.32],gim:'lock',gn:'Sigilli del clan',ga:'ai sigilli del clan',wk:'earth',g:'linear-gradient(135deg,#2a0a0a,#c83a3a 50%,#f0d8a0)',
-  d:'Castelli, risaie e clan in guerra. Il Collezionista si è fatto assumere come consigliere di un signore della guerra.',foes:'ashigaru, ronin, tengu; boss: il Signore senza volto',
-  mob:['Ashigaru','Ronin','Tengu','Samurai corazzato'],boss:'Signore senza volto'}};
 const WSTORY={
  neon:[
   {pre:[['lumen','Megalopoli di Neon. Qui le Pietre non si usano per scaldare le case: si vendono in borsa.'],['aurea','Insegne ovunque, nessuno guarda in alto. Il posto perfetto per rubare.'],['nerea','Attente alle gemme hackerate: restano bloccate finché il contatore non scade o una catena non le tocca.'],['brace','Droni, cyborg, insegne parlanti... si prendono a spadate uguale.']],
@@ -1322,21 +1300,6 @@ const WSTORY={
    post:[['nerea','I tengu dicono che il signore non ha mai mostrato il viso a nessuno.']]},
   {pre:[['eco','Il Signore senza volto ha già vinto cento battaglie. La centunesima è contro di voi.']],
    post:[['lumen','La maschera è caduta: dietro non c\'era nessuno. Solo un\'eco.'],['aurea','Il Collezionista è un vero esperto di trucchi.'],['silvana','Anche noi lo stiamo diventando.']]}]};
-['shadow_orc','shadow_goblin','shadow_mudN','shadow_orc2','shadow_treant'].forEach(k=>{if(!IMG[k]){IMG[k]=new Image();IMG[k].src='img/spr_'+k+'.webp'}});
-const chInfo=ch=>CHAPTERS[ch]||WCH[ch];
-Object.keys(WCH).forEach(k=>{const w=WCH[k];w.mob.forEach((n,i)=>EN[k+'_'+i]={n,img:k+'_'+i,col:'#ffd27a',elite:i>=2?1:0});EN[k+'_b']={n:w.boss,img:k+'_b',col:'#ff8a5a',boss:1};[0,1,2,3,'b'].forEach(j=>{const key=k+'_'+j;if(!IMG[key]){IMG[key]=new Image();IMG[key].src='img/spr_'+key+'.webp'}})});
-/* i mondi diventano i capitoli 4-11, in ordine di difficoltà crescente */
-Object.assign(SPK,{eco:{n:'Eco del Collezionista',img:'pt_collezionista',cut:1,side:'r'}});
-const CH_ORDER=['roma','egitto','grecia','sengoku','anime','heroes','neon','orbit'];
-const CH_STAGES={
- roma:[['Via Appia','La strada lastricata entra in città tra cipressi e tombe di marmo. Qualcuno ha spostato le pietre miliari.'],['Acquedotto','Gli archi portano acqua a tutta Roma. Oggi portano anche fango e strani rumori.'],['Foro','Il cuore della città: mercanti, senatori e un gladiatore che chiede ai passanti di sfidarlo.'],['Terme di Caracalla','Vapore ovunque. Le vasche bollono più del solito e il fango cammina da solo.'],['Sotterranei','Sotto l\'arena ci sono gabbie, montacarichi e cancelli che si chiudono alle spalle.'],['Colosseo','Cinquantamila spettatori e un solo duello che conta. Il Centurione d\'Ombra aspetta al centro.']],
- egitto:[['Porto sul Nilo','Le barche arrivano cariche di papiro. Una è carica di sciacalli.'],['Mercato di Tebe','Spezie, gioielli e un venditore che giura di avere lo scarabeo d\'oro. Mente.'],['Valle dei Re','Tombe scavate nella roccia, tutte aperte nella stessa notte.'],['Tempio di Karnak','Colonne alte come palazzi. I guardiani di pietra hanno ripreso a muoversi.'],['Interno della piramide','Corridoi che girano su se stessi e sabbia che scotta sotto i piedi.'],['Camera della Sfinge','Davanti allo scarabeo d\'oro siede la Sfinge. Fa domande, e non accetta risposte sbagliate.']],
- grecia:[['Porto del Pireo','Navi a tre file di remi e un\'arpia che ruba il pesce ai pescatori.'],['Agorà','Filosofi che discutono, opliti che marciano, e nessuno che guarda il cielo.'],['Tempio di Atena','Il gomitolo d\'oro era custodito qui. Ora c\'è solo un serpente di marmo.'],['Isola del Ciclope','Una grotta enorme, un gregge enorme, un pastore ancora più enorme.'],['Ingresso del labirinto','Muri che cambiano posto quando non li guardi.'],['Cuore del labirinto','Al centro di tutto, il Minotauro. E il gomitolo d\'oro stretto nel pugno.']],
- sengoku:[['Risaie del villaggio','I contadini lavorano con la lancia accanto. Gli ashigaru del clan senza volto sono ovunque.'],['Passo di montagna','Un ronin sbarra il ponte di legno. Non chiede pedaggio: chiede un duello.'],['Foresta dei tengu','Gli alberi sono vecchi di mille anni e i corvi parlano.'],['Mura del castello','Pietre enormi senza malta. In cima, samurai in armatura rossa.'],['Torre del castello','Sette piani, ognuno più stretto del precedente. Il consigliere incappucciato è passato di qui.'],['Sala del trono','Il Signore senza volto siede immobile. Ai suoi piedi, la mappa di tutti i mondi.']],
- anime:[['Stazione di Hoshizora','Treni che arrivano al secondo e petali di ciliegio sui binari.'],['Viale dei ciliegi','Il festival è cominciato. Il ninja d\'ombra si nasconde tra le bancarelle.'],['Accademia degli Spiriti','Aule vuote, talismani strappati dalle porte e un kappa nella piscina.'],['Santuario sulla collina','Mille torii rossi in fila. Le lanterne hanno aperto gli occhi.'],['Tetto della scuola','Il vento porta via i fogli degli esami. E porta anche gli oni.'],['Cancello degli Oni','Il sigillo è rotto. Il Re degli Oni è libero e ha fame di talismani.']],
- heroes:[['Centrale di polizia','I telefoni squillano senza sosta: gli eroi non rispondono più.'],['Banca cittadina','Uno scagnozzo in tuta a righe sta svuotando il caveau con un piede di porco.'],['Laboratorio del professore','Provette, robot a molla e una gelatina verde che si è appena svegliata.'],['Ponte sospeso','Un gorilla meccanico tiene in ostaggio il traffico dell\'ora di punta.'],['Museo chiuso per restauro','Le teche sono piene di poteri rubati. Brillano come lucciole.'],['Sala del Curatore','Il Curatore ti aspetta con il monocolo e un barattolo vuoto: per te.']],
- neon:[['Vicoli del mercato nero','Pioggia acida, ramen fumante e droni con l\'occhio rosa.'],['Distretto delle insegne','Pubblicità che ti seguono mentre cammini. E cyborg che fanno lo stesso.'],['Sotterranei dei dati','Cavi come radici e glitch che prendono forma.'],['Grattacielo Matriarca','Cento piani di uffici vuoti e torrette di sicurezza.'],['Server centrale','Il cuore freddo della città. Ogni scheggia di Pietra passa di qui.'],['Attico di MATRIARCA','L\'IA ha costruito un corpo per conoscere finalmente i suoi nemici.']],
- orbit:[['Molo d\'attracco','La navetta si aggancia con un tonfo. Le luci della stazione lampeggiano rosse.'],['Corridoi di manutenzione','I robot di servizio non riparano più niente: ora attaccano.'],['Serra idroponica','Piante giganti e meduse del vuoto che fluttuano tra le foglie.'],['Hangar dei mech','I mech da carico sollevano container. E persone.'],['Anello del reattore','La Pietra della Luce è lì dietro. Il calore è quasi insopportabile.'],['Nucleo Ribelle','Il cervello della stazione ha deciso che gli umani sono un guasto da riparare.']]};
 const CH_EXTRA={
  roma:[[['aurea','Le pietre miliari sono state spostate tutte verso il Colosseo. Qualcuno vuole che ci andiamo.']],[['silvana','Nelle terme c\'è troppo vapore per mirare. Brace, tocca a te.'],['brace','Finalmente.']],[['nerea','I cancelli dei sotterranei si chiudono a ogni turno. Rompiamoli prima che ci chiudano dentro.']]],
  egitto:[[['aurea','Quel mercante vende uno scarabeo d\'oro finto a tutti. Il vero è nella Valle dei Re.']],[['lumen','I guardiani di Karnak proteggono il tempio da quattromila anni. Non sanno che stiamo dalla loro parte.']],[['nerea','La sabbia qui dentro scotta. Se le gemme ardenti scoppiano, ci bruciamo tutti.']]],
@@ -1346,22 +1309,6 @@ const CH_EXTRA={
  heroes:[[['aurea','Uno scassinatore in tuta a righe? Che stile antiquato.']],[['lumen','Il gorilla meccanico ha un potere rubato nel petto. Rompete l\'armatura e lo libererete.']],[['nerea','Ogni teca del museo è una bomba a tempo. Il Curatore odia perdere i pezzi della collezione.']]],
  neon:[[['silvana','Le insegne mi guardano. Letteralmente.']],[['aurea','Il grattacielo ha cento piani e cento torrette. Prendiamo le scale.'],['brace','Prendiamo le torrette.']],[['lumen','Il server centrale cerca di hackerare le gemme. Rompete i blocchi con le catene vicine.']]],
  orbit:[[['nerea','Senza gravità l\'acqua fa quello che vuole. Anche la mia magia.']],[['silvana','Le serre sono bellissime. Anche le meduse. Peccato che mordano.']],[['lumen','I detriti del reattore bloccano la board. Attente a non restare senza mosse.']]]};
-const CH_PATH=[[50,86],[28,70],[64,60],[34,45],[66,32],[50,15]];
-const CH_AT={"roma":[[10,46],[34,63],[76,78],[90,59],[60,48],[36,18]],"egitto":[[43,81],[26,67],[54,57],[82,59],[48,35],[64,17]],"grecia":[[58,80],[36,61],[70,51],[54,35],[29,21],[59,12]],"sengoku":[[28,87],[52,78],[48,61],[44,45],[63,32],[74,20]],"anime":[[43,89],[74,78],[58,62],[29,50],[39,30],[24,13]],"heroes":[[11,83],[39,80],[88,83],[56,71],[54,43],[60,16]],"neon":[[60,89],[42,76],[60,64],[46,47],[60,27],[31,11]],"orbit":[[50,83],[23,71],[50,59],[78,71],[74,43],[50,22]]};
-const TPL=[[[0,0],[2,0]],[[1,0],[3,1],[0,0]],[[2,0],[2,0],[1,0]],[[3,1],[1,0]],[[3,1],[0,0],[2,0]],[[3,1],[1,0]]];
-const NX_EL={fire:'water',water:'earth',earth:'light',light:'fire'};
-CH_ORDER.forEach((k,j)=>{const c=4+j,w=WCH[k],m=Math.pow(1.19,c-3),ma=Math.pow(1.15,c-3),wk=w.wk,wk2=NX_EL[wk];
- CHAPTERS[c]={n:w.n,t:w.t,tint:null,bg:k,map:'map_'+k,gim:w.gim,gn:w.gn,d:w.d};
- const mob=(i,s,sc,el)=>{const elite=i>=2;return e(k+'_'+i,Math.round((elite?6400:3800)*m*sc/50)*50,Math.round((elite?1100:950)*ma*sc/10)*10,elite?3:2,elite?Math.round(90*m):0,el)};
- CH_STAGES[k].forEach(([n,d],s)=>{const sc=1+s*.09,boss=s===5,id=c+'-'+(s+1);
-  let waves;
-  if(!boss)waves=[[mob(0,s,sc,wk),mob(2,s,sc,wk2)],TPL[s].map(([i,x],q)=>mob(i,s,sc*(1+q*.03),q%2?wk2:wk)),[mob(3,s,sc*1.08,wk),mob(1,s,sc,wk2)]].slice(0,s<2?2:3);
-  else waves=[[mob(3,s,1.3,wk),mob(2,s,1.2,wk2)],[e(k+'_b',Math.round(44000*m/100)*100,Math.round(2150*ma/10)*10,3,Math.round(200*m),wk),mob(0,s,1.3,wk2)]];
-  const gim=s<2?null:{start:[w.gim,w.gim==='burn'?(s<4?1:2):(s<4?2:3)],atk:s<3?null:[w.gim,w.gim==='burn'?1:2]};
-  if(gim&&!gim.atk)delete gim.atk;
-  STAGES.push({ch:c,id,at:(CH_AT[k]||CH_PATH)[s],n,d,par:[12,12,13,13,14,16][s],gold:Math.round(3000*Math.pow(1.22,c-3)*(1+s*.12)/50)*50,exp:Math.round(640*Math.pow(1.08,c-3)*(1+s*.08)),foe:boss?k+'_b':k+'_'+(s%4),boss:boss?1:0,gim:gim||undefined,waves});
-  const P=WSTORY[k];const st=s===0?P[0]:s===2?P[1]:s===5?P[2]:{pre:CH_EXTRA[k][s===1?0:s===3?1:2]};if(st)STORY[id]=st})});
-Object.values(STAGES).forEach(s=>{if(s.gim===undefined)delete s.gim});
 /* citazioni celebri (storiche e proverbi, di pubblico dominio) usate con ironia; «...» viene evidenziato nel dialogo */
 const QUOTES={
  '4-1':{pre:[['brace','Come disse Cesare: «Veni, vidi, vici.»'],['aurea','Siamo appena arrivati, Brace. Per ora hai fatto solo il «veni».']]},
@@ -1376,8 +1323,6 @@ const QUOTES={
  '9-1':{pre:[['lumen','La Convenzione francese lo scrisse già nel 1793: «una grande responsabilità è la conseguenza inseparabile di un grande potere».'],['aurea','E di un grande potere rubato, invece, cosa dicevano?']]},
  '10-5':{pre:[['eco','MATRIARCA ripete una sola frase, all\'infinito: «Cogito, ergo sum.»'],['brace','Lei pensa, dunque esiste. Io colpisco, dunque smette.']]},
  '11-1':{pre:[['silvana','La stazione è ferma e il pianeta gira lo stesso. «Eppur si muove.»'],['nerea','Galileo avrebbe adorato questo posto. Tranne i robot assassini.']]}};
-/*Q*/Object.entries(QUOTES).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
-/* ---- 7 tappe per capitolo: una tappa nuova prima del boss (il boss diventa la 7) ---- */
 const ST7={1:['Radici Sussurranti','Le radici del Treant spuntano dal terreno e afferrano le caviglie. Silvana giura che bisbigliano il suo nome.'],
  2:['Gola di Lava','Un canyon stretto dove la lava scorre come un fiume. In fondo si sente russare qualcosa di enorme.'],
  3:['Ponte di Nuvole','Un ponte fatto di nuvole compatte. Regge, finché nessuno ci pensa troppo.'],
@@ -1389,13 +1334,6 @@ const ST7={1:['Radici Sussurranti','Le radici del Treant spuntano dal terreno e 
  9:['Ascensore del Museo','Sale lentissimo, la musica d\'attesa è insopportabile e dentro ci sono tre scagnozzi.'],
  10:['Firewall','L\'ultima barriera di dati prima dell\'attico. Ogni muro ha il suo guardiano.'],
  11:['Camera Stagna','Porte a tenuta che si chiudono alle spalle. L\'aria sa di ozono e di cattive intenzioni.']};
-Object.keys(ST7).map(Number).forEach(c=>{const bi=STAGES.findIndex(s=>s.ch===c&&s.boss);if(bi<1)return;const b=STAGES[bi],p=STAGES[bi-1],oid=b.id,nid=c+'-7',mid=c+'-6';
- const mx=(p.at[0]+b.at[0])/2,my=(p.at[1]+b.at[1])/2,oth=STAGES.filter(s=>s.ch===c).map(s=>s.at);let at=[mx,my],bs=-1e9;
- for(let x=12;x<=88;x+=2)for(let y=10;y<=90;y+=2){const md=Math.min(...oth.map(o=>Math.hypot(o[0]-x,(o[1]-y)*1.3))),dm=Math.hypot(x-mx,(y-my)*1.3),sc=Math.min(md,24)-dm*.55;if(sc>bs){bs=sc;at=[x,y]}}
- const ns={...p,id:mid,n:ST7[c][0],d:ST7[c][1],at,boss:0,waves:p.waves.map(w=>w.map(f=>({...f,hp:Math.round(f.hp*1.12),atk:Math.round(f.atk*1.06)})))};
- b.id=nid;if(STORY[oid]){STORY[nid]=STORY[oid];delete STORY[oid]}STAGES.splice(bi,0,ns)});
-
-
 /* Gnocco: l'aiutante goffo del Collezionista. Una gag diversa per capitolo, mai la stessa. */
 const GNOCCO={
  '3-5':{pre:[['gnocco','Capo! Le ho portato il barattolo per la Pietra. Quello senza crepe era finito.'],['coll','Gnocco. Torna al palazzo. E non toccare niente.'],['gnocco','Neanche la porta?']]},
@@ -1408,8 +1346,6 @@ const GNOCCO={
  '9-5':{pre:[['gnocco','Il Curatore mi ha messo in una teca! Ha detto che sono un pezzo unico.'],['eco','Ha detto «pezzo». L\'«unico» l\'hai aggiunto tu.']]},
  '10-3':{pre:[['gnocco','Ho provato a spegnere e riaccendere MATRIARCA.'],['eco','E allora?'],['gnocco','Ora si è accesa anche la città. Tutta. E ce l\'ha con noi.']]},
  '11-6':{post:[['gnocco','Capo, la navetta per il prossimo mondo è pronta! Credo di aver lasciato il pilota automatico su «spazio profondo».'],['eco','Gnocco.'],['gnocco','Lo so, lo so. «Non toccare niente.»']]}};
-Object.entries(GNOCCO).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
-
 /* reclute: comparsa nella storia (meet), ingresso in squadra (join, se le stelle bastano) o rinvio (wait) */
 const RSTORY={
  bramante:{meet:['1-3',[['bramante','Alt! Questo ponte è sotto la protezione di Sir Bramante della Valle, cavaliere senza macchia e quasi senza ruggine!'],['brace','Proteggi il ponte da un orco?'],['bramante','Lo proteggevo. Poi l\'orco mi ha appeso a quel ramo. Una mano, gentili signore?']]],
@@ -1439,6 +1375,78 @@ const RSTORY={
  ix9:{meet:['11-3',[['ix9','Unità IX-9. Missione: proteggere il reattore. Stato: missione fallita al 63%.'],['brace','Ti aiutiamo noi.'],['ix9','Analisi: offerta accettata. Nota: Brace ha un tasso di collisioni sopra la media.']]],
   join:[['ix9','Reattore ripristinato. Missione completata. Nuova missione: nessuna.'],['nerea','Vieni con noi. Te ne diamo una.'],['ix9','Elaboro... Missione accettata: «accompagnare la squadra». Sottomissione: «capire le battute di Brace».'],['brace','Le mie battute sono facilissime!'],['ix9','Errore. Riprovo più tardi.']],
   wait:[['ix9','Calcolo compatibilità: insufficiente. Raccogliete più stelle e ricalcolerò.']]}};
+
+/* mondi oltre i portali: ogni mondo è un episodio di 3 livelli con nemici e scenario propri */
+const GIM={lock:{d:'non si possono collegare finché il contatore non scade, oppure finché una catena le tocca'},
+ burn:{d:'se non le distruggi prima che il contatore arrivi a zero, esplodono e feriscono la squadra'},
+ block:{d:'non si collegano: si rompono con catene vicine o con i blocchi abilità'}};
+const WCH={
+ neon:{n:'Megalopoli di Neon',t:'Cyberpunk',tint:['#ff2a8a',.42],gim:'lock',gn:'Gemme hackerate',ga:'alle gemme hackerate',wk:'water',g:'linear-gradient(135deg,#0a0a2a,#ff2a8a 55%,#2af0ff)',
+  d:'Grattacieli, pioggia acida e mega-corporazioni. Il Collezionista ha venduto una scheggia di Pietra a un\'IA che vuole controllare la città.',foes:'droni, gang di cyborg, torrette; boss: l\'IA in un corpo robotico',
+  mob:['Drone di pattuglia','Cyborg di strada','Glitch vivente','Torretta corazzata'],boss:'MATRIARCA.exe'},
+ heroes:{n:'Metropoli degli Eroi',t:'Supereroi',tint:['#2a5aff',.38],gim:'burn',gn:'Bombe a tempo',ga:'alle bombe a tempo',wk:'light',g:'linear-gradient(135deg,#1a3aff,#ff3a2a 60%,#ffd23a)',
+  d:'Una città protetta da vigilanti in mantello. Qui il Collezionista si fa chiamare "il Curatore" e ruba i poteri agli eroi.',foes:'scagnozzi in tuta, robot sentinella, supercriminali originali',
+  mob:['Scagnozzo in tuta','Sentinella a molla','Clone di gelatina','Gorilla meccanico'],boss:'Il Curatore'},
+ orbit:{n:'Stazione Orbitale Aurora',t:'Futuro',tint:['#2a8aff',.45],gim:'block',gn:'Detriti spaziali',ga:'ai detriti spaziali',wk:'earth',g:'linear-gradient(135deg,#02081a,#2a6aff 50%,#c8f0ff)',
+  d:'Una stazione spaziale alla deriva, robot ribelli e creature del vuoto. La Pietra della Luce alimenta il reattore principale.',foes:'robot ribelli, alieni del vuoto, mech da carico',
+  mob:['Robot di manutenzione','Medusa del vuoto','Larva stellare','Mech da carico'],boss:'Nucleo Ribelle'},
+ roma:{n:'Roma imperiale',t:'Epoche storiche',tint:['#e8a03a',.35],gim:'block',gn:'Cancelli dell\'arena',ga:'ai cancelli dell\'arena',wk:'fire',g:'linear-gradient(135deg,#5a1a10,#c8402a 45%,#e8b85a)',
+  d:'Il Corridoio del Tempo si apre sul Colosseo. Il Collezionista vuole la corona d\'alloro dell\'imperatore per la sua teca.',foes:'gladiatori, leoni, legionari; boss: il Centurione',
+  mob:['Gladiatore','Leone dell\'arena','Fango delle terme','Legionario'],boss:'Centurione d\'Ombra'},
+ egitto:{n:'Egitto dei faraoni',t:'Epoche storiche',tint:['#ffcf3a',.4],gim:'burn',gn:'Sabbie ardenti',ga:'alle sabbie ardenti',wk:'water',g:'linear-gradient(135deg,#5a3a10,#e8b85a 50%,#3ad0c8)',
+  d:'Sabbia, piramidi e tombe sigillate. Il Collezionista cerca lo scarabeo d\'oro di un faraone dimenticato.',foes:'mummie, scarabei, sciacalli; boss: la Sfinge',
+  mob:['Mummia sbendata','Sciacallo','Scarabeo di sabbia','Guardiano di pietra'],boss:'Sfinge degli Enigmi'},
+ anime:{n:'Città di Hoshizora',t:'Anime e manga',tint:['#ff8ad0',.38],gim:'lock',gn:'Sigilli ofuda',ga:'ai sigilli ofuda',wk:'fire',g:'linear-gradient(135deg,#ff8ad0,#8a6aff 55%,#ffe08a)',
+  d:'Una metropoli da manga dove ciliegi e grattacieli convivono. Il Collezionista si è iscritto all\'Accademia degli Spiriti per rubarne i talismani.',foes:'yokai, oni, ninja d\'ombra, mecha giganti; boss: il Re degli Oni',
+  mob:['Ninja d\'ombra','Kappa','Spirito lanterna','Oni del cancello'],boss:'Re degli Oni'},
+ grecia:{n:'Grecia antica',t:'Epoche storiche',tint:['#3ac8ff',.3],gim:'block',gn:'Muri del labirinto',ga:'ai muri del labirinto',wk:'light',g:'linear-gradient(135deg,#0a2a5a,#3ac8ff 50%,#f0f0e0)',
+  d:'Templi di marmo e un labirinto sotto l\'isola. Il Collezionista vuole il gomitolo d\'oro che porta sempre all\'uscita.',foes:'opliti, arpie, un ciclope; boss: il Minotauro',
+  mob:['Oplita','Arpia','Serpe del tempio','Ciclope'],boss:'Minotauro'},
+ sengoku:{n:'Giappone feudale',t:'Epoche storiche',tint:['#c83a3a',.32],gim:'lock',gn:'Sigilli del clan',ga:'ai sigilli del clan',wk:'earth',g:'linear-gradient(135deg,#2a0a0a,#c83a3a 50%,#f0d8a0)',
+  d:'Castelli, risaie e clan in guerra. Il Collezionista si è fatto assumere come consigliere di un signore della guerra.',foes:'ashigaru, ronin, tengu; boss: il Signore senza volto',
+  mob:['Ashigaru','Ronin','Tengu','Samurai corazzato'],boss:'Signore senza volto'}};
+['shadow_orc','shadow_goblin','shadow_mudN','shadow_orc2','shadow_treant'].forEach(k=>{if(!IMG[k]){IMG[k]=new Image();IMG[k].src='img/spr_'+k+'.webp'}});
+const chInfo=ch=>CHAPTERS[ch]||WCH[ch];
+Object.keys(WCH).forEach(k=>{const w=WCH[k];w.mob.forEach((n,i)=>EN[k+'_'+i]={n,img:k+'_'+i,col:'#ffd27a',elite:i>=2?1:0});EN[k+'_b']={n:w.boss,img:k+'_b',col:'#ff8a5a',boss:1};[0,1,2,3,'b'].forEach(j=>{const key=k+'_'+j;if(!IMG[key]){IMG[key]=new Image();IMG[key].src='img/spr_'+key+'.webp'}})});
+/* i mondi diventano i capitoli 4-11, in ordine di difficoltà crescente */
+Object.assign(SPK,{eco:{n:'Eco del Collezionista',img:'pt_collezionista',cut:1,side:'r'}});
+const CH_ORDER=['roma','egitto','grecia','sengoku','anime','heroes','neon','orbit'];
+const CH_STAGES={
+ roma:[['Via Appia','La strada lastricata entra in città tra cipressi e tombe di marmo. Qualcuno ha spostato le pietre miliari.'],['Acquedotto','Gli archi portano acqua a tutta Roma. Oggi portano anche fango e strani rumori.'],['Foro','Il cuore della città: mercanti, senatori e un gladiatore che chiede ai passanti di sfidarlo.'],['Terme di Caracalla','Vapore ovunque. Le vasche bollono più del solito e il fango cammina da solo.'],['Sotterranei','Sotto l\'arena ci sono gabbie, montacarichi e cancelli che si chiudono alle spalle.'],['Colosseo','Cinquantamila spettatori e un solo duello che conta. Il Centurione d\'Ombra aspetta al centro.']],
+ egitto:[['Porto sul Nilo','Le barche arrivano cariche di papiro. Una è carica di sciacalli.'],['Mercato di Tebe','Spezie, gioielli e un venditore che giura di avere lo scarabeo d\'oro. Mente.'],['Valle dei Re','Tombe scavate nella roccia, tutte aperte nella stessa notte.'],['Tempio di Karnak','Colonne alte come palazzi. I guardiani di pietra hanno ripreso a muoversi.'],['Interno della piramide','Corridoi che girano su se stessi e sabbia che scotta sotto i piedi.'],['Camera della Sfinge','Davanti allo scarabeo d\'oro siede la Sfinge. Fa domande, e non accetta risposte sbagliate.']],
+ grecia:[['Porto del Pireo','Navi a tre file di remi e un\'arpia che ruba il pesce ai pescatori.'],['Agorà','Filosofi che discutono, opliti che marciano, e nessuno che guarda il cielo.'],['Tempio di Atena','Il gomitolo d\'oro era custodito qui. Ora c\'è solo un serpente di marmo.'],['Isola del Ciclope','Una grotta enorme, un gregge enorme, un pastore ancora più enorme.'],['Ingresso del labirinto','Muri che cambiano posto quando non li guardi.'],['Cuore del labirinto','Al centro di tutto, il Minotauro. E il gomitolo d\'oro stretto nel pugno.']],
+ sengoku:[['Risaie del villaggio','I contadini lavorano con la lancia accanto. Gli ashigaru del clan senza volto sono ovunque.'],['Passo di montagna','Un ronin sbarra il ponte di legno. Non chiede pedaggio: chiede un duello.'],['Foresta dei tengu','Gli alberi sono vecchi di mille anni e i corvi parlano.'],['Mura del castello','Pietre enormi senza malta. In cima, samurai in armatura rossa.'],['Torre del castello','Sette piani, ognuno più stretto del precedente. Il consigliere incappucciato è passato di qui.'],['Sala del trono','Il Signore senza volto siede immobile. Ai suoi piedi, la mappa di tutti i mondi.']],
+ anime:[['Stazione di Hoshizora','Treni che arrivano al secondo e petali di ciliegio sui binari.'],['Viale dei ciliegi','Il festival è cominciato. Il ninja d\'ombra si nasconde tra le bancarelle.'],['Accademia degli Spiriti','Aule vuote, talismani strappati dalle porte e un kappa nella piscina.'],['Santuario sulla collina','Mille torii rossi in fila. Le lanterne hanno aperto gli occhi.'],['Tetto della scuola','Il vento porta via i fogli degli esami. E porta anche gli oni.'],['Cancello degli Oni','Il sigillo è rotto. Il Re degli Oni è libero e ha fame di talismani.']],
+ heroes:[['Centrale di polizia','I telefoni squillano senza sosta: gli eroi non rispondono più.'],['Banca cittadina','Uno scagnozzo in tuta a righe sta svuotando il caveau con un piede di porco.'],['Laboratorio del professore','Provette, robot a molla e una gelatina verde che si è appena svegliata.'],['Ponte sospeso','Un gorilla meccanico tiene in ostaggio il traffico dell\'ora di punta.'],['Museo chiuso per restauro','Le teche sono piene di poteri rubati. Brillano come lucciole.'],['Sala del Curatore','Il Curatore ti aspetta con il monocolo e un barattolo vuoto: per te.']],
+ neon:[['Vicoli del mercato nero','Pioggia acida, ramen fumante e droni con l\'occhio rosa.'],['Distretto delle insegne','Pubblicità che ti seguono mentre cammini. E cyborg che fanno lo stesso.'],['Sotterranei dei dati','Cavi come radici e glitch che prendono forma.'],['Grattacielo Matriarca','Cento piani di uffici vuoti e torrette di sicurezza.'],['Server centrale','Il cuore freddo della città. Ogni scheggia di Pietra passa di qui.'],['Attico di MATRIARCA','L\'IA ha costruito un corpo per conoscere finalmente i suoi nemici.']],
+ orbit:[['Molo d\'attracco','La navetta si aggancia con un tonfo. Le luci della stazione lampeggiano rosse.'],['Corridoi di manutenzione','I robot di servizio non riparano più niente: ora attaccano.'],['Serra idroponica','Piante giganti e meduse del vuoto che fluttuano tra le foglie.'],['Hangar dei mech','I mech da carico sollevano container. E persone.'],['Anello del reattore','La Pietra della Luce è lì dietro. Il calore è quasi insopportabile.'],['Nucleo Ribelle','Il cervello della stazione ha deciso che gli umani sono un guasto da riparare.']]};
+const CH_PATH=[[50,86],[28,70],[64,60],[34,45],[66,32],[50,15]];
+const CH_AT={"roma":[[10,46],[34,63],[76,78],[90,59],[60,48],[36,18]],"egitto":[[43,81],[26,67],[54,57],[82,59],[48,35],[64,17]],"grecia":[[58,80],[36,61],[70,51],[54,35],[29,21],[59,12]],"sengoku":[[28,87],[52,78],[48,61],[44,45],[63,32],[74,20]],"anime":[[43,89],[74,78],[58,62],[29,50],[39,30],[24,13]],"heroes":[[11,83],[39,80],[88,83],[56,71],[54,43],[60,16]],"neon":[[60,89],[42,76],[60,64],[46,47],[60,27],[31,11]],"orbit":[[50,83],[23,71],[50,59],[78,71],[74,43],[50,22]]};
+const TPL=[[[0,0],[2,0]],[[1,0],[3,1],[0,0]],[[2,0],[2,0],[1,0]],[[3,1],[1,0]],[[3,1],[0,0],[2,0]],[[3,1],[1,0]]];
+const NX_EL={fire:'water',water:'earth',earth:'light',light:'fire'};
+CH_ORDER.forEach((k,j)=>{const c=4+j,w=WCH[k],m=Math.pow(1.19,c-3),ma=Math.pow(1.15,c-3),wk=w.wk,wk2=NX_EL[wk];
+ CHAPTERS[c]={n:w.n,t:w.t,tint:null,bg:k,map:'map_'+k,gim:w.gim,gn:w.gn,d:w.d};
+ const mob=(i,s,sc,el)=>{const elite=i>=2;return e(k+'_'+i,Math.round((elite?6400:3800)*m*sc/50)*50,Math.round((elite?1100:950)*ma*sc/10)*10,elite?3:2,elite?Math.round(90*m):0,el)};
+ CH_STAGES[k].forEach(([n,d],s)=>{const sc=1+s*.09,boss=s===5,id=c+'-'+(s+1);
+  let waves;
+  if(!boss)waves=[[mob(0,s,sc,wk),mob(2,s,sc,wk2)],TPL[s].map(([i,x],q)=>mob(i,s,sc*(1+q*.03),q%2?wk2:wk)),[mob(3,s,sc*1.08,wk),mob(1,s,sc,wk2)]].slice(0,s<2?2:3);
+  else waves=[[mob(3,s,1.3,wk),mob(2,s,1.2,wk2)],[e(k+'_b',Math.round(44000*m/100)*100,Math.round(2150*ma/10)*10,3,Math.round(200*m),wk),mob(0,s,1.3,wk2)]];
+  const gim=s<2?null:{start:[w.gim,w.gim==='burn'?(s<4?1:2):(s<4?2:3)],atk:s<3?null:[w.gim,w.gim==='burn'?1:2]};
+  if(gim&&!gim.atk)delete gim.atk;
+  STAGES.push({ch:c,id,at:(CH_AT[k]||CH_PATH)[s],n,d,par:[12,12,13,13,14,16][s],gold:Math.round(3000*Math.pow(1.22,c-3)*(1+s*.12)/50)*50,exp:Math.round(640*Math.pow(1.08,c-3)*(1+s*.08)),foe:boss?k+'_b':k+'_'+(s%4),boss:boss?1:0,gim:gim||undefined,waves});
+  const P=WSTORY[k];const st=s===0?P[0]:s===2?P[1]:s===5?P[2]:{pre:CH_EXTRA[k][s===1?0:s===3?1:2]};if(st)STORY[id]=st})});
+Object.values(STAGES).forEach(s=>{if(s.gim===undefined)delete s.gim});
+/*Q*/Object.entries(QUOTES).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
+/* ---- 7 tappe per capitolo: una tappa nuova prima del boss (il boss diventa la 7) ---- */
+Object.keys(ST7).map(Number).forEach(c=>{const bi=STAGES.findIndex(s=>s.ch===c&&s.boss);if(bi<1)return;const b=STAGES[bi],p=STAGES[bi-1],oid=b.id,nid=c+'-7',mid=c+'-6';
+ const mx=(p.at[0]+b.at[0])/2,my=(p.at[1]+b.at[1])/2,oth=STAGES.filter(s=>s.ch===c).map(s=>s.at);let at=[mx,my],bs=-1e9;
+ for(let x=12;x<=88;x+=2)for(let y=10;y<=90;y+=2){const md=Math.min(...oth.map(o=>Math.hypot(o[0]-x,(o[1]-y)*1.3))),dm=Math.hypot(x-mx,(y-my)*1.3),sc=Math.min(md,24)-dm*.55;if(sc>bs){bs=sc;at=[x,y]}}
+ const ns={...p,id:mid,n:ST7[c][0],d:ST7[c][1],at,boss:0,waves:p.waves.map(w=>w.map(f=>({...f,hp:Math.round(f.hp*1.12),atk:Math.round(f.atk*1.06)})))};
+ b.id=nid;if(STORY[oid]){STORY[nid]=STORY[oid];delete STORY[oid]}STAGES.splice(bi,0,ns)});
+
+
+Object.entries(GNOCCO).forEach(([id,q])=>{const st=STORY[id]=STORY[id]||{};if(q.pre)st.pre=[...(st.pre||[]),...q.pre];if(q.post)st.post=[...(st.post||[]),...q.post]});
+
 Object.assign(SPK,Object.fromEntries(HEROES.filter(h=>!h.start).map(h=>[h.id,{n:h.name,img:'dlg_'+h.id,cut:1,side:'r'}])));
 Object.entries(RSTORY).forEach(([id,r])=>{const st=STORY[r.meet[0]]=STORY[r.meet[0]]||{};st.pre=[...(st.pre||[]),...r.meet[1]]});
 const joinStage=h=>h.join||h.ch+'-7',chStars=ch=>[1,2,3,4,5,6].reduce((a,i)=>a+(S.stars[ch+'-'+i]||0),0);
