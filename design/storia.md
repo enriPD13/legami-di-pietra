@@ -61,6 +61,15 @@ Dal capitolo 3 si aprono i portali verso altri mondi:
 
 **Tono:** avventura leggera e ironica, battute brevi (massimo 2 righe sul telefono), citazioni famose del contesto usate di rado e con ironia, personaggi storici reali trattati con rispetto.
 
+## Direzione decisa (8 dicembre 2026)
+La storia diventa ramificata, con scelte che pesano, morti possibili e più finali. Tutto è nella **[bibbia della storia](bibbia-storia.md)**: temi, personaggi, segreti, variabili delle scelte, finali, mappa dei dilemmi e regole di scrittura.
+
+**Come si scrive, senza sprecare crediti:**
+1. **Bibbia e struttura** (qui, con Claude): personaggi, relazioni, dilemmi, finali. Ogni modifica parte dalla bibbia.
+2. **Struttura dei bivi in Ink** (strumento gratuito per storie a scelte: variabili, affinità, segnalini). Si scrive un file `.ink` per mondo e poi lo si collega al gioco.
+3. **Bozze dei dialoghi dei singoli rami** con un modello più economico (un modello Claude leggero, oppure ChatGPT o Gemini). Al modello si dà la bibbia e la scheda del ramo da scrivere.
+4. **Revisione e inserimento** (qui): coerenza con la bibbia, lunghezze, tono, inserimento nel gioco e test.
+
 ## Regole dell'area
 - Ogni battuta sta in 2 righe a schermo (circa 140 caratteri) e ogni scambio ha al massimo 5-6 battute prima della battaglia.
 - Le citazioni devono essere di pubblico dominio (storiche, proverbi, classici), al massimo una per livello.
@@ -74,4 +83,5 @@ Dal capitolo 3 si aprono i portali verso altri mondi:
 - [ ] Rileggere tutti i dialoghi per lunghezza delle battute e ripetizioni.
 
 ## Registro
+- 2026-12-08: scritta la prima versione della bibbia della storia (storia ramificata, temi adulti, più finali).
 - 2026-12-08: testi spostati da `game.js` a `src/story.js`, senza modifiche al contenuto (verificato identico).
